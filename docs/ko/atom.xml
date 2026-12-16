@@ -5,6 +5,8 @@
 <link href="https://bancada.luizcmarin.com.br/ko/"/><link rel="self" href="https://bancada.luizcmarin.com.br/ko/atom.xml"/>
 <updated>2026-12-16T12:00:00Z</updated>
 <author><name>Luiz Marin</name></author>
-<entry><title>한국어로 쓰는 프로그래밍 언어, HMJE</title><id>https://bancada.luizcmarin.com.br/ko/hmje-lancamento/</id><link href="https://bancada.luizcmarin.com.br/ko/hmje-lancamento/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>10월에 무엇이 공개되었는지, 문장으로 된 프로그램은 어떤 모습인지, 앞으로 무엇을 지켜볼지 적었습니다.</summary></entry>
+<entry><title>hmje-svg: 한국어로 쓴 SVG 엔진</title><id>https://bancada.luizcmarin.com.br/ko/motor-svg-em-hmje/</id><link href="https://bancada.luizcmarin.com.br/ko/motor-svg-em-hmje/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>무엇을 그리는지, 어떻게 쓰는지, 맞게 그렸는지 어떻게 확인했는지, 무엇이 아직 부족한지 적었습니다.</summary></entry>
+<entry><title>결함이 아니었던 결함: 옮기기와 돌리기의 순서</title><id>https://bancada.luizcmarin.com.br/ko/deslocar-e-girar/</id><link href="https://bancada.luizcmarin.com.br/ko/deslocar-e-girar/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>과일이 상자에서 사라졌고, 저는 라이브러리를 탓했습니다. 답은 공식 문서의 표에 있었습니다.</summary></entry>
 <entry><title>글자에서 프로그래밍 언어로, HMJE 이야기</title><id>https://bancada.luizcmarin.com.br/ko/historia-da-hmje/</id><link href="https://bancada.luizcmarin.com.br/ko/historia-da-hmje/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>세종대왕에서 학교 동아리와 긴 멈춤을 지나 2026년의 공개까지. 구름이가 처음 나옵니다.</summary></entry>
+<entry><title>한국어로 쓰는 프로그래밍 언어, HMJE</title><id>https://bancada.luizcmarin.com.br/ko/hmje-lancamento/</id><link href="https://bancada.luizcmarin.com.br/ko/hmje-lancamento/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>10월에 무엇이 공개되었는지, 문장으로 된 프로그램은 어떤 모습인지, 앞으로 무엇을 지켜볼지 적었습니다.</summary></entry>
 </feed>

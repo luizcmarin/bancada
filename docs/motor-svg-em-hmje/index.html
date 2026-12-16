@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>hmje-svg: um motor SVG escrito em coreano · Minha bancada</title>
+<meta name="description" content="O que ele desenha, como se usa, como sei que está certo e o que ainda falta.">
+<meta property="og:title" content="hmje-svg: um motor SVG escrito em coreano · Minha bancada">
+<meta property="og:description" content="O que ele desenha, como se usa, como sei que está certo e o que ainda falta.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://bancada.luizcmarin.com.br/motor-svg-em-hmje/">
+<link rel="alternate" hreflang="pt-BR" href="https://bancada.luizcmarin.com.br/motor-svg-em-hmje/">
+<link rel="alternate" hreflang="ko" href="https://bancada.luizcmarin.com.br/ko/motor-svg-em-hmje/">
+<link rel="alternate" type="application/atom+xml" title="Minha bancada" href="../atom.xml">
+<link rel="icon" href="../marca.png" type="image/png">
+<link rel="stylesheet" href="../estilo.css">
+<script src="../tema.js"></script>
+<script type="module" src="../pagina.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">Ir para o texto</a>
+<header class="alto"><div class="caixa">
+<a class="nome" href="../" lang="pt-BR"><img src="../marca.png" width="44" height="44" alt="">Minha bancada</a>
+<nav aria-label="Páginas"><a href="../">Início</a><a href="../gureum/">Gureum</a><a href="../sobre/">Sobre</a></nav>
+<nav aria-label="Idioma"><a href="../motor-svg-em-hmje/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português</a><a href="../ko/motor-svg-em-hmje/" lang="ko" hreflang="ko">한국어</a></nav>
+<button class="tema" type="button" hidden data-claro="Usar o tema claro" data-escuro="Usar o tema escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<main id="texto">
+<div class="caixa">
+<article class="artigo">
+<header><h1>hmje-svg: um motor SVG escrito em coreano</h1>
+<p class="resposta">Eu queria usar ícones SVG num aplicativo feito em HMJE e escrevi um motor pequeno para desenhá-los. Ele está pronto para usar, com o código aberto, e o resultado quase não se distingue do Chrome.</p></header>
+<aside class="ficha" aria-label="Ficha"><h2>Ficha</h2><dl>
+<div><dt>Estado</dt><dd>Próprio</dd></div>
+<div><dt>Tipo</dt><dd>Construção</dd></div>
+<div><dt>Publicado em</dt><dd><time datetime="2026-12-16">2026-12-16</time></dd></div>
+<div><dt>Testado em</dt><dd><time datetime="2026-12-16">2026-12-16</time></dd></div>
+<div><dt>Versões</dt><dd>HMJE 1.0.0-beta.3, hmje-svg 0.2, LLVM 22.1.8</dd></div>
+<div><dt>Máquina</dt><dd>Windows 11 x64</dd></div>
+<div><dt>Código</dt><dd><a href="https://github.com/luizcmarin/hmje-svg">hmje-svg</a></dd></div>
+<div><dt>Documentação oficial</dt><dd><a href="https://hmje.semtle.net/docs">hmje.semtle.net</a>, em coreano e inglês</dd></div>
+</dl></aside>
+<div class="texto">
+<p>A HMJE (훈민정음) é uma linguagem de programação escrita em coreano. Eu estava levando para ela uns componentes que fiz para a web, e os ícones
+deles são SVG: desenhos guardados como texto, que servem para qualquer tamanho. Na beta 3, as imagens de um aplicativo são PNG ou JPEG.</p>
+<p>Escrevi então o <a href="https://github.com/luizcmarin/hmje-svg">hmje-svg</a>, um motor que lê o SVG e o desenha. São cerca de 3.600 linhas, todas em HMJE.</p>
+<figure><img src="./galeria.png" width="800" height="1011" alt="Janela com corações de vários tamanhos, uma flor, uma paisagem, um velocímetro, um gráfico e 33 ícones" loading="lazy"><figcaption>A demonstração do motor. Tudo nesta janela, menos os textos soltos, é SVG.</figcaption></figure>
+<h2>Como se usa</h2>
+<p>Copie a pasta <code>Sources/SvgEngine</code> para o seu projeto e acrescente o módulo ao <code>Project.hmjep</code>. Depois, basta o texto do SVG:</p>
+<div class="codigo"><div><span>um quadrado de cantos redondos, girado</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko">SvgEngine<span class="pt">를</span> <span class="pc">가져온다</span>.
+
+SVG화면<span class="pt">의</span>
+    svg<span class="pt">는</span> <span class="tx">"&lt;svg viewBox='0 0 24 24'&gt;&lt;rect x='5' y='5' width='14' height='14' rx='3' fill='currentColor'/&gt;&lt;/svg&gt;"</span><span class="pc">이고</span>,
+    크기<span class="pt">는</span> <span class="nu">24</span><span class="pc">이고</span>,
+    색<span class="pt">은</span> 색상HEX(<span class="tx">"#C2255C"</span>)<span class="pc">이고</span>,
+    회전각도<span class="pt">는</span> <span class="nu">45.0</span><span class="pc">이다</span>.</code></pre></div>
+<p>Só o <code>svg</code> é obrigatório. O <code>크기</code> é o tamanho, o <code>색</code> é a cor e o <code>회전각도</code> é o giro, em graus.</p>
+<h2>O que ele desenha</h2>
+<ul>
+<li>As formas, as curvas e o texto, com as letras que vêm com a HMJE, inclusive o coreano.</li>
+<li>Gradientes, transparência, recortes, linhas tracejadas, pontas e cantos.</li>
+<li>Os estilos em CSS e a repetição de desenhos com <code>use</code>.</li>
+</ul>
+<p>A lista inteira está no repositório.</p>
+<h2>Como funciona</h2>
+<ol>
+<li>Lê o texto do SVG e monta a árvore dos elementos, cada um com o seu estilo.</li>
+<li>Transforma cada forma, linha e letra em polígonos.</li>
+<li>Leva os polígonos para os pixels da tela, já na escala do Windows.</li>
+<li>Calcula quanto cada pixel é coberto, com 16 linhas de amostra na vertical e a área exata na horizontal, e pinta.</li>
+</ol>
+<p>O giro acontece nos polígonos, antes de pintar. Por isso o ícone girado continua liso.</p>
+<h2>Como sei que está certo</h2>
+<p>Um desenho errado pode parecer certo. Por isso comparo o motor com o Chrome: os dois desenham o mesmo arquivo, e um programa compara as duas
+imagens pixel a pixel.</p>
+<figure><img src="./chrome.png" width="1112" height="504" alt="Duas linhas de figuras em três colunas: as do motor, as do Chrome, iguais à vista, e a diferença, com contornos muito claros" loading="lazy"><figcaption>À esquerda, o hmje-svg; no meio, o Chrome; à direita, a diferença entre os dois, quatro vezes mais forte.</figcaption></figure>
+<p><span class="prova medido" title="Rodou na minha máquina, e você pode repetir">medido</span>Os 13 desenhos do teste passaram. Conto como muito diferente o pixel em que alguma cor se afasta mais de um quarto da escala. Em nove desenhos, eles não chegam a 0,01%. O
+pior é o das linhas tracejadas, com 0,82% dos pixels pintados. O do texto tem 0,31%.</p>
+<p><span class="prova medido" title="Rodou na minha máquina, e você pode repetir">medido</span>Fiz também a prova ao contrário, com um recurso que o motor não conhece, a máscara. O teste reprovou, com 33% dos pixels muito diferentes. O mesmo
+desenho sem a máscara deu 0%. Ou seja: o teste enxerga o erro quando ele existe.</p>
+<h2>E se o arquivo estiver quebrado?</h2>
+<p>Um ícone com defeito não pode derrubar o aplicativo. O segundo teste entrega ao motor arquivos cortados ao meio, números absurdos, desenhos que chamam a si mesmos e cópias
+estragadas ao acaso.</p>
+<p><span class="prova medido" title="Rodou na minha máquina, e você pode repetir">medido</span>Foram 288 arquivos, e o motor terminou todos sem cair, cada um dentro do limite de 5 segundos. O que ele desenha nesses casos não é conferido.</p>
+<h2>É rápido?</h2>
+<p><span class="prova medido" title="Rodou na minha máquina, e você pode repetir">medido</span>No meu notebook, ler e desenhar um ícone de 30 pixels leva cerca de 0,25 milissegundo. Um gráfico de 480 por 320 leva 20.</p>
+<p>Para um desenho grande, dá para ler uma vez só e guardar. A explicação está no repositório.</p>
+<h2>O que falta</h2>
+<ul>
+<li>Filtros, máscaras, padrões, animação, itálico e emoji. O que ele não conhece, ele pula, e desenha o resto.</li>
+<li>Testar no Mac. Só tenho Windows.</li>
+</ul>
+<p>O código é MIT: use, mude e leve. Se um SVG seu sair errado, me mande por um <a href="https://github.com/luizcmarin/hmje-svg/issues">Issue</a>.</p>
+<div class="quem"><img src="../marca.png" width="64" height="64" alt=""><p>Escrito por Luiz Marin, na informática desde 1983. <a href="../sobre/">Mais sobre mim</a></p></div></div>
+</article>
+</div></main>
+<footer class="pe"><div class="caixa">
+<p>Página pessoal de Luiz Marin, sem vínculo com a Semtle Inc., o KAIST ou a Microsoft. HMJE é marca de 오현우. Windows é marca do grupo Microsoft.</p>
+<p>Textos, fotos de tela e código do site em <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>; os exemplos, em <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>, sem obrigação de crédito. Os meus retratos e os desenhos do Gureum ficam de fora. Texto e testes de Luiz Marin, com a ajuda de IA.</p>
+<p><a href="https://github.com/luizcmarin/bancada/issues">Achou um erro?</a> &nbsp; <a href="../atom.xml">Novidades (Atom)</a></p>
+</div></footer>
+</body>
+</html>

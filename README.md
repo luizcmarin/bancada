@@ -19,4 +19,4 @@ retratos de Luiz Marin (`marca.png`, `paginas/sobre/retrato.jpg`) e os desenhos 
 direitos reservados.
 
 Achou um erro? Abra um Issue. Este repositório não aceita código de terceiros.
-Texto e testes de Luiz Marin, com a ajuda de IA (Claude).
+Texto e testes de Luiz Marin, com a ajuda de IA.

@@ -1,0 +1,12 @@
+프로젝트 GirarExemplo의
+    버전은 "0.1.0"이다.
+
+모듈 Girar의
+    원본 경로는 "Sources/Girar"이고,
+    의존 라이브러리는
+        HmjeUI와,
+        HmjeGraphics이다.
+
+앱 Girar의
+    시작 모듈은 Girar이고,
+    지원 플랫폼은 Windows 11 이상이다.

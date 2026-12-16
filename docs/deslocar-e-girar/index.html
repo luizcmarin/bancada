@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>O defeito que não era: a ordem entre deslocar e girar · Minha bancada</title>
+<meta name="description" content="As frutas sumiam da caixa, e eu culpei a biblioteca. A resposta estava numa tabela da documentação.">
+<meta property="og:title" content="O defeito que não era: a ordem entre deslocar e girar · Minha bancada">
+<meta property="og:description" content="As frutas sumiam da caixa, e eu culpei a biblioteca. A resposta estava numa tabela da documentação.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://bancada.luizcmarin.com.br/deslocar-e-girar/">
+<link rel="alternate" hreflang="pt-BR" href="https://bancada.luizcmarin.com.br/deslocar-e-girar/">
+<link rel="alternate" hreflang="ko" href="https://bancada.luizcmarin.com.br/ko/deslocar-e-girar/">
+<link rel="alternate" type="application/atom+xml" title="Minha bancada" href="../atom.xml">
+<link rel="icon" href="../marca.png" type="image/png">
+<link rel="stylesheet" href="../estilo.css">
+<script src="../tema.js"></script>
+<script type="module" src="../pagina.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">Ir para o texto</a>
+<header class="alto"><div class="caixa">
+<a class="nome" href="../" lang="pt-BR"><img src="../marca.png" width="44" height="44" alt="">Minha bancada</a>
+<nav aria-label="Páginas"><a href="../">Início</a><a href="../gureum/">Gureum</a><a href="../sobre/">Sobre</a></nav>
+<nav aria-label="Idioma"><a href="../deslocar-e-girar/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português</a><a href="../ko/deslocar-e-girar/" lang="ko" hreflang="ko">한국어</a></nav>
+<button class="tema" type="button" hidden data-claro="Usar o tema claro" data-escuro="Usar o tema escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<main id="texto">
+<div class="caixa">
+<article class="artigo">
+<header><h1>O defeito que não era: a ordem entre deslocar e girar</h1>
+<p class="resposta">As frutas do meu jogo sumiam quando giravam, e eu relatei um defeito da HMJE. O defeito era meu: lá, o deslocamento acontece antes do giro e gira junto. Para girar no lugar, use dois elementos.</p></header>
+<aside class="ficha" aria-label="Ficha"><h2>Ficha</h2><dl>
+<div><dt>Estado</dt><dd>Não era defeito</dd></div>
+<div><dt>Tipo</dt><dd>Análise</dd></div>
+<div><dt>Publicado em</dt><dd><time datetime="2026-12-16">2026-12-16</time></dd></div>
+<div><dt>Testado em</dt><dd><time datetime="2026-12-16">2026-12-16</time></dd></div>
+<div><dt>Versões</dt><dd>HMJE 1.0.0-beta.3, LLVM 22.1.8</dd></div>
+<div><dt>Máquina</dt><dd>Windows 11 x64, 125%</dd></div>
+<div><dt>Exemplo</dt><dd><a href="https://github.com/luizcmarin/bancada/tree/main/exemplos/deslocar-e-girar">exemplos/deslocar-e-girar</a></dd></div>
+<div><dt>Documentação oficial</dt><dd><a href="https://hmje.semtle.net/docs">hmje.semtle.net</a>, em coreano e inglês</dd></div>
+</dl></aside>
+<div class="texto">
+<p>O Pomar é um jogo que eu levei da web para a HMJE. As frutas caem numa caixa, rolam e se juntam. Na primeira versão, a pontuação subia, mas a
+caixa parecia vazia.</p>
+<figure><img src="./pomar.png" width="1104" height="923" alt="À esquerda, o jogo com 61 pontos e a caixa vazia; à direita, com 64 pontos e as frutas no fundo da caixa" loading="lazy"><figcaption>O Pomar antes e depois. As frutas da esquerda existem, mas foram parar fora da caixa.</figcaption></figure>
+<p>Cada fruta era uma imagem com duas propriedades: o deslocamento (<code>오프셋</code>), que a leva ao lugar, e o giro (<code>회전</code>). Sem o giro, tudo certo. Com
+ele, as frutas iam parar longe.</p>
+<h2>O que acontece</h2>
+<p>Girar é sempre em volta de um centro. A pergunta é qual centro: o da fruta onde ela está, ou o do lugar em que ela estaria sem o deslocamento?
+Na HMJE é o segundo. Arraste o giro:</p>
+<div class="base"><div class="peca" data-peca="giro"><div class="par">
+<div><div class="tela" role="img" aria-label="A fruta anda em círculo em volta do lugar dela"><svg viewBox="0 0 200 200" aria-hidden="true">
+<rect x="80" y="80" width="40" height="40" fill="none" stroke="#5b6b65" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="100" cy="100" r="65.8" fill="none" stroke="#b9c4bf" stroke-width="1.5"/>
+<g transform="translate(78 162) rotate(90)"><circle r="17" fill="#f58220"/><path d="M0 -16q9 -9 15 -2q-5 8 -15 2Z" fill="#3d8b37"/><circle cx="-6" cy="-5" r="3.5" fill="#fbc08a"/></g>
+<g stroke="#5b6b65" stroke-width="1.5" fill="none"><path d="M100 100L162 122"/><circle cx="100" cy="100" r="2" fill="#5b6b65"/><path d="M-8 -5L0 0L-8 5" transform="translate(162 122) rotate(20)"/></g>
+</svg></div><p>No mesmo elemento: o deslocamento gira junto</p></div>
+<div><div class="tela" role="img" aria-label="A fruta gira parada"><svg viewBox="0 0 200 200" aria-hidden="true">
+<rect x="80" y="80" width="40" height="40" fill="none" stroke="#5b6b65" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+<g transform="translate(162 122) rotate(90)"><circle r="17" fill="#f58220"/><path d="M0 -16q9 -9 15 -2q-5 8 -15 2Z" fill="#3d8b37"/><circle cx="-6" cy="-5" r="3.5" fill="#fbc08a"/></g>
+<g stroke="#5b6b65" stroke-width="1.5" fill="none"><path d="M100 100L162 122"/><circle cx="100" cy="100" r="2" fill="#5b6b65"/><path d="M-8 -5L0 0L-8 5" transform="translate(162 122) rotate(20)"/></g>
+</svg></div><p>Em dois elementos: o de fora desloca, o de dentro gira</p></div>
+</div>
+<label class="deslizar">Giro <input type="range" min="0" max="360" step="5" value="90"> <output>90°</output></label>
+<p class="nota">O quadrado tracejado é o lugar no layout. A seta é o deslocamento, sempre o mesmo.</p></div></div>
+<p>No painel da esquerda a fruta dá a volta em torno do lugar de origem, e quanto maior o deslocamento, maior a volta. No Pomar, uma fruta no fundo da caixa
+estava a centenas de pontos da origem. Um giro de 90 graus bastava para tirá-la da tela.</p>
+<h2>O que medimos</h2>
+<p>Fiz um programa com três quadrados. À esquerda, o deslocamento e o giro estão no mesmo elemento. À direita, um elemento de fora desloca e um
+de dentro gira.</p>
+<figure><img src="./quadrados.png" width="875" height="463" alt="Duas caixas cinza: na da esquerda os três quadrados estão espalhados, na da direita estão em fila" loading="lazy"><figcaption>Os deslocamentos e os giros são os mesmos nas duas caixas.</figcaption></figure>
+<p>Se a regra é &quot;desloca e depois gira em volta da origem&quot;, uma conta de seno e cosseno diz onde cada quadrado deve cair.</p>
+<p><span class="prova medido" title="Rodou na minha máquina, e você pode repetir">medido</span>Os centros dos quadrados da esquerda, em pixels da janela:</p>
+<div class="tabela"><table>
+<thead>
+<tr><th>Quadrado</th><th>Giro</th><th>Previsto pela regra</th><th>Na foto</th></tr>
+</thead>
+<tbody>
+<tr><td>vermelho</td><td>0°</td><td>140,2 e 144,2</td><td>140,5 e 144,5</td></tr>
+<tr><td>verde</td><td>45°</td><td>161,0 e 225,3</td><td>161,0 e 225,5</td></tr>
+<tr><td>azul</td><td>90°</td><td>65,2 e 319,2</td><td>65,0 e 319,0</td></tr>
+</tbody>
+</table></div>
+<p>A diferença fica abaixo de meio pixel. Não há defeito: a biblioteca faz exatamente o que a regra manda.</p>
+<h2>Estava escrito</h2>
+<p>A documentação da linguagem tem uma tabela com a ordem em que as propriedades comuns se aplicam, de dentro para fora. O
+deslocamento é o passo 8, e o giro é o passo 9. Ela também avisa que a ordem em que se escreve não muda o resultado.</p>
+<p>Eu venho do CSS, e lá é ao contrário. As propriedades <a href="https://www.w3.org/TR/css-transforms-2/#individual-transforms"><code>translate</code> e <code>rotate</code></a> também têm
+ordem fixa, mas nela o elemento gira no lugar, já deslocado. Levei o costume junto e não fui conferir.</p>
+<h2>Como fazer</h2>
+<p>Separe os dois papéis. O elemento de fora leva ao lugar, e o de dentro gira em volta do próprio centro:</p>
+<div class="codigo"><div><span>o quadrado verde, girando no lugar</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko">겹침배치<span class="pt">의</span>
+    너비<span class="pt">는</span> <span class="nu">30</span><span class="pc">이고</span>,
+    높이<span class="pt">는</span> <span class="nu">30</span><span class="pc">이고</span>,
+    오프셋<span class="pt">은</span> (<span class="nu">100</span>, <span class="nu">20</span>)<span class="pc">이고</span>,
+    내용<span class="pt">은</span>
+        직사각형<span class="pt">의</span>
+            색상<span class="pt">은</span> 색상HEX(<span class="tx">"#1B7F3B"</span>)<span class="pc">이고</span>,
+            너비<span class="pt">는</span> <span class="nu">30</span><span class="pc">이고</span>,
+            높이<span class="pt">는</span> <span class="nu">30</span><span class="pc">이고</span>,
+            회전<span class="pt">은</span> <span class="nu">45.0</span><span class="pc">이다</span>.</code></pre></div>
+<p>Quando a intenção é mesmo dar a volta em torno de um ponto, como um ponteiro de relógio, o mesmo elemento com as duas propriedades resolve.</p>
+<h2>O que aprendi</h2>
+<p>O meu relato tinha foto, programa mínimo e até um contorno que funcionava. Faltou perguntar se o comportamento era o combinado.
+Desde então, leio a documentação da propriedade antes de escrever a palavra &quot;defeito&quot;.</p>
+<div class="quem"><img src="../marca.png" width="64" height="64" alt=""><p>Escrito por Luiz Marin, na informática desde 1983. <a href="../sobre/">Mais sobre mim</a></p></div></div>
+</article>
+</div></main>
+<footer class="pe"><div class="caixa">
+<p>Página pessoal de Luiz Marin, sem vínculo com a Semtle Inc., o KAIST ou a Microsoft. HMJE é marca de 오현우. Windows é marca do grupo Microsoft.</p>
+<p>Textos, fotos de tela e código do site em <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>; os exemplos, em <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>, sem obrigação de crédito. Os meus retratos e os desenhos do Gureum ficam de fora. Texto e testes de Luiz Marin, com a ajuda de IA.</p>
+<p><a href="https://github.com/luizcmarin/bancada/issues">Achou um erro?</a> &nbsp; <a href="../atom.xml">Novidades (Atom)</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "tipo": "construcao",
+  "estado": "proprio",
+  "assuntos": ["hmje", "graficos"],
+  "sim": "2026-12-16",
+  "data": "2026-12-16",
+  "testado": "2026-12-16",
+  "versoes": "HMJE 1.0.0-beta.3, hmje-svg 0.2, LLVM 22.1.8",
+  "maquina": "Windows 11 x64",
+  "codigo": "https://github.com/luizcmarin/hmje-svg",
+  "documentacao": "https://hmje.semtle.net/docs",
+  "fotos": {
+    "galeria.png": "a janela da demonstração do hmje-svg 0.2, do repositório dele",
+    "chrome.png": "recorte do relatório do tests/compare.ts do hmje-svg, 2026-12-16"
+  },
+  "ordem": 6
+}

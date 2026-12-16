@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>결함이 아니었던 결함: 옮기기와 돌리기의 순서 · Minha bancada</title>
+<meta name="description" content="과일이 상자에서 사라졌고, 저는 라이브러리를 탓했습니다. 답은 공식 문서의 표에 있었습니다.">
+<meta property="og:title" content="결함이 아니었던 결함: 옮기기와 돌리기의 순서 · Minha bancada">
+<meta property="og:description" content="과일이 상자에서 사라졌고, 저는 라이브러리를 탓했습니다. 답은 공식 문서의 표에 있었습니다.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://bancada.luizcmarin.com.br/ko/deslocar-e-girar/">
+<link rel="alternate" hreflang="pt-BR" href="https://bancada.luizcmarin.com.br/deslocar-e-girar/">
+<link rel="alternate" hreflang="ko" href="https://bancada.luizcmarin.com.br/ko/deslocar-e-girar/">
+<link rel="alternate" type="application/atom+xml" title="Minha bancada" href="../../ko/atom.xml">
+<link rel="icon" href="../../marca.png" type="image/png">
+<link rel="stylesheet" href="../../estilo.css">
+<script src="../../tema.js"></script>
+<script type="module" src="../../pagina.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">본문으로 가기</a>
+<div class="aviso"><div class="caixa">이 글은 번역입니다. <a href="../../deslocar-e-girar/">원문은 포르투갈어입니다.</a></div></div>
+<header class="alto"><div class="caixa">
+<a class="nome" href="../../ko/" lang="pt-BR"><img src="../../marca.png" width="44" height="44" alt="">Minha bancada</a>
+<nav aria-label="페이지"><a href="../../ko/">처음</a><a href="../../ko/gureum/">구름이</a><a href="../../ko/sobre/">소개</a></nav>
+<nav aria-label="언어"><a href="../../deslocar-e-girar/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../../ko/deslocar-e-girar/" lang="ko" hreflang="ko" aria-current="true">한국어</a></nav>
+<button class="tema" type="button" hidden data-claro="밝은 테마로 바꾸기" data-escuro="어두운 테마로 바꾸기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<main id="texto">
+<div class="caixa">
+<article class="artigo">
+<header><h1>결함이 아니었던 결함: 옮기기와 돌리기의 순서</h1>
+<p class="resposta">제 게임의 과일은 회전하면 사라졌고, 저는 HMJE의 결함이라고 알렸습니다. 잘못은 저에게 있었습니다. HMJE에서는 오프셋이 회전보다 먼저 적용되어 함께 돌아갑니다. 제자리에서 돌리려면 요소를 둘로 나누면 됩니다.</p></header>
+<aside class="ficha" aria-label="시험 정보"><h2>시험 정보</h2><dl>
+<div><dt>상태</dt><dd>결함이 아니었음</dd></div>
+<div><dt>종류</dt><dd>분석</dd></div>
+<div><dt>올린 날</dt><dd><time datetime="2026-12-16">2026-12-16</time></dd></div>
+<div><dt>시험한 날</dt><dd><time datetime="2026-12-16">2026-12-16</time></dd></div>
+<div><dt>버전</dt><dd>HMJE 1.0.0-beta.3, LLVM 22.1.8</dd></div>
+<div><dt>컴퓨터</dt><dd>Windows 11 x64, 125%</dd></div>
+<div><dt>예제</dt><dd><a href="https://github.com/luizcmarin/bancada/tree/main/exemplos/deslocar-e-girar">exemplos/deslocar-e-girar</a></dd></div>
+<div><dt>공식 문서</dt><dd><a href="https://hmje.semtle.net/docs">hmje.semtle.net</a>, 한국어와 영어</dd></div>
+</dl></aside>
+<div class="texto">
+<p>Pomar는 제가 웹에서 HMJE로 옮긴 게임입니다. 과일이 상자 안으로 떨어져 구르고 합쳐집니다. 첫 버전에서는 점수가 올라가는데도 상자가 비어
+보였습니다.</p>
+<figure><img src="../../deslocar-e-girar/pomar.png" width="1104" height="923" alt="왼쪽은 61점인데 상자가 비어 있는 게임, 오른쪽은 64점이고 상자 바닥에 과일이 있는 게임" loading="lazy"><figcaption>고치기 전과 후의 Pomar입니다. 왼쪽의 과일도 존재하지만 상자 밖으로 나가 있습니다.</figcaption></figure>
+<p>과일 하나는 속성이 두 개인 이미지였습니다. 자리를 정하는 <code>오프셋</code>과 과일을 돌리는 <code>회전</code>입니다. 회전이 없으면 모두 맞았습니다. 회전을 넣으면 과일이
+먼 곳으로 갔습니다.</p>
+<h2>무슨 일이 일어나는가</h2>
+<p>회전에는 언제나 중심이 있습니다. 문제는 어느 중심이냐는 것입니다. 과일이 지금 있는 자리의 중심일까요, 아니면 오프셋이 없었다면 있었을 자리의
+중심일까요? HMJE에서는 두 번째입니다. 회전을 움직여 보세요.</p>
+<div class="base"><div class="peca" data-peca="giro"><div class="par">
+<div><div class="tela" role="img" aria-label="과일이 제자리 둘레를 돕니다"><svg viewBox="0 0 200 200" aria-hidden="true">
+<rect x="80" y="80" width="40" height="40" fill="none" stroke="#5b6b65" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="100" cy="100" r="65.8" fill="none" stroke="#b9c4bf" stroke-width="1.5"/>
+<g transform="translate(78 162) rotate(90)"><circle r="17" fill="#f58220"/><path d="M0 -16q9 -9 15 -2q-5 8 -15 2Z" fill="#3d8b37"/><circle cx="-6" cy="-5" r="3.5" fill="#fbc08a"/></g>
+<g stroke="#5b6b65" stroke-width="1.5" fill="none"><path d="M100 100L162 122"/><circle cx="100" cy="100" r="2" fill="#5b6b65"/><path d="M-8 -5L0 0L-8 5" transform="translate(162 122) rotate(20)"/></g>
+</svg></div><p>한 화면에 함께: 오프셋도 같이 돕니다</p></div>
+<div><div class="tela" role="img" aria-label="과일이 그 자리에서 돕니다"><svg viewBox="0 0 200 200" aria-hidden="true">
+<rect x="80" y="80" width="40" height="40" fill="none" stroke="#5b6b65" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+<g transform="translate(162 122) rotate(90)"><circle r="17" fill="#f58220"/><path d="M0 -16q9 -9 15 -2q-5 8 -15 2Z" fill="#3d8b37"/><circle cx="-6" cy="-5" r="3.5" fill="#fbc08a"/></g>
+<g stroke="#5b6b65" stroke-width="1.5" fill="none"><path d="M100 100L162 122"/><circle cx="100" cy="100" r="2" fill="#5b6b65"/><path d="M-8 -5L0 0L-8 5" transform="translate(162 122) rotate(20)"/></g>
+</svg></div><p>두 화면으로 나눔: 바깥은 옮기고 안쪽은 돕니다</p></div>
+</div>
+<label class="deslizar">회전 <input type="range" min="0" max="360" step="5" value="90"> <output>90°</output></label>
+<p class="nota">점선 네모는 배치된 자리이고, 화살표는 늘 같은 오프셋입니다.</p></div></div>
+<p>왼쪽 칸의 과일은 원래 자리를 중심으로 돕니다. 오프셋이 클수록 더 크게 돕니다. Pomar에서 상자 바닥의 과일은 원래 자리에서 수백 포인트 떨어져
+있었습니다. 90도만 돌아도 화면 밖으로 나갔습니다.</p>
+<h2>측정한 것</h2>
+<p>사각형 세 개를 그리는 프로그램을 만들었습니다. 왼쪽은 오프셋과 회전이 같은 요소에 있습니다. 오른쪽은 바깥 요소가 옮기고 안쪽 요소가
+돕니다.</p>
+<figure><img src="../../deslocar-e-girar/quadrados.png" width="875" height="463" alt="회색 상자 두 개: 왼쪽 상자의 사각형 셋은 흩어져 있고 오른쪽 상자의 사각형 셋은 줄지어 있음" loading="lazy"><figcaption>두 상자의 오프셋과 회전은 같습니다.</figcaption></figure>
+<p>규칙이 &quot;옮긴 다음 원래 자리를 중심으로 돌린다&quot;라면, 각 사각형이 놓일 곳은 사인과 코사인으로 계산할 수 있습니다.</p>
+<p><span class="prova medido" title="제 컴퓨터에서 실행한 결과이며, 직접 해 보실 수 있습니다">측정</span>왼쪽 사각형들의 중심입니다. 단위는 창의 화소입니다.</p>
+<div class="tabela"><table>
+<thead>
+<tr><th>사각형</th><th>회전</th><th>규칙으로 계산한 값</th><th>사진에서 잰 값</th></tr>
+</thead>
+<tbody>
+<tr><td>빨강</td><td>0°</td><td>140.2, 144.2</td><td>140.5, 144.5</td></tr>
+<tr><td>초록</td><td>45°</td><td>161.0, 225.3</td><td>161.0, 225.5</td></tr>
+<tr><td>파랑</td><td>90°</td><td>65.2, 319.2</td><td>65.0, 319.0</td></tr>
+</tbody>
+</table></div>
+<p>차이는 반 화소보다 작습니다. 결함이 아닙니다. 라이브러리는 규칙대로 정확히 동작합니다.</p>
+<h2>문서에 적혀 있었습니다</h2>
+<p>언어 문서에는 공통 속성이 안쪽에서 바깥쪽으로 적용되는 순서를 적은 표가 있습니다. 오프셋은 8단계이고 회전은 9단계입니다. 속성을 적는 순서를
+바꾸어도 결과는 같다는 설명도 있습니다.</p>
+<p>저는 CSS에 익숙한데, CSS에서는 반대입니다. <a href="https://www.w3.org/TR/css-transforms-2/#individual-transforms"><code>translate</code>와 <code>rotate</code></a> 속성도 순서가 정해져
+있지만, 요소는 옮겨진 자리에서 제자리로 돕니다. 저는 그 습관을 그대로 가져왔고 문서를 확인하지 않았습니다.</p>
+<h2>이렇게 하면 됩니다</h2>
+<p>두 역할을 나눕니다. 바깥 요소는 자리를 정하고, 안쪽 요소는 자기 중심으로 돕니다.</p>
+<div class="codigo"><div><span>제자리에서 도는 초록 사각형</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko">겹침배치<span class="pt">의</span>
+    너비<span class="pt">는</span> <span class="nu">30</span><span class="pc">이고</span>,
+    높이<span class="pt">는</span> <span class="nu">30</span><span class="pc">이고</span>,
+    오프셋<span class="pt">은</span> (<span class="nu">100</span>, <span class="nu">20</span>)<span class="pc">이고</span>,
+    내용<span class="pt">은</span>
+        직사각형<span class="pt">의</span>
+            색상<span class="pt">은</span> 색상HEX(<span class="tx">"#1B7F3B"</span>)<span class="pc">이고</span>,
+            너비<span class="pt">는</span> <span class="nu">30</span><span class="pc">이고</span>,
+            높이<span class="pt">는</span> <span class="nu">30</span><span class="pc">이고</span>,
+            회전<span class="pt">은</span> <span class="nu">45.0</span><span class="pc">이다</span>.</code></pre></div>
+<p>시곗바늘처럼 한 점을 중심으로 도는 것이 목적이라면, 한 요소에 두 속성을 함께 두면 됩니다.</p>
+<h2>배운 것</h2>
+<p>제 보고에는 사진도, 최소 예제도, 잘 되는 우회 방법도 있었습니다. 빠진 것은 이 동작이 원래 정해진 것인지 묻는 일이었습니다. 그 뒤로는
+&quot;결함&quot;이라는 말을 쓰기 전에 그 속성의 문서를 먼저 읽습니다.</p>
+<div class="quem"><img src="../../marca.png" width="64" height="64" alt=""><p>글쓴이 루이스 마린은 1983년부터 컴퓨터와 함께해 왔습니다. <a href="../../ko/sobre/">글쓴이 소개</a></p></div></div>
+</article>
+</div></main>
+<footer class="pe"><div class="caixa">
+<p>Luiz Marin의 개인 페이지이며 Semtle Inc., KAIST, Microsoft와 관계가 없습니다. HMJE는 오현우의 상표이고, Windows는 Microsoft 그룹의 상표입니다.</p>
+<p>글, 화면 사진, 사이트 코드는 <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>, 예제는 출처 표시 의무가 없는 <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>입니다. 제 초상과 구름이 그림은 여기에 들어가지 않습니다. 글과 시험은 Luiz Marin이 AI의 도움을 받아 했습니다.</p>
+<p><a href="https://github.com/luizcmarin/bancada/issues">틀린 곳을 찾으셨나요?</a> &nbsp; <a href="../../ko/atom.xml">새 글 (Atom)</a></p>
+</div></footer>
+</body>
+</html>

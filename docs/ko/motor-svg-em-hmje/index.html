@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>hmje-svg: 한국어로 쓴 SVG 엔진 · Minha bancada</title>
+<meta name="description" content="무엇을 그리는지, 어떻게 쓰는지, 맞게 그렸는지 어떻게 확인했는지, 무엇이 아직 부족한지 적었습니다.">
+<meta property="og:title" content="hmje-svg: 한국어로 쓴 SVG 엔진 · Minha bancada">
+<meta property="og:description" content="무엇을 그리는지, 어떻게 쓰는지, 맞게 그렸는지 어떻게 확인했는지, 무엇이 아직 부족한지 적었습니다.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://bancada.luizcmarin.com.br/ko/motor-svg-em-hmje/">
+<link rel="alternate" hreflang="pt-BR" href="https://bancada.luizcmarin.com.br/motor-svg-em-hmje/">
+<link rel="alternate" hreflang="ko" href="https://bancada.luizcmarin.com.br/ko/motor-svg-em-hmje/">
+<link rel="alternate" type="application/atom+xml" title="Minha bancada" href="../../ko/atom.xml">
+<link rel="icon" href="../../marca.png" type="image/png">
+<link rel="stylesheet" href="../../estilo.css">
+<script src="../../tema.js"></script>
+<script type="module" src="../../pagina.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">본문으로 가기</a>
+<div class="aviso"><div class="caixa">이 글은 번역입니다. <a href="../../motor-svg-em-hmje/">원문은 포르투갈어입니다.</a></div></div>
+<header class="alto"><div class="caixa">
+<a class="nome" href="../../ko/" lang="pt-BR"><img src="../../marca.png" width="44" height="44" alt="">Minha bancada</a>
+<nav aria-label="페이지"><a href="../../ko/">처음</a><a href="../../ko/gureum/">구름이</a><a href="../../ko/sobre/">소개</a></nav>
+<nav aria-label="언어"><a href="../../motor-svg-em-hmje/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../../ko/motor-svg-em-hmje/" lang="ko" hreflang="ko" aria-current="true">한국어</a></nav>
+<button class="tema" type="button" hidden data-claro="밝은 테마로 바꾸기" data-escuro="어두운 테마로 바꾸기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<main id="texto">
+<div class="caixa">
+<article class="artigo">
+<header><h1>hmje-svg: 한국어로 쓴 SVG 엔진</h1>
+<p class="resposta">HMJE로 만드는 앱에 SVG 아이콘을 쓰고 싶어서, 그것을 그리는 작은 엔진을 만들었습니다. 지금 바로 쓸 수 있고 코드도 공개되어 있으며, 결과는 Chrome과 거의 구별되지 않습니다.</p></header>
+<aside class="ficha" aria-label="시험 정보"><h2>시험 정보</h2><dl>
+<div><dt>상태</dt><dd>직접 만든 것</dd></div>
+<div><dt>종류</dt><dd>제작</dd></div>
+<div><dt>올린 날</dt><dd><time datetime="2026-12-16">2026-12-16</time></dd></div>
+<div><dt>시험한 날</dt><dd><time datetime="2026-12-16">2026-12-16</time></dd></div>
+<div><dt>버전</dt><dd>HMJE 1.0.0-beta.3, hmje-svg 0.2, LLVM 22.1.8</dd></div>
+<div><dt>컴퓨터</dt><dd>Windows 11 x64</dd></div>
+<div><dt>코드</dt><dd><a href="https://github.com/luizcmarin/hmje-svg">hmje-svg</a></dd></div>
+<div><dt>공식 문서</dt><dd><a href="https://hmje.semtle.net/docs">hmje.semtle.net</a>, 한국어와 영어</dd></div>
+</dl></aside>
+<div class="texto">
+<p>저는 웹용으로 만든 컴포넌트를 HMJE(훈민정음)로 옮기고 있었습니다. 그 컴포넌트의 아이콘은 SVG입니다. SVG는 글로 저장한 그림이라서 어떤 크기로든 쓸 수
+있습니다. beta 3에서 앱이 쓰는 이미지는 PNG와 JPEG입니다.</p>
+<p>그래서 SVG를 읽고 그리는 엔진 <a href="https://github.com/luizcmarin/hmje-svg">hmje-svg</a>를 만들었습니다. 약 3,600줄이며, 전부 HMJE로 썼습니다.</p>
+<figure><img src="../../motor-svg-em-hmje/galeria.png" width="800" height="1011" alt="크기가 다른 하트, 꽃, 풍경, 속도계, 그래프와 아이콘 33개가 있는 창" loading="lazy"><figcaption>엔진의 데모입니다. 따로 놓인 글자를 빼면 이 창의 그림은 모두 SVG입니다.</figcaption></figure>
+<h2>쓰는 법</h2>
+<p><code>Sources/SvgEngine</code> 폴더를 프로젝트에 복사하고 <code>Project.hmjep</code>에 모듈을 더합니다. 그다음에는 SVG 글만 있으면 됩니다.</p>
+<div class="codigo"><div><span>모서리가 둥근 사각형을 돌려서 그리기</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko">SvgEngine<span class="pt">를</span> <span class="pc">가져온다</span>.
+
+SVG화면<span class="pt">의</span>
+    svg<span class="pt">는</span> <span class="tx">"&lt;svg viewBox='0 0 24 24'&gt;&lt;rect x='5' y='5' width='14' height='14' rx='3' fill='currentColor'/&gt;&lt;/svg&gt;"</span><span class="pc">이고</span>,
+    크기<span class="pt">는</span> <span class="nu">24</span><span class="pc">이고</span>,
+    색<span class="pt">은</span> 색상HEX(<span class="tx">"#C2255C"</span>)<span class="pc">이고</span>,
+    회전각도<span class="pt">는</span> <span class="nu">45.0</span><span class="pc">이다</span>.</code></pre></div>
+<p>꼭 필요한 것은 <code>svg</code>뿐입니다. <code>회전각도</code>의 단위는 도입니다.</p>
+<h2>무엇을 그리는가</h2>
+<ul>
+<li>도형, 곡선, 글자. 글자는 HMJE에 들어 있는 글꼴로 그리며 한글도 됩니다.</li>
+<li>그라데이션, 투명도, 자르기, 점선, 선의 끝과 이음.</li>
+<li>CSS 스타일과 <code>use</code>로 그림을 되풀이하는 것.</li>
+</ul>
+<p>전체 목록은 저장소에 있습니다.</p>
+<h2>원리</h2>
+<ol>
+<li>SVG 글을 읽어 요소의 나무를 만들고, 요소마다 스타일을 정합니다.</li>
+<li>도형, 선, 글자를 모두 다각형으로 바꿉니다.</li>
+<li>다각형을 Windows의 배율에 맞춰 화면의 화소로 옮깁니다.</li>
+<li>화소마다 얼마나 덮였는지 계산해 칠합니다. 세로는 표본 줄 16개로, 가로는 정확한 넓이로 셉니다.</li>
+</ol>
+<p>회전은 칠하기 전에 다각형에서 합니다. 그래서 돌린 아이콘도 매끄럽습니다.</p>
+<h2>맞게 그렸는지 어떻게 아는가</h2>
+<p>틀린 그림도 맞아 보일 수 있습니다. 그래서 엔진을 Chrome과 견줍니다. 둘이 같은 파일을 그리면, 프로그램이 두 이미지를 화소 단위로 비교합니다.</p>
+<figure><img src="../../motor-svg-em-hmje/chrome.png" width="1112" height="504" alt="세 칸씩 두 줄로 놓인 그림: 엔진의 그림, 눈으로는 똑같은 Chrome의 그림, 아주 옅은 윤곽만 보이는 차이" loading="lazy"><figcaption>왼쪽은 hmje-svg, 가운데는 Chrome, 오른쪽은 둘의 차이를 네 배로 키운 것입니다.</figcaption></figure>
+<p><span class="prova medido" title="제 컴퓨터에서 실행한 결과이며, 직접 해 보실 수 있습니다">측정</span>시험 그림 13개가 모두 통과했습니다. 어느 한 색이라도 전체 범위의 4분의 1보다 많이 벗어난 화소를 크게 다른 화소로 셉니다. 그림 아홉 개에서는 0.01%에도 미치지 않습니다. 가장
+나쁜 것은 점선 그림으로, 칠해진 화소의 0.82%입니다. 글자 그림은 0.31%입니다.</p>
+<p><span class="prova medido" title="제 컴퓨터에서 실행한 결과이며, 직접 해 보실 수 있습니다">측정</span>반대 시험도 했습니다. 엔진이 모르는 기능인 마스크를 넣었더니, 화소의 33%가 크게 달라 시험이 실패했습니다. 마스크를 뺀 같은 그림은 0%였습니다. 틀린 것이
+있으면 시험이 찾아낸다는 뜻입니다.</p>
+<h2>파일이 망가져 있으면</h2>
+<p>아이콘 하나가 잘못되었다고 앱이 멈추면 안 됩니다. 두 번째 시험은 중간에 잘린 파일, 터무니없는 숫자, 자기 자신을 부르는 그림, 아무 데나 망가뜨린 사본을 엔진에
+넣습니다.</p>
+<p><span class="prova medido" title="제 컴퓨터에서 실행한 결과이며, 직접 해 보실 수 있습니다">측정</span>파일 288개를 넣었고, 엔진은 모두 멈추지 않고 제한 시간 5초 안에 끝냈습니다. 이때 무엇을 그렸는지는 확인하지 않습니다.</p>
+<h2>빠른가</h2>
+<p><span class="prova medido" title="제 컴퓨터에서 실행한 결과이며, 직접 해 보실 수 있습니다">측정</span>제 노트북에서 30화소 아이콘 하나를 읽고 그리는 데 약 0.25밀리초가 걸립니다. 480×320 그래프는 20밀리초입니다.</p>
+<p>큰 그림은 한 번만 읽어 두고 다시 쓸 수 있습니다. 방법은 저장소에 적어 두었습니다.</p>
+<h2>아직 부족한 것</h2>
+<ul>
+<li>필터, 마스크, 패턴, 애니메이션, 기울임꼴, 이모지. 모르는 것은 건너뛰고 나머지를 그립니다.</li>
+<li>Mac에서의 시험. 저에게는 Windows만 있습니다.</li>
+</ul>
+<p>코드는 MIT 라이선스이니 자유롭게 쓰고 고치셔도 됩니다. 잘못 그려지는 SVG가 있으면 <a href="https://github.com/luizcmarin/hmje-svg/issues">Issue</a>로 알려 주세요.</p>
+<div class="quem"><img src="../../marca.png" width="64" height="64" alt=""><p>글쓴이 루이스 마린은 1983년부터 컴퓨터와 함께해 왔습니다. <a href="../../ko/sobre/">글쓴이 소개</a></p></div></div>
+</article>
+</div></main>
+<footer class="pe"><div class="caixa">
+<p>Luiz Marin의 개인 페이지이며 Semtle Inc., KAIST, Microsoft와 관계가 없습니다. HMJE는 오현우의 상표이고, Windows는 Microsoft 그룹의 상표입니다.</p>
+<p>글, 화면 사진, 사이트 코드는 <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>, 예제는 출처 표시 의무가 없는 <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>입니다. 제 초상과 구름이 그림은 여기에 들어가지 않습니다. 글과 시험은 Luiz Marin이 AI의 도움을 받아 했습니다.</p>
+<p><a href="https://github.com/luizcmarin/bancada/issues">틀린 곳을 찾으셨나요?</a> &nbsp; <a href="../../ko/atom.xml">새 글 (Atom)</a></p>
+</div></footer>
+</body>
+</html>

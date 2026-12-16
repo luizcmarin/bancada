@@ -121,7 +121,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     vinculo:
       'Página pessoal de Luiz Marin, sem vínculo com a Semtle Inc., o KAIST ou a Microsoft. HMJE é marca de 오현우. Windows é marca do grupo Microsoft.',
     licenca: (mit, mit0) =>
-      `Textos, fotos de tela e código do site em <a href="${mit}">MIT</a>; os exemplos, em <a href="${mit0}">MIT-0</a>, sem obrigação de crédito. Os meus retratos e os desenhos do Gureum ficam de fora. Texto e testes de Luiz Marin, com a ajuda de IA (Claude).`,
+      `Textos, fotos de tela e código do site em <a href="${mit}">MIT</a>; os exemplos, em <a href="${mit0}">MIT-0</a>, sem obrigação de crédito. Os meus retratos e os desenhos do Gureum ficam de fora. Texto e testes de Luiz Marin, com a ajuda de IA.`,
     erro: 'Achou um erro?',
     novidades: 'Novidades (Atom)',
     naoAchei: 'Esta página não existe.',
@@ -181,7 +181,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     vinculo:
       'Luiz Marin의 개인 페이지이며 Semtle Inc., KAIST, Microsoft와 관계가 없습니다. HMJE는 오현우의 상표이고, Windows는 Microsoft 그룹의 상표입니다.',
     licenca: (mit, mit0) =>
-      `글, 화면 사진, 사이트 코드는 <a href="${mit}">MIT</a>, 예제는 출처 표시 의무가 없는 <a href="${mit0}">MIT-0</a>입니다. 제 초상과 구름이 그림은 여기에 들어가지 않습니다. 글과 시험은 Luiz Marin이 AI(Claude)의 도움을 받아 했습니다.`,
+      `글, 화면 사진, 사이트 코드는 <a href="${mit}">MIT</a>, 예제는 출처 표시 의무가 없는 <a href="${mit0}">MIT-0</a>입니다. 제 초상과 구름이 그림은 여기에 들어가지 않습니다. 글과 시험은 Luiz Marin이 AI의 도움을 받아 했습니다.`,
     erro: '틀린 곳을 찾으셨나요?',
     novidades: '새 글 (Atom)',
     naoAchei: '없는 페이지입니다.',
@@ -241,7 +241,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     vinculo:
       'A personal page by Luiz Marin, not affiliated with Semtle Inc., KAIST or Microsoft. HMJE is a trademark of 오현우. Windows is a trademark of the Microsoft group of companies.',
     licenca: (mit, mit0) =>
-      `Text, screenshots and site code under <a href="${mit}">MIT</a>; the examples under <a href="${mit0}">MIT-0</a>, no attribution required. My portraits and the Gureum drawings are not included. Written and tested by Luiz Marin, with the help of AI (Claude).`,
+      `Text, screenshots and site code under <a href="${mit}">MIT</a>; the examples under <a href="${mit0}">MIT-0</a>, no attribution required. My portraits and the Gureum drawings are not included. Written and tested by Luiz Marin, with the help of AI.`,
     erro: 'Found a mistake?',
     novidades: 'News (Atom)',
     naoAchei: 'This page does not exist.',

@@ -101,7 +101,7 @@ function lerTextos(pasta: string): Partial<Record<Lingua, Texto>> {
   return textos;
 }
 
-/** Os artigos, do mais novo para o mais velho; os rascunhos na frente, na ordem deles. */
+/** Os artigos, do mais novo para o mais velho (no mesmo dia, o de ordem maior é o mais novo); os rascunhos na frente, na ordem deles. */
 export function lerArtigos(): Artigo[] {
   return readdirSync(join(PASTA, 'artigos'), { withFileTypes: true })
     .filter((entrada) => entrada.isDirectory())
@@ -113,7 +113,8 @@ export function lerArtigos(): Artigo[] {
     .toSorted((a, b) => {
       const [x, y] = [a.ficha.data ?? '9999', b.ficha.data ?? '9999'];
       if (x !== y) return x < y ? 1 : -1;
-      return (a.ficha.ordem ?? 99) - (b.ficha.ordem ?? 99);
+      const diferenca = (a.ficha.ordem ?? 99) - (b.ficha.ordem ?? 99);
+      return a.ficha.data === null ? diferenca : -diferenca;
     });
 }
 
