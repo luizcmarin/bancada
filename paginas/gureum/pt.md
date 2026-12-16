@@ -1,0 +1,36 @@
+---
+titulo: Gureum, a nuvem que sempre volta
+resposta: Ele é uma nuvenzinha de luz azul. Quase desistiu de programar, e hoje ajuda a contar as histórias deste blog.
+resumo: Quem é o Gureum, a nuvem azul que aparece nos desenhos do blog.
+foto: gureum.jpg
+fotoMostra: O Gureum, uma nuvem azul sorridente, de chapéu e roupa tradicionais coreanos
+---
+
+구름, "gureum", quer dizer nuvem em coreano. Criei o personagem para apresentar a HMJE a quem está começando, e os desenhos são feitos com IA. Ele é
+meu, não da Semtle.
+
+Por que uma nuvem? Porque ela parece que some, mas sempre volta. E porque é ela que traz a chuva que faz as coisas crescerem.
+
+## A história dele
+
+O Gureum queria fazer jogos, aplicativos e robôs. Abriu o primeiro livro, e vieram um erro, mais um erro e outro erro. Naquela noite, até a luz dele
+ficou fraquinha.
+
+![O Gureum cansado, entre pilhas de livros e papéis amassados, diante de um computador cheio de erros](dificil.jpg "“Programação, como é que se aprende isso? É difícil demais...”")
+
+Foi quando ele encontrou uma linguagem escrita do jeito que ele falava. Pela primeira vez, programar pareceu um jogo.
+
+![O Gureum com estrelas nos olhos e uma lâmpada acesa sobre a cabeça](descoberta.jpg "“Conheci a HMJE! Pode ser tão fácil assim?”")
+
+Ele começou o primeiro projeto e, já perto do fim, ficou doente. Descansou, mas não largou o lápis.
+
+![O Gureum enrolado num cobertor, com um termômetro na boca, segurando um lápis e um desenho](doente.jpg "Doente, sim. Desistindo, não.")
+
+Depois melhorou, terminou o projeto e virou professor. Quem quase desistiu na primeira página agora ensina os outros a virar a página.
+
+![O Gureum regando uma fileira de mudas que cresce até virar uma macieira](pomar.jpg "Um pouco por dia.")
+
+## Onde ele aparece
+
+Ele estreou em [De um alfabeto a uma linguagem](/historia-da-hmje/), a história de como a HMJE nasceu, e volta sempre que um artigo pedir uma
+história. Estou preparando também um curso em que ele é o professor.

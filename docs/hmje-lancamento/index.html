@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>HMJE, a linguagem de programação escrita em coreano · Minha bancada</title>
+<meta name="description" content="O que foi lançado em outubro, como é um programa feito de frases e o que eu vou acompanhar daqui para a frente.">
+<meta property="og:title" content="HMJE, a linguagem de programação escrita em coreano · Minha bancada">
+<meta property="og:description" content="O que foi lançado em outubro, como é um programa feito de frases e o que eu vou acompanhar daqui para a frente.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://bancada.luizcmarin.com.br/hmje-lancamento/">
+<link rel="alternate" hreflang="pt-BR" href="https://bancada.luizcmarin.com.br/hmje-lancamento/">
+<link rel="alternate" hreflang="ko" href="https://bancada.luizcmarin.com.br/ko/hmje-lancamento/">
+<link rel="alternate" type="application/atom+xml" title="Minha bancada" href="../atom.xml">
+<link rel="icon" href="../marca.png" type="image/png">
+<link rel="stylesheet" href="../estilo.css">
+<script src="../tema.js"></script>
+<script type="module" src="../pagina.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">Ir para o texto</a>
+<header class="alto"><div class="caixa">
+<a class="nome" href="../" lang="pt-BR"><img src="../marca.png" width="44" height="44" alt="">Minha bancada</a>
+<nav aria-label="Páginas"><a href="../">Início</a><a href="../gureum/">Gureum</a><a href="../sobre/">Sobre</a></nav>
+<nav aria-label="Idioma"><a href="../hmje-lancamento/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português</a><a href="../ko/hmje-lancamento/" lang="ko" hreflang="ko">한국어</a></nav>
+<button class="tema" type="button" hidden data-claro="Usar o tema claro" data-escuro="Usar o tema escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<main id="texto">
+<div class="caixa">
+<article class="artigo">
+<header><h1>HMJE, a linguagem de programação escrita em coreano</h1>
+<p class="resposta">Em 9 de outubro de 2026, a Semtle abriu ao público a HMJE (훈민정음), uma linguagem em que o código são frases em coreano. Este blog começa por ela, e daqui para a frente eu acompanho cada versão.</p></header>
+<aside class="ficha" aria-label="Ficha"><h2>Ficha</h2><dl>
+<div><dt>Estado</dt><dd>Em acompanhamento</dd></div>
+<div><dt>Tipo</dt><dd>Apresentação</dd></div>
+<div><dt>Publicado em</dt><dd><time datetime="2026-12-16">2026-12-16</time></dd></div>
+<div><dt>Testado em</dt><dd><time datetime="2026-12-16">2026-12-16</time></dd></div>
+<div><dt>Versões</dt><dd>HMJE 1.0.0-beta.3, LLVM 22.1.8</dd></div>
+<div><dt>Máquina</dt><dd>Windows 11 x64</dd></div>
+<div><dt>Exemplo</dt><dd><a href="https://github.com/luizcmarin/bancada/tree/main/exemplos/primeira-frase">exemplos/primeira-frase</a></dd></div>
+<div><dt>Documentação oficial</dt><dd><a href="https://hmje.semtle.net/docs">hmje.semtle.net</a>, em coreano e inglês</dd></div>
+</dl></aside>
+<div class="texto">
+<p>Na Coreia, 9 de outubro é o Dia do Hangul, o alfabeto coreano. Em 2026 a data fez cem anos, e foi nesse dia que a Semtle
+<a href="https://semtle.net/newsroom/hunminjeongeum-programming-language">apresentou</a> a linguagem de programação 훈민정음, &quot;Hunminjeongeum&quot;, e o
+ambiente de desenvolvimento dela. O nome é o mesmo que o alfabeto recebeu do rei Sejong no século 15. A sigla é HMJE.
+Em uma semana, segundo a Semtle, 31 veículos da imprensa deram a notícia.</p>
+<p>Eu sou brasileiro e não leio coreano. Mesmo assim, já fiz um jogo e um motor de desenho com ela, com a ajuda de uma IA para ler e escrever.</p>
+<h2>O que é</h2>
+<ul>
+<li><strong>Compilada e de tipos estáticos.</strong> O compilador confere os tipos e, pelo LLVM, gera um executável do próprio sistema.</li>
+<li><strong>Escrita nela mesma.</strong> A parte do compilador que lê o código e confere os tipos é feita em HMJE. O ambiente de desenvolvimento também.</li>
+<li><strong>Para quase tudo.</strong> A proposta é fazer aplicativos de celular, programas de computador e servidores. As ferramentas rodam em macOS, Windows 11 e Linux.</li>
+<li><strong>Gratuita, com o código à vista.</strong> Dá para ler, modificar e usar no trabalho, mas a licença não deixa redistribuir as ferramentas, e ela mesma avisa que não
+é uma licença de código aberto. O código do ambiente de desenvolvimento é fechado.</li>
+</ul>
+<h2>Como é um programa</h2>
+<p>Tenho 10 moedas e cada pão custa 3. Quantos pães eu compro?</p>
+<div class="codigo"><div><span>pao.hmje</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko"><span class="pc">함수</span> 앱시작<span class="pt">은</span>
+    <span class="pc">변수</span> 돈<span class="pt">은</span> <span class="nu">10</span><span class="pc">이다</span>.
+    <span class="pc">변수</span> 빵<span class="pt">은</span> <span class="nu">0</span><span class="pc">이다</span>.
+    돈 &gt;= <span class="nu">3</span><span class="pc">일</span> <span class="pc">동안</span>
+        돈<span class="pt">은</span> 돈 - <span class="nu">3</span><span class="pc">이다</span>.
+        빵<span class="pt">은</span> 빵 + <span class="nu">1</span><span class="pc">이다</span>.
+    <span class="pc">만약</span> 빵<span class="pt">이</span> <span class="nu">3</span><span class="pc">이면</span>
+        <span class="tx">"빵 </span><span class="it">\(빵)</span><span class="tx">개, 남은 돈 </span><span class="it">\(돈)</span><span class="tx">"</span><span class="pt">을</span> <span class="pc">출력한다</span>.</code></pre></div>
+<p>Linha por linha, quase ao pé da letra:</p>
+<div class="tabela"><table>
+<thead>
+<tr><th>Em HMJE</th><th>Em português</th></tr>
+</thead>
+<tbody>
+<tr><td><code>함수 앱시작은</code></td><td>A função &quot;início do aplicativo&quot; é:</td></tr>
+<tr><td><code>변수 돈은 10이다.</code></td><td>A variável dinheiro é 10.</td></tr>
+<tr><td><code>변수 빵은 0이다.</code></td><td>A variável pão é 0.</td></tr>
+<tr><td><code>돈 &gt;= 3일 동안</code></td><td>Enquanto dinheiro for maior ou igual a 3:</td></tr>
+<tr><td><code>돈은 돈 - 3이다.</code></td><td>O dinheiro é dinheiro menos 3.</td></tr>
+<tr><td><code>빵은 빵 + 1이다.</code></td><td>O pão é pão mais 1.</td></tr>
+<tr><td><code>만약 빵이 3이면</code></td><td>Se o pão for 3:</td></tr>
+<tr><td><code>&quot;…&quot;을 출력한다.</code></td><td>Escreve &quot;…&quot;.</td></tr>
+</tbody>
+</table></div>
+<p>Não há chaves nem ponto e vírgula. O recuo marca os blocos, o ponto final encerra a frase, e o verbo vem no fim, como no coreano falado.</p>
+<p><span class="prova medido" title="Rodou na minha máquina, e você pode repetir">medido</span>O programa compila e escreve <code>빵 3개, 남은 돈 1</code>: três pães, sobra 1. O executável tem 679.424 bytes.</p>
+<h2>E se a frase tiver um erro de coreano?</h2>
+<p>Em coreano, pedacinhos chamados partículas grudam na palavra e dizem o papel dela na frase. Alguns mudam conforme o som: depois de
+consoante se escreve <code>은</code>, e depois de vogal, <code>는</code>. Quem está aprendendo troca. Eu quis saber se o compilador se importa, e fiz duas cópias erradas do
+programa.</p>
+<p><span class="prova medido" title="Rodou na minha máquina, e você pode repetir">medido</span>O resultado das três versões:</p>
+<div class="tabela"><table>
+<thead>
+<tr><th>Versão</th><th>Compila</th><th>Aviso</th><th>Saída</th></tr>
+</thead>
+<tbody>
+<tr><td>certa</td><td>sim</td><td>nenhum</td><td><code>빵 3개, 남은 돈 1</code></td></tr>
+<tr><td>duas partículas trocadas (<code>돈는</code> e <code>&quot;…&quot;를</code>)</td><td>sim</td><td>nenhum</td><td>igual</td></tr>
+<tr><td>sem o ponto final na última frase</td><td>sim</td><td>falta o ponto, com a linha já corrigida</td><td>igual</td></tr>
+</tbody>
+</table></div>
+<p>A falta do ponto está na documentação: é obrigatório, mas por enquanto o compilador só avisa e segue. Sobre a partícula trocada, não achei nada
+escrito.</p>
+<p><span class="prova deduzido" title="Leitura e raciocínio: pode estar errado">deduzido</span>Para quem não fala coreano, isso ajuda: uma troca típica de iniciante não impediu o programa de rodar. Testei só esses dois casos, e
+não sei se vale para toda partícula e para todo tipo de frase.</p>
+<h2>Dois meses, três versões</h2>
+<div class="tabela"><table>
+<thead>
+<tr><th>Versão</th><th>Data</th><th>O que trouxe</th></tr>
+</thead>
+<tbody>
+<tr><td>beta 1</td><td>2026‑10‑09</td><td>a primeira versão pública</td></tr>
+<tr><td>beta 2</td><td>2026‑10‑27</td><td>o tratamento de falhas, o depurador e o servidor de linguagem para editores</td></tr>
+<tr><td>beta 3</td><td>2026‑11‑30</td><td>o compilador refeito por dentro, uma revisão de segurança de memória e bibliotecas já compiladas no ambiente de desenvolvimento</td></tr>
+</tbody>
+</table></div>
+<p>É uma beta, e as notas de cada versão dizem isso com clareza. A gramática ainda pode mudar, e há uma seção do que não funciona e outra de como
+adaptar o código antigo. Um exemplo do que vem: chamar uma função solta, como <code>표시(3).</code>, hoje dá aviso e na próxima versão será erro.</p>
+<h2>O que eu vou acompanhar</h2>
+<p>A cada versão nova, quero responder aqui:</p>
+<ol>
+<li><strong>O que eu já fiz ainda compila?</strong> E o que precisei mudar.</li>
+<li><strong>Como está no Windows 11?</strong> É o que eu uso. Na beta 3, as próprias notas avisam que o pacote do Windows ainda vem sem as bibliotecas já
+compiladas, por isso a primeira compilação demora mais do que no Mac, e sem assinatura digital, por isso o sistema mostra um alerta ao abrir.</li>
+<li><strong>O que mudou na escrita?</strong> Uma frase que ficou mais natural, ou uma regra que ficou mais firme.</li>
+<li><strong>O que eu relatei foi resolvido?</strong> Repito o teste e atualizo o artigo, com a data.</li>
+</ol>
+<p>Não vou adivinhar para onde ela vai. Conto o que saiu, o que testei e o que ainda não sei. Quando o engano for meu, ele fica à vista.</p>
+<p>O próximo artigo volta no tempo: conta de onde veio essa ideia. E traz um convidado azul.</p>
+<h2>Para saber mais</h2>
+<ul>
+<li><a href="https://semtle.net/newsroom/hunminjeongeum-programming-language">O anúncio da Semtle</a> e <a href="https://semtle.net/newsroom/hunminjeongeum-in-the-press">as reportagens que ela reuniu</a>.</li>
+<li><a href="https://github.com/Semtle-Inc/hmje">O código, as notas de cada versão e os instaladores</a>.</li>
+</ul>
+<div class="quem"><img src="../marca.png" width="64" height="64" alt=""><p>Escrito por Luiz Marin, na informática desde 1983. <a href="../sobre/">Mais sobre mim</a></p></div></div>
+</article>
+</div></main>
+<footer class="pe"><div class="caixa">
+<p>Página pessoal de Luiz Marin, sem vínculo com a Semtle Inc., o KAIST ou a Microsoft. HMJE é marca de 오현우. Windows é marca do grupo Microsoft.</p>
+<p>Textos, fotos de tela e código do site em <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>; os exemplos, em <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>, sem obrigação de crédito. Os meus retratos e os desenhos do Gureum ficam de fora. Texto e testes de Luiz Marin, com a ajuda de IA (Claude).</p>
+<p><a href="https://github.com/luizcmarin/bancada/issues">Achou um erro?</a> &nbsp; <a href="../atom.xml">Novidades (Atom)</a></p>
+</div></footer>
+</body>
+</html>

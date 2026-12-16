@@ -1,0 +1,17 @@
+{
+  "tipo": "historia",
+  "estado": "acompanhando",
+  "assuntos": ["hmje"],
+  "sim": "2026-12-16",
+  "data": "2026-12-16",
+  "lido": "2026-12-16",
+  "versoes": "HMJE 1.0.0-beta.3",
+  "documentacao": "https://hmje.semtle.net/docs",
+  "fotos": {
+    "1443.jpg": "desenho do Gureum feito com IA para hmje/hmje-historia, reduzido",
+    "2022.jpg": "desenho do Gureum feito com IA para hmje/hmje-historia, reduzido",
+    "2024.jpg": "desenho do Gureum feito com IA para hmje/hmje-historia, com o texto corrigido, reduzido",
+    "2026.jpg": "o quadro da direita do desenho de 2026 de hmje/hmje-historia: o da esquerda tem o logo da HMJE e ficou fora"
+  },
+  "ordem": 2
+}

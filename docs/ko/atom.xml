@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ko">
+<title>Minha bancada</title><subtitle>프로그램이 어떻게 움직이는지 알 때까지 뜯어보고, 알아낸 것을 적습니다.</subtitle>
+<id>https://bancada.luizcmarin.com.br/ko/</id>
+<link href="https://bancada.luizcmarin.com.br/ko/"/><link rel="self" href="https://bancada.luizcmarin.com.br/ko/atom.xml"/>
+<updated>2026-12-16T12:00:00Z</updated>
+<author><name>Luiz Marin</name></author>
+<entry><title>한국어로 쓰는 프로그래밍 언어, HMJE</title><id>https://bancada.luizcmarin.com.br/ko/hmje-lancamento/</id><link href="https://bancada.luizcmarin.com.br/ko/hmje-lancamento/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>10월에 무엇이 공개되었는지, 문장으로 된 프로그램은 어떤 모습인지, 앞으로 무엇을 지켜볼지 적었습니다.</summary></entry>
+<entry><title>글자에서 프로그래밍 언어로, HMJE 이야기</title><id>https://bancada.luizcmarin.com.br/ko/historia-da-hmje/</id><link href="https://bancada.luizcmarin.com.br/ko/historia-da-hmje/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>세종대왕에서 학교 동아리와 긴 멈춤을 지나 2026년의 공개까지. 구름이가 처음 나옵니다.</summary></entry>
+</feed>
