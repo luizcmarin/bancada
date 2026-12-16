@@ -1,9 +1,8 @@
-/** O que o site diz fora dos artigos, em cada língua. O nome do blog é o mesmo nas três. */
+/** O que o site diz fora dos artigos, em cada língua, com o nome do blog. */
 
 export const LINGUAS = ['pt', 'ko', 'en'] as const;
 export type Lingua = (typeof LINGUAS)[number];
 
-export const NOME = 'Minha bancada';
 export const ENDERECO = 'https://bancada.luizcmarin.com.br/';
 export const REPOSITORIO = 'https://github.com/luizcmarin/bancada';
 
@@ -13,6 +12,8 @@ export type Tipo = 'analise' | 'construcao' | 'medida' | 'nota' | 'apresentacao'
 
 interface Textos {
   readonly tag: string;
+  /** O nome do blog. */
+  readonly nome: string;
   readonly lingua: string;
   readonly frase: string;
   /** O título da página inicial, em duas linhas, e o que se lê em cima da régua. */
@@ -69,6 +70,7 @@ interface Textos {
 export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
   pt: {
     tag: 'pt-BR',
+    nome: 'Minha bancada',
     lingua: 'Português',
     frase: 'Aqui eu desmonto programas até entender como funcionam, e conto o que achei.',
     abertura: ['Comecei em 1983.', 'Ainda não terminei.'],
@@ -80,7 +82,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     inicio: 'Início',
     gureum: 'Gureum',
     sobre: 'Sobre',
-    quem: 'Escrito por Luiz Marin, na informática desde 1983.',
+    quem: 'Escrito por Luiz Marin.',
     maisSobre: 'Mais sobre mim',
     assuntos: { hmje: 'HMJE', windows: 'Windows', graficos: 'Gráficos', ferramentas: 'Ferramentas' },
     estados: {
@@ -121,7 +123,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     vinculo:
       'Página pessoal de Luiz Marin, sem vínculo com a Semtle Inc., o KAIST ou a Microsoft. HMJE é marca de 오현우. Windows é marca do grupo Microsoft.',
     licenca: (mit, mit0) =>
-      `Textos, fotos de tela e código do site em <a href="${mit}">MIT</a>; os exemplos, em <a href="${mit0}">MIT-0</a>, sem obrigação de crédito. Os meus retratos e os desenhos do Gureum ficam de fora. Texto e testes de Luiz Marin, com a ajuda de IA.`,
+      `Textos, fotos de tela e código do site em <a href="${mit}">MIT</a>; os exemplos, em <a href="${mit0}">MIT-0</a>, sem obrigação de crédito. Os meus retratos e os desenhos do Gureum são meus. Texto e testes de Luiz Marin, com a ajuda de IA.`,
     erro: 'Achou um erro?',
     novidades: 'Novidades (Atom)',
     naoAchei: 'Esta página não existe.',
@@ -129,6 +131,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
   },
   ko: {
     tag: 'ko',
+    nome: '나의 작업대',
     lingua: '한국어',
     frase: '프로그램이 어떻게 움직이는지 알 때까지 뜯어보고, 알아낸 것을 적습니다.',
     abertura: ['1983년에 시작했습니다.', '아직 끝나지 않았습니다.'],
@@ -140,7 +143,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     inicio: '처음',
     gureum: '구름이',
     sobre: '소개',
-    quem: '글쓴이 루이스 마린은 1983년부터 컴퓨터와 함께해 왔습니다.',
+    quem: '글쓴이는 루이스 마린입니다.',
     maisSobre: '글쓴이 소개',
     assuntos: { hmje: 'HMJE', windows: 'Windows', graficos: '그래픽', ferramentas: '도구' },
     estados: {
@@ -181,7 +184,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     vinculo:
       'Luiz Marin의 개인 페이지이며 Semtle Inc., KAIST, Microsoft와 관계가 없습니다. HMJE는 오현우의 상표이고, Windows는 Microsoft 그룹의 상표입니다.',
     licenca: (mit, mit0) =>
-      `글, 화면 사진, 사이트 코드는 <a href="${mit}">MIT</a>, 예제는 출처 표시 의무가 없는 <a href="${mit0}">MIT-0</a>입니다. 제 초상과 구름이 그림은 여기에 들어가지 않습니다. 글과 시험은 Luiz Marin이 AI의 도움을 받아 했습니다.`,
+      `글, 화면 사진, 사이트 코드는 <a href="${mit}">MIT</a>, 예제는 출처 표시 의무가 없는 <a href="${mit0}">MIT-0</a>입니다. 제 초상과 구름이 그림의 권리는 저에게 있습니다. 글과 시험은 Luiz Marin이 AI의 도움을 받아 했습니다.`,
     erro: '틀린 곳을 찾으셨나요?',
     novidades: '새 글 (Atom)',
     naoAchei: '없는 페이지입니다.',
@@ -189,6 +192,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
   },
   en: {
     tag: 'en',
+    nome: 'My workbench',
     lingua: 'English',
     frase: 'I take programs apart until I understand how they work, and write down what I find.',
     abertura: ['I started in 1983.', 'I am not done yet.'],
@@ -200,7 +204,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     inicio: 'Home',
     gureum: 'Gureum',
     sobre: 'About',
-    quem: 'Written by Luiz Marin, working with computers since 1983.',
+    quem: 'Written by Luiz Marin.',
     maisSobre: 'More about me',
     assuntos: { hmje: 'HMJE', windows: 'Windows', graficos: 'Graphics', ferramentas: 'Tools' },
     estados: {
@@ -241,7 +245,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     vinculo:
       'A personal page by Luiz Marin, not affiliated with Semtle Inc., KAIST or Microsoft. HMJE is a trademark of 오현우. Windows is a trademark of the Microsoft group of companies.',
     licenca: (mit, mit0) =>
-      `Text, screenshots and site code under <a href="${mit}">MIT</a>; the examples under <a href="${mit0}">MIT-0</a>, no attribution required. My portraits and the Gureum drawings are not included. Written and tested by Luiz Marin, with the help of AI.`,
+      `Text, screenshots and site code under <a href="${mit}">MIT</a>; the examples under <a href="${mit0}">MIT-0</a>, no attribution required. My portraits and the Gureum drawings are mine. Written and tested by Luiz Marin, with the help of AI.`,
     erro: 'Found a mistake?',
     novidades: 'News (Atom)',
     naoAchei: 'This page does not exist.',

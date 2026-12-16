@@ -4,10 +4,10 @@ resposta: As frutas do meu jogo sumiam quando giravam, e eu relatei um defeito d
 resumo: As frutas sumiam da caixa, e eu culpei a biblioteca. A resposta estava numa tabela da documentação.
 ---
 
-O Pomar é um jogo que eu levei da web para a HMJE. As frutas caem numa caixa, rolam e se juntam. Na primeira versão, a pontuação subia, mas a
+O Frutas é um jogo que eu levei da web para a HMJE. As frutas caem numa caixa, rolam e se juntam. Na primeira versão, a pontuação subia, mas a
 caixa parecia vazia.
 
-![À esquerda, o jogo com 61 pontos e a caixa vazia; à direita, com 64 pontos e as frutas no fundo da caixa](pomar.png "O Pomar antes e depois. As frutas da esquerda existem, mas foram parar fora da caixa.")
+![À esquerda, o jogo com 61 pontos e a caixa vazia; à direita, com 64 pontos e as frutas no fundo da caixa](frutas.png "O Frutas antes e depois. As frutas da esquerda existem, mas foram parar fora da caixa.")
 
 Cada fruta era uma imagem com duas propriedades: o deslocamento (`오프셋`), que a leva ao lugar, e o giro (`회전`). Sem o giro, tudo certo. Com
 ele, as frutas iam parar longe.
@@ -19,7 +19,7 @@ Na HMJE é o segundo. Arraste o giro:
 
 ::peca giro::
 
-No painel da esquerda a fruta dá a volta em torno do lugar de origem, e quanto maior o deslocamento, maior a volta. No Pomar, uma fruta no fundo da caixa
+No painel da esquerda a fruta dá a volta em torno do lugar de origem, e quanto maior o deslocamento, maior a volta. No Frutas, uma fruta no fundo da caixa
 estava a centenas de pontos da origem. Um giro de 90 graus bastava para tirá-la da tela.
 
 ## O que medimos

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>LLVM 22가 받아들이던 것을 LLVM 23은 거부합니다 · 나의 작업대</title>
+<meta name="description" content="지금 Windows에 HMJE를 설치하면 LLVM 23이 함께 설치되고, 가장 작은 프로그램도 빌드되지 않습니다. 이 오류를 알아보는 방법과 써야 할 버전을 적었습니다.">
+<meta property="og:title" content="LLVM 22가 받아들이던 것을 LLVM 23은 거부합니다 · 나의 작업대">
+<meta property="og:description" content="지금 Windows에 HMJE를 설치하면 LLVM 23이 함께 설치되고, 가장 작은 프로그램도 빌드되지 않습니다. 이 오류를 알아보는 방법과 써야 할 버전을 적었습니다.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://bancada.luizcmarin.com.br/ko/llvm-23/">
+<link rel="alternate" hreflang="pt-BR" href="https://bancada.luizcmarin.com.br/llvm-23/">
+<link rel="alternate" hreflang="ko" href="https://bancada.luizcmarin.com.br/ko/llvm-23/">
+<link rel="alternate" type="application/atom+xml" title="나의 작업대" href="../../ko/atom.xml">
+<link rel="icon" href="../../marca.png" type="image/png">
+<link rel="stylesheet" href="../../estilo.css">
+<script src="../../tema.js"></script>
+<script type="module" src="../../pagina.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">본문으로 가기</a>
+<div class="aviso"><div class="caixa">이 글은 번역입니다. <a href="../../llvm-23/">원문은 포르투갈어입니다.</a></div></div>
+<header class="alto"><div class="caixa">
+<a class="nome" href="../../ko/"><img src="../../marca.png" width="44" height="44" alt="">나의 작업대</a>
+<nav aria-label="페이지"><a href="../../ko/">처음</a><a href="../../ko/gureum/">구름이</a><a href="../../ko/sobre/">소개</a></nav>
+<nav aria-label="언어"><a href="../../llvm-23/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../../ko/llvm-23/" lang="ko" hreflang="ko" aria-current="true">한국어</a></nav>
+<button class="tema" type="button" hidden data-claro="밝은 테마로 바꾸기" data-escuro="어두운 테마로 바꾸기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<main id="texto">
+<div class="caixa">
+<article class="artigo">
+<header><h1>LLVM 22가 받아들이던 것을 LLVM 23은 거부합니다</h1>
+<p class="resposta">Windows에서 HMJE beta 3을 쓸 때, 제가 시험한 프로그램은 LLVM 23으로 하나도 빌드되지 않았습니다. 두 줄짜리 프로그램도 마찬가지입니다. 이 상황이 바뀌기 전까지는 LLVM 22.1.8을 별도의 폴더에 설치하고 HMJE가 그것을 쓰도록 지정하면 됩니다.</p></header>
+<aside class="ficha" aria-label="시험 정보"><h2>시험 정보</h2><dl>
+<div><dt>상태</dt><dd>보고함</dd></div>
+<div><dt>종류</dt><dd>분석</dd></div>
+<div><dt>올린 날</dt><dd><time datetime="2026-12-16">2026-12-16</time></dd></div>
+<div><dt>시험한 날</dt><dd><time datetime="2026-12-16">2026-12-16</time></dd></div>
+<div><dt>버전</dt><dd>HMJE 1.0.0-beta.3, LLVM 22.1.8 e 23.1.7</dd></div>
+<div><dt>컴퓨터</dt><dd>Windows 11 x64</dd></div>
+<div><dt>보고</dt><dd><a href="https://github.com/Semtle-Inc/hmje/issues/1">Issue 1</a></dd></div>
+<div><dt>예제</dt><dd><a href="https://github.com/luizcmarin/bancada/tree/main/exemplos/llvm-23">exemplos/llvm-23</a></dd></div>
+<div><dt>공식 문서</dt><dd><a href="https://hmje.semtle.net/docs">hmje.semtle.net</a>, 한국어와 영어</dd></div>
+</dl></aside>
+<div class="texto">
+<p>HMJE는 프로그램을 LLVM의 중간 언어로 바꾸고, <code>clang</code>이 그것으로 실행 파일을 만듭니다. 설치 안내는 <code>winget</code>으로 LLVM을 설치하라고 하는데, 지금은
+23.1.7 버전이 설치됩니다. 이 버전에서는 빌드가 여기서 멈춥니다.</p>
+<div class="codigo"><div><span>오류 메시지</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code>error: invalid LLVM IR input: promise argument must refer to an alloca</code></pre></div>
+<h2>재현 방법</h2>
+<div class="codigo"><div><span>duas-linhas.hmje</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko"><span class="pc">함수</span> 앱시작<span class="pt">은</span>
+    <span class="tx">"하나"</span><span class="pt">를</span> <span class="pc">출력한다</span>.</code></pre></div>
+<p>화면에 &quot;하나&quot;를 출력할 뿐인 프로그램입니다. LLVM 23이 기본 위치에 설치되어 있다면 다음과 같이 실행합니다.</p>
+<div class="codigo"><div><span>PowerShell에서</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code>$env:HMJE_WINDOWS_CLANG = &#x27;C:\Program Files\LLVM\bin\clang.exe&#x27;
+hmjec duas-linhas.hmje --target windows-exe -o um.exe</code></pre></div>
+<h2>측정한 것</h2>
+<p><span class="prova medido" title="제 컴퓨터에서 실행한 결과이며, 직접 해 보실 수 있습니다">측정</span>같은 컴퓨터에서 같은 날, 프로그램 세 개를 두 버전으로 빌드했습니다.</p>
+<div class="tabela"><table>
+<thead>
+<tr><th>프로그램</th><th>LLVM 22.1.8</th><th>LLVM 23.1.7</th><th>거부된 코루틴</th></tr>
+</thead>
+<tbody>
+<tr><td>두 줄짜리</td><td>빌드와 실행 성공</td><td>실패</td><td>13</td></tr>
+<tr><td>기다리지 않는 숫자 세기</td><td>빌드와 실행 성공</td><td>실패</td><td>13</td></tr>
+<tr><td>기다리면서 하는 같은 숫자 세기</td><td>빌드와 실행 성공</td><td>실패</td><td>15</td></tr>
+</tbody>
+</table></div>
+<p><em>코루틴</em>은 중간에 멈췄다가 나중에 이어서 실행할 수 있는 함수입니다. 화면을 멈추지 않고 기다리는 일을 코루틴으로 합니다.</p>
+<p><span class="prova medido" title="제 컴퓨터에서 실행한 결과이며, 직접 해 보실 수 있습니다">측정</span>설치 상태를 진단하는 <code>hmjec --환경점검</code>은 두 버전을 모두 통과로 표시합니다. 이 명령은 <code>clang</code>이 있는지를 확인하므로, 진단만 따라가는
+사람은 문제를 알 수 없습니다.</p>
+<h2>원인이라고 생각하는 것</h2>
+<p><span class="prova deduzido" title="읽고 생각한 내용이라 틀릴 수 있습니다">추정</span>세 번째 프로그램에는 기다리는 함수가 두 개 있고, 거부된 수는 13에서 15로 늘어납니다. 나머지 13개는 모든 프로그램에 함께 들어가는 라이브러리에서
+나오는 것 같습니다. 그래서 아무것도 기다리지 않는 프로그램도 실패합니다.</p>
+<p>저도 처음에는 잘못 알았습니다. 기다리는 함수가 있는 프로그램만 실패한다고 보고했는데, 그런 함수가 없는 프로그램을 시험하지 않았기 때문입니다.</p>
+<p><span class="prova deduzido" title="읽고 생각한 내용이라 틀릴 수 있습니다">추정</span>코루틴은 저마다 값 하나를 메모리에 두고, 그 위치를 LLVM에 알려 줍니다. 제 예제에서 생성된 코드를 보면 그 주소가 먼저 형 변환을
+거칩니다.</p>
+<div class="codigo"><div><span>espera.hmje에서 생성된 코드의 일부</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code>%t2 = alloca i8
+%t3 = bitcast i8* %t2 to i8*
+%t4 = call token @llvm.coro.id(i32 1, i8* %t3, i8* null, i8* null)</code></pre></div>
+<p><span class="prova deduzido" title="읽고 생각한 내용이라 틀릴 수 있습니다">추정</span>이 변환은 아무것도 바꾸지 않습니다. 들어간 형과 나온 형이 같습니다. LLVM 22는 변환 너머의 원래 주소를 찾아보았습니다. LLVM 23은 중간에 아무것도
+거치지 않은 원래 주소를 요구하는 것 같고, 오류 메시지도 그렇게 말합니다.</p>
+<h2>우회 방법</h2>
+<ol>
+<li><a href="https://github.com/llvm/llvm-project/releases/tag/llvmorg-22.1.8">22.1.8 버전 페이지</a>에서 <code>clang+llvm-22.1.8-x86_64-pc-windows-msvc.tar.xz</code>를 내려받습니다.</li>
+<li><code>C:\LLVM-22</code>처럼 이 버전만 두는 폴더에 압축을 풉니다.</li>
+<li>HMJE에 위치를 알려 주고 터미널을 새로 엽니다.</li>
+</ol>
+<div class="codigo"><div><span>PowerShell에서</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code>[Environment]::SetEnvironmentVariable(&#x27;HMJE_WINDOWS_CLANG&#x27;, &#x27;C:\LLVM-22\bin\clang.exe&#x27;, &#x27;User&#x27;)</code></pre></div>
+<p>이렇게 하면 다른 프로그램이 쓰는 LLVM 23은 그대로 두어도 됩니다. <code>winget</code>으로도 22.1.8을 설치할 수 있지만, 전체 업데이트를 하면 다시 23으로
+바뀔 수 있습니다.</p>
+<h2>아직 모르는 것</h2>
+<ul>
+<li>LLVM 23의 어떤 변경에서 이 요구가 생겼는지 모릅니다.</li>
+<li>Mac과 Linux에서도 일어나는지 모릅니다. Windows에서만 시험했습니다.</li>
+<li>23.1.6보다 앞선 23 버전도 거부했는지 모릅니다. 23.1.6은 거부했습니다.</li>
+</ul>
+<div class="quem"><img src="../../marca.png" width="64" height="64" alt=""><p>글쓴이는 루이스 마린입니다. <a href="../../ko/sobre/">글쓴이 소개</a></p></div></div>
+</article>
+</div></main>
+<footer class="pe"><div class="caixa">
+<p>Luiz Marin의 개인 페이지이며 Semtle Inc., KAIST, Microsoft와 관계가 없습니다. HMJE는 오현우의 상표이고, Windows는 Microsoft 그룹의 상표입니다.</p>
+<p>글, 화면 사진, 사이트 코드는 <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>, 예제는 출처 표시 의무가 없는 <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>입니다. 제 초상과 구름이 그림의 권리는 저에게 있습니다. 글과 시험은 Luiz Marin이 AI의 도움을 받아 했습니다.</p>
+<p><a href="https://github.com/luizcmarin/bancada/issues">틀린 곳을 찾으셨나요?</a> &nbsp; <a href="../../ko/atom.xml">새 글 (Atom)</a></p>
+</div></footer>
+</body>
+</html>

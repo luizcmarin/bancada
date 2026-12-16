@@ -21,7 +21,7 @@
 <body>
 <a class="pular" href="#texto">Ir para o texto</a>
 <header class="alto"><div class="caixa">
-<a class="nome" href="../" lang="pt-BR"><img src="../marca.png" width="44" height="44" alt="">Minha bancada</a>
+<a class="nome" href="../"><img src="../marca.png" width="44" height="44" alt="">Minha bancada</a>
 <nav aria-label="Páginas"><a href="../">Início</a><a href="../gureum/">Gureum</a><a href="../sobre/">Sobre</a></nav>
 <nav aria-label="Idioma"><a href="../deslocar-e-girar/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português</a><a href="../ko/deslocar-e-girar/" lang="ko" hreflang="ko">한국어</a></nav>
 <button class="tema" type="button" hidden data-claro="Usar o tema claro" data-escuro="Usar o tema escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
@@ -42,9 +42,9 @@
 <div><dt>Documentação oficial</dt><dd><a href="https://hmje.semtle.net/docs">hmje.semtle.net</a>, em coreano e inglês</dd></div>
 </dl></aside>
 <div class="texto">
-<p>O Pomar é um jogo que eu levei da web para a HMJE. As frutas caem numa caixa, rolam e se juntam. Na primeira versão, a pontuação subia, mas a
+<p>O Frutas é um jogo que eu levei da web para a HMJE. As frutas caem numa caixa, rolam e se juntam. Na primeira versão, a pontuação subia, mas a
 caixa parecia vazia.</p>
-<figure><img src="./pomar.png" width="1104" height="923" alt="À esquerda, o jogo com 61 pontos e a caixa vazia; à direita, com 64 pontos e as frutas no fundo da caixa" loading="lazy"><figcaption>O Pomar antes e depois. As frutas da esquerda existem, mas foram parar fora da caixa.</figcaption></figure>
+<figure><img src="./frutas.png" width="1104" height="886" alt="À esquerda, o jogo com 61 pontos e a caixa vazia; à direita, com 64 pontos e as frutas no fundo da caixa" loading="lazy"><figcaption>O Frutas antes e depois. As frutas da esquerda existem, mas foram parar fora da caixa.</figcaption></figure>
 <p>Cada fruta era uma imagem com duas propriedades: o deslocamento (<code>오프셋</code>), que a leva ao lugar, e o giro (<code>회전</code>). Sem o giro, tudo certo. Com
 ele, as frutas iam parar longe.</p>
 <h2>O que acontece</h2>
@@ -66,7 +66,7 @@ Na HMJE é o segundo. Arraste o giro:</p>
 </div>
 <label class="deslizar">Giro <input type="range" min="0" max="360" step="5" value="90"> <output>90°</output></label>
 <p class="nota">O quadrado tracejado é o lugar no layout. A seta é o deslocamento, sempre o mesmo.</p></div></div>
-<p>No painel da esquerda a fruta dá a volta em torno do lugar de origem, e quanto maior o deslocamento, maior a volta. No Pomar, uma fruta no fundo da caixa
+<p>No painel da esquerda a fruta dá a volta em torno do lugar de origem, e quanto maior o deslocamento, maior a volta. No Frutas, uma fruta no fundo da caixa
 estava a centenas de pontos da origem. Um giro de 90 graus bastava para tirá-la da tela.</p>
 <h2>O que medimos</h2>
 <p>Fiz um programa com três quadrados. À esquerda, o deslocamento e o giro estão no mesmo elemento. À direita, um elemento de fora desloca e um
@@ -106,12 +106,12 @@ ordem fixa, mas nela o elemento gira no lugar, já deslocado. Levei o costume ju
 <h2>O que aprendi</h2>
 <p>O meu relato tinha foto, programa mínimo e até um contorno que funcionava. Faltou perguntar se o comportamento era o combinado.
 Desde então, leio a documentação da propriedade antes de escrever a palavra &quot;defeito&quot;.</p>
-<div class="quem"><img src="../marca.png" width="64" height="64" alt=""><p>Escrito por Luiz Marin, na informática desde 1983. <a href="../sobre/">Mais sobre mim</a></p></div></div>
+<div class="quem"><img src="../marca.png" width="64" height="64" alt=""><p>Escrito por Luiz Marin. <a href="../sobre/">Mais sobre mim</a></p></div></div>
 </article>
 </div></main>
 <footer class="pe"><div class="caixa">
 <p>Página pessoal de Luiz Marin, sem vínculo com a Semtle Inc., o KAIST ou a Microsoft. HMJE é marca de 오현우. Windows é marca do grupo Microsoft.</p>
-<p>Textos, fotos de tela e código do site em <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>; os exemplos, em <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>, sem obrigação de crédito. Os meus retratos e os desenhos do Gureum ficam de fora. Texto e testes de Luiz Marin, com a ajuda de IA.</p>
+<p>Textos, fotos de tela e código do site em <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>; os exemplos, em <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>, sem obrigação de crédito. Os meus retratos e os desenhos do Gureum são meus. Texto e testes de Luiz Marin, com a ajuda de IA.</p>
 <p><a href="https://github.com/luizcmarin/bancada/issues">Achou um erro?</a> &nbsp; <a href="../atom.xml">Novidades (Atom)</a></p>
 </div></footer>
 </body>

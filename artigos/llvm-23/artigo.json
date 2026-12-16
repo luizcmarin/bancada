@@ -1,0 +1,14 @@
+{
+  "tipo": "analise",
+  "estado": "relatado",
+  "assuntos": ["hmje", "windows"],
+  "sim": "2026-12-16",
+  "data": "2026-12-16",
+  "testado": "2026-12-16",
+  "versoes": "HMJE 1.0.0-beta.3, LLVM 22.1.8 e 23.1.7",
+  "maquina": "Windows 11 x64",
+  "issue": "https://github.com/Semtle-Inc/hmje/issues/1",
+  "exemplo": "llvm-23",
+  "documentacao": "https://hmje.semtle.net/docs",
+  "ordem": 4
+}

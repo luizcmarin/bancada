@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ko">
-<title>Minha bancada</title><subtitle>프로그램이 어떻게 움직이는지 알 때까지 뜯어보고, 알아낸 것을 적습니다.</subtitle>
+<title>나의 작업대</title><subtitle>프로그램이 어떻게 움직이는지 알 때까지 뜯어보고, 알아낸 것을 적습니다.</subtitle>
 <id>https://bancada.luizcmarin.com.br/ko/</id>
 <link href="https://bancada.luizcmarin.com.br/ko/"/><link rel="self" href="https://bancada.luizcmarin.com.br/ko/atom.xml"/>
 <updated>2026-12-16T12:00:00Z</updated>
 <author><name>Luiz Marin</name></author>
 <entry><title>hmje-svg: 한국어로 쓴 SVG 엔진</title><id>https://bancada.luizcmarin.com.br/ko/motor-svg-em-hmje/</id><link href="https://bancada.luizcmarin.com.br/ko/motor-svg-em-hmje/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>무엇을 그리는지, 어떻게 쓰는지, 맞게 그렸는지 어떻게 확인했는지, 무엇이 아직 부족한지 적었습니다.</summary></entry>
 <entry><title>결함이 아니었던 결함: 옮기기와 돌리기의 순서</title><id>https://bancada.luizcmarin.com.br/ko/deslocar-e-girar/</id><link href="https://bancada.luizcmarin.com.br/ko/deslocar-e-girar/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>과일이 상자에서 사라졌고, 저는 라이브러리를 탓했습니다. 답은 공식 문서의 표에 있었습니다.</summary></entry>
+<entry><title>LLVM 22가 받아들이던 것을 LLVM 23은 거부합니다</title><id>https://bancada.luizcmarin.com.br/ko/llvm-23/</id><link href="https://bancada.luizcmarin.com.br/ko/llvm-23/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>지금 Windows에 HMJE를 설치하면 LLVM 23이 함께 설치되고, 가장 작은 프로그램도 빌드되지 않습니다. 이 오류를 알아보는 방법과 써야 할 버전을 적었습니다.</summary></entry>
+<entry><title>125%에서도 선명한 아이콘: HMJE로 쓴 SVG 엔진</title><id>https://bancada.luizcmarin.com.br/ko/icone-nitido-em-125/</id><link href="https://bancada.luizcmarin.com.br/ko/icone-nitido-em-125/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>Windows 11 노트북 중에는 화면 배율이 125%인 것이 많습니다. 배율을 적용하기 전에 계산한 그림은 도중에 모양이 흐트러집니다. 얼마나 흐트러지는지 재 보았습니다.</summary></entry>
 <entry><title>글자에서 프로그래밍 언어로, HMJE 이야기</title><id>https://bancada.luizcmarin.com.br/ko/historia-da-hmje/</id><link href="https://bancada.luizcmarin.com.br/ko/historia-da-hmje/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>세종대왕에서 학교 동아리와 긴 멈춤을 지나 2026년의 공개까지. 구름이가 처음 나옵니다.</summary></entry>
 <entry><title>한국어로 쓰는 프로그래밍 언어, HMJE</title><id>https://bancada.luizcmarin.com.br/ko/hmje-lancamento/</id><link href="https://bancada.luizcmarin.com.br/ko/hmje-lancamento/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>10월에 무엇이 공개되었는지, 문장으로 된 프로그램은 어떤 모습인지, 앞으로 무엇을 지켜볼지 적었습니다.</summary></entry>
 </feed>

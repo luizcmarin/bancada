@@ -82,4 +82,4 @@ KAIST 새내기가 된 오현우 님은 셈틀 팀을 이끌고 메타버스 개
 - 1443년의 글자: [국가기록원](https://theme.archives.go.kr/next/koreaOfRecord/hangul.do), [국립국어원](https://www.korean.go.kr/hangeul/origin/001.html)
 - 다른 기사: [셈틀의 목록](https://semtle.net/newsroom/hunminjeongeum-in-the-press)
 
-사실과 다른 곳이 있으면 알려 주십시오. 날짜와 함께 이곳에서 고치겠습니다.
+사실과 다른 곳이 있으면 알려 주십시오. 바로 고치겠습니다.

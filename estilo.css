@@ -81,10 +81,10 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 600; line-height: 1.15; te
 .dito { display: inline-block; font-weight: 600; color: #f2c14e; }
 .dito.chega { animation: chega 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
 
-.regua ol { --em: 6; position: relative; display: grid; grid-template-columns: repeat(7, 1fr); list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--sobre-base); }
+.regua ol { --em: 8; position: relative; display: grid; grid-template-columns: repeat(9, 1fr); list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--sobre-base); }
 /* Os riscos da régua: dez por linguagem. */
-.regua ol::before { content: ''; position: absolute; inset: 0 0 auto; height: 0.5rem; background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.55) 0 1px, transparent 1px calc(100% / 70)); }
-.regua ol::after { content: ''; position: absolute; top: -2px; left: 0; width: calc(100% / 7); height: 5px; background: #f2c14e; transform: translateX(calc(var(--em) * 100%)); transition: transform 0.45s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.regua ol::before { content: ''; position: absolute; inset: 0 0 auto; height: 0.5rem; background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.55) 0 1px, transparent 1px calc(100% / 90)); }
+.regua ol::after { content: ''; position: absolute; top: -2px; left: 0; width: calc(100% / 9); height: 5px; background: #f2c14e; transform: translateX(calc(var(--em) * 100%)); transition: transform 0.45s cubic-bezier(0.3, 0.8, 0.3, 1); }
 .regua button { width: 100%; padding: 1rem 0 0.6rem; border: 0; background: none; color: inherit; font: 0.9375rem/1.3 var(--titulo); text-align: left; cursor: pointer; }
 .regua button:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .regua button[aria-pressed='true'] { color: #f2c14e; font-weight: 600; }
@@ -241,6 +241,14 @@ th { font-weight: 600; }
   .ficha dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.25rem; }
   .texto { grid-row: 3; }
   .lista li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Nove linguagens não cabem lado a lado: elas quebram a linha, e o risco passa para debaixo da escolhida. */
+@media (max-width: 44rem) {
+  .regua ol { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+  .regua ol::before, .regua ol::after { display: none; }
+  .regua button { padding: 0.8rem 0 0.4rem; font-size: 0.9375rem; }
+  .regua button[aria-pressed='true'] { box-shadow: inset 0 -2px #f2c14e; }
 }
 
 @media (max-width: 34rem) {

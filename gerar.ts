@@ -23,7 +23,6 @@ import {
   type Estado,
   type Lingua,
   LINGUAS,
-  NOME,
   REPOSITORIO,
   TEXTOS,
   type Tipo,
@@ -186,6 +185,8 @@ const LINGUAGENS = [
   ['COBOL', 'DISPLAY ', '"Oi"', '.'],
   ['Clipper', '? ', '"Oi"', ''],
   ['Clarion', 'MESSAGE(', "'Oi'", ')'],
+  ['Delphi', 'ShowMessage(', "'Oi'", ');'],
+  ['Visual Basic', 'MsgBox ', '"Oi"', ''],
   ['PHP', 'echo ', '"Oi"', ';'],
   ['C#', 'Console.WriteLine(', '"Oi"', ');'],
   ['HMJE', '', '"안녕"', '을 출력한다.'],
@@ -268,7 +269,7 @@ export async function gerar(destino: string, opcoes: { rascunhos: boolean; aoViv
     const raiz = subir(aqui);
     const casa = raiz + pastaDaLingua(p.lingua);
     const atual = (sim: boolean): string => (sim ? ' aria-current="page"' : '');
-    const titulo = p.caminho === '' ? NOME : `${p.titulo} · ${NOME}`;
+    const titulo = p.caminho === '' ? t.nome : `${p.titulo} · ${t.nome}`;
     const alternativas = p.linguas.length > 1 ? p.linguas : [];
     escrever(
       `${aqui}index.html`,
@@ -284,7 +285,7 @@ export async function gerar(destino: string, opcoes: { rascunhos: boolean; aoViv
 <meta property="og:description" content="${escapar(p.descricao)}">
 <meta property="og:type" content="${p.artigo === true ? 'article' : 'website'}">
 <link rel="canonical" href="${ENDERECO}${aqui}">
-${alternativas.map((l) => `<link rel="alternate" hreflang="${TEXTOS[l].tag}" href="${ENDERECO}${pastaDaLingua(l)}${p.caminho}">\n`).join('')}<link rel="alternate" type="application/atom+xml" title="${NOME}" href="${casa}atom.xml">
+${alternativas.map((l) => `<link rel="alternate" hreflang="${TEXTOS[l].tag}" href="${ENDERECO}${pastaDaLingua(l)}${p.caminho}">\n`).join('')}<link rel="alternate" type="application/atom+xml" title="${t.nome}" href="${casa}atom.xml">
 <link rel="icon" href="${raiz}marca.png" type="image/png">
 <link rel="stylesheet" href="${raiz}estilo.css">
 <script src="${raiz}tema.js"></script>
@@ -293,7 +294,7 @@ ${alternativas.map((l) => `<link rel="alternate" hreflang="${TEXTOS[l].tag}" hre
 <body>
 <a class="pular" href="#texto">${t.pular}</a>${p.aviso === undefined ? '' : `\n<div class="aviso"><div class="caixa">${p.aviso}</div></div>`}
 <header class="alto"><div class="caixa">
-<a class="nome" href="${casa}" lang="pt-BR"><img src="${raiz}marca.png" width="44" height="44" alt="">${NOME}</a>
+<a class="nome" href="${casa}"><img src="${raiz}marca.png" width="44" height="44" alt="">${t.nome}</a>
 <nav aria-label="${t.navSite}"><a href="${casa}"${atual(p.caminho === '')}>${t.inicio}</a>${paginas.filter(({ textos }) => textos[p.lingua] !== undefined).map(({ nome }) => `<a href="${casa}${nome}/"${atual(p.pagina === nome)}>${t[nome]}</a>`).join('')}</nav>${
         linguas.length < 2
           ? ''
@@ -360,7 +361,7 @@ ${viva === '' ? '' : `<div class="base">${viva}</div>`}
     pagina({
       caminho: '',
       lingua: l,
-      titulo: NOME,
+      titulo: t.nome,
       descricao: t.frase,
       linguas,
       ...aviso,
@@ -457,7 +458,7 @@ ${await corpoEmHtml(texto, l, pasta, raiz, fotos)}</div></article>`,
       `${pastaDaLingua(l)}atom.xml`,
       `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${t.tag}">
-<title>${NOME}</title><subtitle>${escapar(t.frase)}</subtitle>
+<title>${t.nome}</title><subtitle>${escapar(t.frase)}</subtitle>
 <id>${ENDERECO}${pastaDaLingua(l)}</id>
 <link href="${ENDERECO}${pastaDaLingua(l)}"/><link rel="self" href="${ENDERECO}${pastaDaLingua(l)}atom.xml"/>
 <updated>${publicados.map(({ ficha }) => instante(ficha)).toSorted().at(-1) ?? '2026-12-16T12:00:00Z'}</updated>
@@ -478,7 +479,7 @@ ${publicados
   const naoAchei = TEXTOS.pt;
   escrever(
     '404.html',
-    `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${naoAchei.naoAchei} · ${NOME}</title><link rel="stylesheet" href="/estilo.css"></head><body><main class="caixa"><h1 class="frase">${LINGUAS.map((l) => `<span lang="${TEXTOS[l].tag}">${TEXTOS[l].naoAchei}</span>`).join('<br>')}</h1><p><a href="/">${naoAchei.voltar}</a></p></main></body></html>\n`,
+    `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${naoAchei.naoAchei} · ${naoAchei.nome}</title><link rel="stylesheet" href="/estilo.css"></head><body><main class="caixa"><h1 class="frase">${LINGUAS.map((l) => `<span lang="${TEXTOS[l].tag}">${TEXTOS[l].naoAchei}</span>`).join('<br>')}</h1><p><a href="/">${naoAchei.voltar}</a></p></main></body></html>\n`,
   );
 
   for (const arquivo of ['estilo.css', 'pagina.js', 'tema.js', 'abertura.js']) escrever(arquivo, readFileSync(join(PASTA, arquivo), 'utf8'));

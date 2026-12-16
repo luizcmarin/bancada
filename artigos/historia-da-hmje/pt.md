@@ -86,4 +86,4 @@ oficial. Não é uma apuração independente. As falas em português são tradu�
   [Instituto Nacional da Língua Coreana](https://www.korean.go.kr/hangeul/origin/001.html).
 - Outras reportagens: [a lista da Semtle](https://semtle.net/newsroom/hunminjeongeum-in-the-press).
 
-Se algum fato estiver errado, me avise: corrijo aqui, com a data.
+Se algum fato estiver errado, me avise que eu corrijo.

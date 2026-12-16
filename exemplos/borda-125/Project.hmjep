@@ -1,0 +1,21 @@
+프로젝트 Borda의
+    버전은 "0.1.0"이다.
+
+모듈 SvgEngine의
+    원본 경로는 "Sources/SvgEngine"이고,
+    의존 라이브러리는
+        HmjeUI와,
+        HmjeGraphics와,
+        기반이다.
+
+모듈 Borda의
+    원본 경로는 "Sources/Borda"이고,
+    의존 모듈은 SvgEngine이고,
+    의존 라이브러리는
+        HmjeUI와,
+        HmjeGraphics와,
+        기반이다.
+
+앱 Borda의
+    시작 모듈은 Borda이고,
+    지원 플랫폼은 Windows 11 이상이다.
