@@ -14,6 +14,8 @@
 <link rel="alternate" hreflang="ko" href="https://bancada.luizcmarin.com.br/ko/hmje-lancamento/">
 <link rel="alternate" type="application/atom+xml" title="Minha bancada" href="../atom.xml">
 <link rel="icon" href="../marca.png" type="image/png">
+<link rel="apple-touch-icon" href="../icone-512.png">
+<link rel="manifest" href="../site.webmanifest">
 <link rel="stylesheet" href="../estilo.css">
 <script src="../tema.js"></script>
 <script type="module" src="../pagina.js"></script>
@@ -24,7 +26,8 @@
 <a class="nome" href="../"><img src="../marca.png" width="44" height="44" alt="">Minha bancada</a>
 <nav aria-label="Páginas"><a href="../">Início</a><a href="../gureum/">Gureum</a><a href="../sobre/">Sobre</a></nav>
 <nav aria-label="Idioma"><a href="../hmje-lancamento/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português</a><a href="../ko/hmje-lancamento/" lang="ko" hreflang="ko">한국어</a></nav>
-<button class="tema" type="button" hidden data-claro="Usar o tema claro" data-escuro="Usar o tema escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<div class="botoes"><button class="icone abre-acessibilidade" type="button" hidden aria-haspopup="dialog" aria-label="Acessibilidade" title="Acessibilidade"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 10l5 1.2 5-1.2M12 11.2v3l-2.2 4.3M12 14.2l2.2 4.3"/></g><circle cx="12" cy="7" r="1.6" fill="currentColor"/></svg></button>
+<button class="icone tema" type="button" hidden data-claro="Usar o tema claro" data-escuro="Usar o tema escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
 </div></header>
 <main id="texto">
 <div class="caixa">
@@ -138,6 +141,24 @@ compiladas, por isso a primeira compilação demora mais do que no Mac, e sem as
 <p>Página pessoal de Luiz Marin, sem vínculo com a Semtle Inc., o KAIST ou a Microsoft. HMJE é marca de 오현우. Windows é marca do grupo Microsoft.</p>
 <p>Textos, fotos de tela e código do site em <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>; os exemplos, em <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>, sem obrigação de crédito. Os meus retratos e os desenhos do Gureum são meus. Texto e testes de Luiz Marin, com a ajuda de IA.</p>
 <p><a href="https://github.com/luizcmarin/bancada/issues">Achou um erro?</a> &nbsp; <a href="../atom.xml">Novidades (Atom)</a></p>
+<p><button class="abre-atalho" type="button" hidden>Criar atalho na tela inicial</button></p>
 </div></footer>
+<dialog class="painel" id="acessibilidade" aria-labelledby="titulo-acessibilidade"><form method="dialog">
+<h2 id="titulo-acessibilidade">Acessibilidade</h2>
+<p>Muda na hora, vale para o site inteiro e fica só neste aparelho.</p>
+<fieldset><legend>Tamanho do texto</legend><label><input type="radio" name="texto" value="100" checked><span>100%</span></label><label><input type="radio" name="texto" value="115"><span>115%</span></label><label><input type="radio" name="texto" value="130"><span>130%</span></label><label><input type="radio" name="texto" value="150"><span>150%</span></label></fieldset>
+<label class="ajuste"><input type="checkbox" name="contraste" aria-describedby="explica-contraste"><span>Mais contraste</span><small id="explica-contraste">Cores mais fortes entre o texto e o fundo.</small></label>
+<label class="ajuste"><input type="checkbox" name="espaco" aria-describedby="explica-espaco"><span>Mais espaço no texto</span><small id="explica-espaco">Linhas, palavras e letras mais afastadas.</small></label>
+<label class="ajuste"><input type="checkbox" name="links" aria-describedby="explica-links"><span>Sublinhar todos os links</span><small id="explica-links">Também os do menu e os títulos.</small></label>
+<label class="ajuste"><input type="checkbox" name="parado" aria-describedby="explica-parado"><span>Parar as animações</span><small id="explica-parado">A abertura da página inicial fica parada.</small></label>
+<div class="acoes"><button type="button" class="padrao">Voltar ao padrão</button><button>Fechar</button></div>
+</form></dialog>
+<dialog class="painel" id="atalho" aria-labelledby="titulo-atalho"><form method="dialog">
+<h2 id="titulo-atalho">Criar atalho na tela inicial</h2>
+<ol data-aparelho="android" hidden><li>Abra o menu do navegador (os três pontinhos).</li><li>Toque em <strong>Adicionar à tela inicial</strong> e confirme.</li></ol>
+<ol data-aparelho="ios" hidden><li>Toque em <strong>Compartilhar</strong>, o quadrado com a seta para cima.</li><li>Role a lista e toque em <strong>Adicionar à Tela de Início</strong>.</li><li>Toque em <strong>Adicionar</strong>.</li></ol>
+<ul data-aparelho="computador" hidden><li>No Chrome ou no Edge, clique no ícone de instalar, no fim da barra de endereço, e confirme.</li><li>No Safari do Mac, abra o menu <strong>Arquivo</strong> e escolha <strong>Adicionar ao Dock</strong>.</li></ul>
+<div class="acoes"><button>Fechar</button></div>
+</form></dialog>
 </body>
 </html>

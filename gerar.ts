@@ -18,6 +18,8 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { dirname, join, resolve } from 'node:path';
 import { colorir } from './colorir.js';
 import {
+  type Ajuste,
+  type Aparelho,
   type Assunto,
   ENDERECO,
   type Estado,
@@ -225,6 +227,36 @@ function abertura(lingua: Lingua): string {
 `;
 }
 
+const TAMANHOS = [100, 115, 130, 150] as const;
+
+/** Os dois painéis que toda página tem: a acessibilidade e o passo a passo do atalho. Quem os abre é o `pagina.js`. */
+function paineis(lingua: Lingua): string {
+  const t = TEXTOS[lingua];
+  const tamanhos = TAMANHOS.map(
+    (n) => `<label><input type="radio" name="texto" value="${n}"${n === 100 ? ' checked' : ''}><span>${n}%</span></label>`,
+  ).join('');
+  const ajustes = (Object.keys(t.ajustes) as Ajuste[]).map((nome) => {
+    const [titulo, explica] = t.ajustes[nome];
+    return `<label class="ajuste"><input type="checkbox" name="${nome}" aria-describedby="explica-${nome}"><span>${titulo}</span><small id="explica-${nome}">${explica}</small></label>`;
+  });
+  const passos = (Object.keys(t.atalhoComo) as Aparelho[]).map(
+    (aparelho) =>
+      `<${aparelho === 'computador' ? 'ul' : 'ol'} data-aparelho="${aparelho}" hidden>${t.atalhoComo[aparelho].map((passo) => `<li>${passo}</li>`).join('')}</${aparelho === 'computador' ? 'ul' : 'ol'}>`,
+  );
+  return `<dialog class="painel" id="acessibilidade" aria-labelledby="titulo-acessibilidade"><form method="dialog">
+<h2 id="titulo-acessibilidade">${t.acessibilidade}</h2>
+<p>${t.acessibilidadeAjuda}</p>
+<fieldset><legend>${t.tamanhoDoTexto}</legend>${tamanhos}</fieldset>
+${ajustes.join('\n')}
+<div class="acoes"><button type="button" class="padrao">${t.padrao}</button><button>${t.fechar}</button></div>
+</form></dialog>
+<dialog class="painel" id="atalho" aria-labelledby="titulo-atalho"><form method="dialog">
+<h2 id="titulo-atalho">${t.atalho}</h2>
+${passos.join('\n')}
+<div class="acoes"><button>${t.fechar}</button></div>
+</form></dialog>`;
+}
+
 interface Pagina {
   /** O caminho sem a língua, com barra no fim: `''` é a inicial, `llvm-23/` um artigo. */
   readonly caminho: string;
@@ -287,6 +319,8 @@ export async function gerar(destino: string, opcoes: { rascunhos: boolean; aoViv
 <link rel="canonical" href="${ENDERECO}${aqui}">
 ${alternativas.map((l) => `<link rel="alternate" hreflang="${TEXTOS[l].tag}" href="${ENDERECO}${pastaDaLingua(l)}${p.caminho}">\n`).join('')}<link rel="alternate" type="application/atom+xml" title="${t.nome}" href="${casa}atom.xml">
 <link rel="icon" href="${raiz}marca.png" type="image/png">
+<link rel="apple-touch-icon" href="${raiz}icone-512.png">
+<link rel="manifest" href="${casa}site.webmanifest">
 <link rel="stylesheet" href="${raiz}estilo.css">
 <script src="${raiz}tema.js"></script>
 <script type="module" src="${raiz}pagina.js"></script>${opcoes.aoVivo === true ? '\n<script type="module" src="/ao-vivo.js"></script>' : ''}
@@ -300,7 +334,8 @@ ${alternativas.map((l) => `<link rel="alternate" hreflang="${TEXTOS[l].tag}" hre
           ? ''
           : `\n<nav aria-label="${t.navLinguas}">${linguas.map((l) => `<a href="${raiz}${pastaDaLingua(l)}${p.linguas.includes(l) ? p.caminho : ''}" lang="${TEXTOS[l].tag}" hreflang="${TEXTOS[l].tag}"${l === p.lingua ? ' aria-current="true"' : ''}>${TEXTOS[l].lingua}</a>`).join('')}</nav>`
       }
-<button class="tema" type="button" hidden data-claro="${t.temaClaro}" data-escuro="${t.temaEscuro}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<div class="botoes"><button class="icone abre-acessibilidade" type="button" hidden aria-haspopup="dialog" aria-label="${t.acessibilidade}" title="${t.acessibilidade}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 10l5 1.2 5-1.2M12 11.2v3l-2.2 4.3M12 14.2l2.2 4.3"/></g><circle cx="12" cy="7" r="1.6" fill="currentColor"/></svg></button>
+<button class="icone tema" type="button" hidden data-claro="${t.temaClaro}" data-escuro="${t.temaEscuro}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
 </div></header>
 <main id="texto">
 ${p.abertura ?? ''}<div class="caixa">
@@ -310,7 +345,9 @@ ${p.conteudo}
 <p>${t.vinculo}</p>
 <p>${t.licenca(`${REPOSITORIO}/blob/main/LICENSE`, `${REPOSITORIO}/blob/main/exemplos/LICENSE`)}</p>
 <p><a href="${REPOSITORIO}/issues">${t.erro}</a> &nbsp; <a href="${casa}atom.xml">${t.novidades}</a></p>
+<p><button class="abre-atalho" type="button" hidden>${t.atalho}</button></p>
 </div></footer>
+${paineis(p.lingua)}
 </body>
 </html>
 `,
@@ -452,6 +489,27 @@ ${await corpoEmHtml(texto, l, pasta, raiz, fotos)}</div></article>`,
       });
     }
 
+    // O que o aparelho lê para pôr o blog na tela inicial. O `minimal-ui` deixa o botão de voltar, que um site de leitura pede.
+    escrever(
+      `${pastaDaLingua(l)}site.webmanifest`,
+      `${JSON.stringify({
+        name: t.nome,
+        short_name: t.nome,
+        description: t.frase,
+        lang: t.tag,
+        start_url: './',
+        scope: subir(pastaDaLingua(l)),
+        display: 'minimal-ui',
+        background_color: '#f4f6f5',
+        theme_color: '#14564a',
+        icons: [
+          { src: `${subir(pastaDaLingua(l))}marca.png`, sizes: '192x192', type: 'image/png' },
+          { src: `${subir(pastaDaLingua(l))}icone-512.png`, sizes: '512x512', type: 'image/png' },
+          { src: `${subir(pastaDaLingua(l))}icone-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      })}\n`,
+    );
+
     const publicados = meus.filter(({ ficha }) => ficha.data !== null);
     const instante = (ficha: Ficha): string => `${ficha.revisto ?? ficha.data}T12:00:00Z`;
     escrever(
@@ -479,11 +537,11 @@ ${publicados
   const naoAchei = TEXTOS.pt;
   escrever(
     '404.html',
-    `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${naoAchei.naoAchei} · ${naoAchei.nome}</title><link rel="stylesheet" href="/estilo.css"></head><body><main class="caixa"><h1 class="frase">${LINGUAS.map((l) => `<span lang="${TEXTOS[l].tag}">${TEXTOS[l].naoAchei}</span>`).join('<br>')}</h1><p><a href="/">${naoAchei.voltar}</a></p></main></body></html>\n`,
+    `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${naoAchei.naoAchei} · ${naoAchei.nome}</title><link rel="stylesheet" href="/estilo.css"><script src="/tema.js"></script></head><body><main class="caixa"><h1 class="frase">${LINGUAS.map((l) => `<span lang="${TEXTOS[l].tag}">${TEXTOS[l].naoAchei}</span>`).join('<br>')}</h1><p><a href="/">${naoAchei.voltar}</a></p></main></body></html>\n`,
   );
 
   for (const arquivo of ['estilo.css', 'pagina.js', 'tema.js', 'abertura.js']) escrever(arquivo, readFileSync(join(PASTA, arquivo), 'utf8'));
-  cpSync(join(PASTA, 'marca.png'), join(destino, 'marca.png'));
+  for (const imagem of ['marca.png', 'icone-512.png']) cpSync(join(PASTA, imagem), join(destino, imagem));
   cpSync(join(PASTA, 'pecas'), join(destino, 'pecas'), { recursive: true });
   for (const [de, nome] of [...artigos.map((a) => ['artigos', a.nome] as const), ...PAGINAS.map((p) => ['paginas', p] as const)]) {
     const pasta = join(PASTA, de, nome);

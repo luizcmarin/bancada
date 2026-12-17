@@ -1,4 +1,4 @@
-// O que toda página faz: liga o tema, a abertura, as peças e os botões de copiar.
+// O que toda página faz: liga o tema, a acessibilidade, o atalho, a abertura, as peças e os botões de copiar.
 
 const raiz = document.documentElement;
 const doSistema = matchMedia('(prefers-color-scheme: dark)');
@@ -25,6 +25,57 @@ botaoDoTema.addEventListener('click', () => {
     // Sem armazenamento, a escolha vale só nesta página.
   }
   dizerTema();
+});
+
+// Tocar fora do painel também fecha.
+for (const painel of document.querySelectorAll('.painel')) {
+  painel.addEventListener('click', (evento) => {
+    if (evento.target === painel) painel.close();
+  });
+}
+
+// `acessibilidade` e `atalho` vêm do tema.js.
+const painel = document.querySelector('#acessibilidade');
+const campos = painel.querySelector('form').elements;
+const mostrarEscolhas = () => {
+  const { texto, ...ajustes } = acessibilidade.ler();
+  campos.texto.value = texto;
+  for (const [nome, ligado] of Object.entries(ajustes)) campos[nome].checked = ligado;
+  // Quem já pediu menos movimento ao sistema não o desfaz aqui.
+  campos.parado.disabled = matchMedia('(prefers-reduced-motion: reduce)').matches;
+};
+const abrePainel = document.querySelector('.abre-acessibilidade');
+abrePainel.hidden = false;
+abrePainel.addEventListener('click', () => {
+  mostrarEscolhas();
+  painel.showModal();
+});
+painel.addEventListener('change', ({ target }) => {
+  const valor = target.type === 'checkbox' ? target.checked : target.value;
+  acessibilidade.guardar({ ...acessibilidade.escolhas, [target.name]: valor });
+});
+painel.querySelector('.padrao').addEventListener('click', () => {
+  acessibilidade.guardar({});
+  mostrarEscolhas();
+});
+
+const criarAtalho = document.querySelector('.abre-atalho');
+// Quem abriu pelo atalho já o tem.
+criarAtalho.hidden = !matchMedia('(display-mode: browser)').matches || navigator.standalone === true;
+addEventListener('appinstalled', () => (criarAtalho.hidden = true));
+criarAtalho.addEventListener('click', async () => {
+  const { oferta } = atalho;
+  if (oferta !== null) {
+    atalho.oferta = null; // cada oferta serve uma vez
+    await oferta.prompt();
+    return;
+  }
+  // O iPad se apresenta como Mac, mas tem tela de toque.
+  const ios = /iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const aparelho = ios ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : 'computador';
+  const passos = document.querySelector('#atalho');
+  for (const lista of passos.querySelectorAll('[data-aparelho]')) lista.hidden = lista.dataset.aparelho !== aparelho;
+  passos.showModal();
 });
 
 const abertura = document.querySelector('.abertura');

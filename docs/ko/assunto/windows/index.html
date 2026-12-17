@@ -14,6 +14,8 @@
 <link rel="alternate" hreflang="ko" href="https://bancada.luizcmarin.com.br/ko/assunto/windows/">
 <link rel="alternate" type="application/atom+xml" title="나의 작업대" href="../../../ko/atom.xml">
 <link rel="icon" href="../../../marca.png" type="image/png">
+<link rel="apple-touch-icon" href="../../../icone-512.png">
+<link rel="manifest" href="../../../ko/site.webmanifest">
 <link rel="stylesheet" href="../../../estilo.css">
 <script src="../../../tema.js"></script>
 <script type="module" src="../../../pagina.js"></script>
@@ -24,7 +26,8 @@
 <a class="nome" href="../../../ko/"><img src="../../../marca.png" width="44" height="44" alt="">나의 작업대</a>
 <nav aria-label="페이지"><a href="../../../ko/">처음</a><a href="../../../ko/gureum/">구름이</a><a href="../../../ko/sobre/">소개</a></nav>
 <nav aria-label="언어"><a href="../../../assunto/windows/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../../../ko/assunto/windows/" lang="ko" hreflang="ko" aria-current="true">한국어</a></nav>
-<button class="tema" type="button" hidden data-claro="밝은 테마로 바꾸기" data-escuro="어두운 테마로 바꾸기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<div class="botoes"><button class="icone abre-acessibilidade" type="button" hidden aria-haspopup="dialog" aria-label="접근성" title="접근성"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 10l5 1.2 5-1.2M12 11.2v3l-2.2 4.3M12 14.2l2.2 4.3"/></g><circle cx="12" cy="7" r="1.6" fill="currentColor"/></svg></button>
+<button class="icone tema" type="button" hidden data-claro="밝은 테마로 바꾸기" data-escuro="어두운 테마로 바꾸기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
 </div></header>
 <main id="texto">
 <div class="caixa">
@@ -39,6 +42,24 @@
 <p>Luiz Marin의 개인 페이지이며 Semtle Inc., KAIST, Microsoft와 관계가 없습니다. HMJE는 오현우의 상표이고, Windows는 Microsoft 그룹의 상표입니다.</p>
 <p>글, 화면 사진, 사이트 코드는 <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>, 예제는 출처 표시 의무가 없는 <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>입니다. 제 초상과 구름이 그림의 권리는 저에게 있습니다. 글과 시험은 Luiz Marin이 AI의 도움을 받아 했습니다.</p>
 <p><a href="https://github.com/luizcmarin/bancada/issues">틀린 곳을 찾으셨나요?</a> &nbsp; <a href="../../../ko/atom.xml">새 글 (Atom)</a></p>
+<p><button class="abre-atalho" type="button" hidden>홈 화면에 바로가기 만들기</button></p>
 </div></footer>
+<dialog class="painel" id="acessibilidade" aria-labelledby="titulo-acessibilidade"><form method="dialog">
+<h2 id="titulo-acessibilidade">접근성</h2>
+<p>바로 바뀌고 사이트 전체에 적용되며, 이 기기에만 저장됩니다.</p>
+<fieldset><legend>글자 크기</legend><label><input type="radio" name="texto" value="100" checked><span>100%</span></label><label><input type="radio" name="texto" value="115"><span>115%</span></label><label><input type="radio" name="texto" value="130"><span>130%</span></label><label><input type="radio" name="texto" value="150"><span>150%</span></label></fieldset>
+<label class="ajuste"><input type="checkbox" name="contraste" aria-describedby="explica-contraste"><span>대비 높이기</span><small id="explica-contraste">글자와 배경의 색 차이를 더 크게 합니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="espaco" aria-describedby="explica-espaco"><span>글 간격 넓히기</span><small id="explica-espaco">줄, 낱말, 글자 사이를 넓힙니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="links" aria-describedby="explica-links"><span>모든 링크에 밑줄 긋기</span><small id="explica-links">메뉴와 제목의 링크에도 긋습니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="parado" aria-describedby="explica-parado"><span>움직임 멈추기</span><small id="explica-parado">첫 페이지의 애니메이션을 멈춥니다.</small></label>
+<div class="acoes"><button type="button" class="padrao">기본값으로 되돌리기</button><button>닫기</button></div>
+</form></dialog>
+<dialog class="painel" id="atalho" aria-labelledby="titulo-atalho"><form method="dialog">
+<h2 id="titulo-atalho">홈 화면에 바로가기 만들기</h2>
+<ol data-aparelho="android" hidden><li>브라우저 메뉴(점 세 개)를 엽니다.</li><li><strong>홈 화면에 추가</strong>를 누르고 확인합니다.</li></ol>
+<ol data-aparelho="ios" hidden><li><strong>공유</strong>(위쪽 화살표가 있는 네모)를 누릅니다.</li><li>목록을 내려 <strong>홈 화면에 추가</strong>를 누릅니다.</li><li><strong>추가</strong>를 누릅니다.</li></ol>
+<ul data-aparelho="computador" hidden><li>Chrome이나 Edge에서는 주소 표시줄 끝의 설치 아이콘을 누르고 확인합니다.</li><li>Mac의 Safari에서는 <strong>파일</strong> 메뉴에서 <strong>Dock에 추가</strong>를 고릅니다.</li></ul>
+<div class="acoes"><button>닫기</button></div>
+</form></dialog>
 </body>
 </html>

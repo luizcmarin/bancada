@@ -8,6 +8,9 @@ export const REPOSITORIO = 'https://github.com/luizcmarin/bancada';
 
 export type Assunto = 'hmje' | 'windows' | 'graficos' | 'ferramentas';
 export type Estado = 'relatado' | 'corrigido' | 'nao-era' | 'proprio' | 'acompanhando';
+/** O que o painel de acessibilidade liga e desliga, além do tamanho do texto; o `tema.js` conhece os mesmos nomes. */
+export type Ajuste = 'contraste' | 'espaco' | 'links' | 'parado';
+export type Aparelho = 'android' | 'ios' | 'computador';
 export type Tipo = 'analise' | 'construcao' | 'medida' | 'nota' | 'apresentacao' | 'historia';
 
 interface Textos {
@@ -21,6 +24,16 @@ interface Textos {
   readonly regua: string;
   readonly temaClaro: string;
   readonly temaEscuro: string;
+  readonly acessibilidade: string;
+  readonly acessibilidadeAjuda: string;
+  readonly tamanhoDoTexto: string;
+  /** Cada ajuste: o nome e o que ele faz. */
+  readonly ajustes: Readonly<Record<Ajuste, readonly [string, string]>>;
+  readonly padrao: string;
+  readonly fechar: string;
+  readonly atalho: string;
+  /** O passo a passo do atalho, para o navegador que não deixa a página oferecê-lo. */
+  readonly atalhoComo: Readonly<Record<Aparelho, readonly string[]>>;
   readonly artigos: string;
   readonly maisNovo: string;
   readonly inicio: string;
@@ -77,6 +90,30 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     regua: 'O mesmo “oi”, nas linguagens por onde passei. Toque em uma.',
     temaClaro: 'Usar o tema claro',
     temaEscuro: 'Usar o tema escuro',
+    acessibilidade: 'Acessibilidade',
+    acessibilidadeAjuda: 'Muda na hora, vale para o site inteiro e fica só neste aparelho.',
+    tamanhoDoTexto: 'Tamanho do texto',
+    ajustes: {
+      contraste: ['Mais contraste', 'Cores mais fortes entre o texto e o fundo.'],
+      espaco: ['Mais espaço no texto', 'Linhas, palavras e letras mais afastadas.'],
+      links: ['Sublinhar todos os links', 'Também os do menu e os títulos.'],
+      parado: ['Parar as animações', 'A abertura da página inicial fica parada.'],
+    },
+    padrao: 'Voltar ao padrão',
+    fechar: 'Fechar',
+    atalho: 'Criar atalho na tela inicial',
+    atalhoComo: {
+      android: ['Abra o menu do navegador (os três pontinhos).', 'Toque em <strong>Adicionar à tela inicial</strong> e confirme.'],
+      ios: [
+        'Toque em <strong>Compartilhar</strong>, o quadrado com a seta para cima.',
+        'Role a lista e toque em <strong>Adicionar à Tela de Início</strong>.',
+        'Toque em <strong>Adicionar</strong>.',
+      ],
+      computador: [
+        'No Chrome ou no Edge, clique no ícone de instalar, no fim da barra de endereço, e confirme.',
+        'No Safari do Mac, abra o menu <strong>Arquivo</strong> e escolha <strong>Adicionar ao Dock</strong>.',
+      ],
+    },
     artigos: 'Artigos',
     maisNovo: 'O artigo mais novo',
     inicio: 'Início',
@@ -138,6 +175,30 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     regua: '제가 거쳐 온 언어로 쓴 같은 인사입니다. Oi는 포르투갈어로 안녕입니다. 하나를 눌러 보십시오.',
     temaClaro: '밝은 테마로 바꾸기',
     temaEscuro: '어두운 테마로 바꾸기',
+    acessibilidade: '접근성',
+    acessibilidadeAjuda: '바로 바뀌고 사이트 전체에 적용되며, 이 기기에만 저장됩니다.',
+    tamanhoDoTexto: '글자 크기',
+    ajustes: {
+      contraste: ['대비 높이기', '글자와 배경의 색 차이를 더 크게 합니다.'],
+      espaco: ['글 간격 넓히기', '줄, 낱말, 글자 사이를 넓힙니다.'],
+      links: ['모든 링크에 밑줄 긋기', '메뉴와 제목의 링크에도 긋습니다.'],
+      parado: ['움직임 멈추기', '첫 페이지의 애니메이션을 멈춥니다.'],
+    },
+    padrao: '기본값으로 되돌리기',
+    fechar: '닫기',
+    atalho: '홈 화면에 바로가기 만들기',
+    atalhoComo: {
+      android: ['브라우저 메뉴(점 세 개)를 엽니다.', '<strong>홈 화면에 추가</strong>를 누르고 확인합니다.'],
+      ios: [
+        '<strong>공유</strong>(위쪽 화살표가 있는 네모)를 누릅니다.',
+        '목록을 내려 <strong>홈 화면에 추가</strong>를 누릅니다.',
+        '<strong>추가</strong>를 누릅니다.',
+      ],
+      computador: [
+        'Chrome이나 Edge에서는 주소 표시줄 끝의 설치 아이콘을 누르고 확인합니다.',
+        'Mac의 Safari에서는 <strong>파일</strong> 메뉴에서 <strong>Dock에 추가</strong>를 고릅니다.',
+      ],
+    },
     artigos: '글',
     maisNovo: '가장 새로운 글',
     inicio: '처음',
@@ -199,6 +260,30 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     regua: 'The same “oi”, Portuguese for “hi”, in the languages I have used. Pick one.',
     temaClaro: 'Use the light theme',
     temaEscuro: 'Use the dark theme',
+    acessibilidade: 'Accessibility',
+    acessibilidadeAjuda: 'Changes apply at once, to the whole site, and stay on this device only.',
+    tamanhoDoTexto: 'Text size',
+    ajustes: {
+      contraste: ['More contrast', 'Stronger colors between text and background.'],
+      espaco: ['More space in the text', 'Lines, words and letters further apart.'],
+      links: ['Underline every link', 'The menu and the titles too.'],
+      parado: ['Stop the animations', 'The opening of the home page stays still.'],
+    },
+    padrao: 'Back to the default',
+    fechar: 'Close',
+    atalho: 'Add a shortcut to the home screen',
+    atalhoComo: {
+      android: ['Open the browser menu (the three dots).', 'Tap <strong>Add to Home screen</strong> and confirm.'],
+      ios: [
+        'Tap <strong>Share</strong>, the square with the arrow pointing up.',
+        'Scroll the list and tap <strong>Add to Home Screen</strong>.',
+        'Tap <strong>Add</strong>.',
+      ],
+      computador: [
+        'In Chrome or Edge, click the install icon at the end of the address bar and confirm.',
+        'In Safari on a Mac, open the <strong>File</strong> menu and choose <strong>Add to Dock</strong>.',
+      ],
+    },
     artigos: 'Articles',
     maisNovo: 'The newest article',
     inicio: 'Home',

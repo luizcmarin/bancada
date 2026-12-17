@@ -9,7 +9,8 @@ export function ligar(abertura) {
   const depois = abertura.querySelector('.depois');
   const regua = abertura.querySelector('.regua ol');
   const botoes = [...regua.querySelectorAll('button')];
-  const parado = matchMedia('(prefers-reduced-motion: reduce)');
+  // O sistema ou o painel de acessibilidade: o tema.js junta os dois no `data-parado`.
+  const parado = () => document.documentElement.dataset.parado !== undefined;
   let vez = 0;
 
   const marcar = (botao) => {
@@ -26,7 +27,7 @@ export function ligar(abertura) {
   /** Apaga o que está em volta do "Oi" e escreve o da próxima. Devolve se chegou ao fim sem ser interrompida. */
   const trocar = async (botao, minha, ritmo) => {
     marcar(botao);
-    if (parado.matches) {
+    if (parado()) {
       escrever(botao);
       return true;
     }
@@ -61,7 +62,7 @@ export function ligar(abertura) {
   }
 
   const abrir = async () => {
-    if (parado.matches) {
+    if (parado()) {
       abertura.classList.add('pronta');
       return;
     }
@@ -74,6 +75,11 @@ export function ligar(abertura) {
     await espera(700);
     abertura.classList.add('pronta');
     for (const botao of botoes) {
+      // Mandaram parar no meio: vai direto à última.
+      if (parado()) {
+        if (minha === vez) void trocar(botoes.at(-1), minha, 0);
+        return;
+      }
       if (minha !== vez || !(await trocar(botao, minha, 34))) return;
       await espera(520);
     }
