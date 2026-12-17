@@ -11,13 +11,15 @@ fim da página.
 ## 1443: as letras
 
 Há quase 600 anos, na Coreia, escrevia-se principalmente com caracteres chineses. Eles tinham sido feitos para outra língua e eram difíceis de
-aprender. Muita gente tinha o que dizer e não conseguia pôr no papel.
+aprender. Muita gente tinha o que dizer e não conseguia pôr no papel. No inverno de 1443, o **rei Sejong** criou 28 letras novas. 
 
-No inverno de 1443, o **rei Sejong** criou 28 letras novas. Em 1446 saiu o livro que as explicava. O nome delas era **훈민정음**, "Hunminjeongeum": os
+![Rei Sejong pensando numa solução](1443.jpg "O Gureum imagina como estava difícil.")
+
+Em 1446 saiu o livro que as explicava. O nome delas era **훈민정음**, "Hunminjeongeum": os
 sons corretos para ensinar o povo. O prefácio diz para que serviam: que cada pessoa as aprendesse com facilidade e as usasse com conforto todos
 os dias.
 
-![Cinco Gureuns sentados numa sala tradicional coreana, escrevendo com pincel e examinando tipos de impressão](1443.jpg "O Gureum, cinco vezes, imagina como foi. É um desenho, não um documento.")
+![Rei Sejong apresenta a solução](1446.jpg "O Gureum pensando no futuro fica feliz.")
 
 ## Um clube de escola
 
@@ -68,7 +70,7 @@ No anúncio, Oh disse:
 
 > "Para mim, o Hunminjeongeum foi voltar a um começo antigo; a partir de hoje, espero que seja o novo começo de alguém."
 
-![O Gureum pensativo, com a mão no queixo](2026.jpg "O Gureum pergunta: “era aqui que vocês queriam chegar?”.")
+![Rei Sejong e a HMJE](2026.jpg "O futuro a partir do passado.")
 
 Para mim, foi um começo. Programo em casa, no Brasil, numa língua que não sei ler. O que vem depois, eu conto aqui, versão por versão. O Gureum volta quando a história pedir.
 
