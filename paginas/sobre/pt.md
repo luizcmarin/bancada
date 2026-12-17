@@ -6,7 +6,7 @@ foto: retrato.jpg
 fotoMostra: Retrato de Luiz Marin, sorrindo, de óculos
 ---
 
-Nasci em 1965 e comecei na informática em 1983. De lá para cá já programei em BASIC, COBOL, Clipper, Clarion, Delphi, Visual Basic, PHP e C#, e em vários
+Nasci em 1965 e comecei na informática em 1983. De lá para cá já programei em BASIC, COBOL, Clipper, Clarion, Delphi, Visual Basic, PHP, Kotlin e C#, e em vários
 projetos de código aberto. A HMJE é a mais nova da lista.
 
 Este blog é a minha mesa de trabalho. Quando descubro alguma coisa mexendo num programa, anoto aqui: o que aconteceu, como cheguei à resposta e,

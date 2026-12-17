@@ -3,8 +3,9 @@
 <title>Minha bancada</title><subtitle>Aqui eu desmonto programas até entender como funcionam, e conto o que achei.</subtitle>
 <id>https://bancada.luizcmarin.com.br/</id>
 <link href="https://bancada.luizcmarin.com.br/"/><link rel="self" href="https://bancada.luizcmarin.com.br/atom.xml"/>
-<updated>2026-12-16T12:00:00Z</updated>
+<updated>2026-12-17T12:00:00Z</updated>
 <author><name>Luiz Marin</name></author>
+<entry><title>Nove linguagens depois, a HMJE</title><id>https://bancada.luizcmarin.com.br/dez-linguagens-e-a-hmje/</id><link href="https://bancada.luizcmarin.com.br/dez-linguagens-e-a-hmje/"/><published>2026-12-17T12:00:00Z</published><updated>2026-12-17T12:00:00Z</updated><summary>COBOL, BASIC, Clipper, Clarion, Visual Basic, Delphi, PHP, C# e Kotlin ao lado da HMJE, com a linha do tempo, o mesmo programa nas dez e o que eu medi.</summary></entry>
 <entry><title>hmje-svg: um motor SVG escrito em coreano</title><id>https://bancada.luizcmarin.com.br/motor-svg-em-hmje/</id><link href="https://bancada.luizcmarin.com.br/motor-svg-em-hmje/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>O que ele desenha, como se usa, como sei que está certo e o que ainda falta.</summary></entry>
 <entry><title>O defeito que não era: a ordem entre deslocar e girar</title><id>https://bancada.luizcmarin.com.br/deslocar-e-girar/</id><link href="https://bancada.luizcmarin.com.br/deslocar-e-girar/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>As frutas sumiam da caixa, e eu culpei a biblioteca. A resposta estava numa tabela da documentação.</summary></entry>
 <entry><title>O LLVM 23 recusa o que o 22 aceitava</title><id>https://bancada.luizcmarin.com.br/llvm-23/</id><link href="https://bancada.luizcmarin.com.br/llvm-23/"/><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary>Quem instala a HMJE hoje no Windows recebe o LLVM 23, e até o menor programa deixa de compilar. Como reconhecer o erro e qual versão usar.</summary></entry>

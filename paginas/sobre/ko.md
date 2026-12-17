@@ -6,7 +6,7 @@ foto: retrato.jpg
 fotoMostra: 안경을 쓰고 웃고 있는 루이스 마린의 초상
 ---
 
-저는 1965년에 태어났고, 1983년에 컴퓨터 일을 시작했습니다. 그 뒤로 BASIC, COBOL, Clipper, Clarion, Delphi, Visual Basic, PHP, C#으로 프로그램을 만들었고, 여러 오픈소스
+저는 1965년에 태어났고, 1983년에 컴퓨터 일을 시작했습니다. 그 뒤로 BASIC, COBOL, Clipper, Clarion, Delphi, Visual Basic, PHP, Kotlin, C#으로 프로그램을 만들었고, 여러 오픈소스
 프로젝트도 했습니다. HMJE는 그중 가장 새로운 언어입니다.
 
 이 블로그는 이름 그대로 제 작업대입니다. 프로그램을 만지다가 무언가를 알아내면 이곳에 적습니다. 무슨 일이 있었는지, 어떻게 답을 찾았는지, 그리고 어디에서 틀렸는지도

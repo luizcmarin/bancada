@@ -190,6 +190,7 @@ const LINGUAGENS = [
   ['Delphi', 'ShowMessage(', "'Oi'", ');'],
   ['Visual Basic', 'MsgBox ', '"Oi"', ''],
   ['PHP', 'echo ', '"Oi"', ';'],
+  ['Kotlin/KMP', 'println(', '"Oi"', ')'],
   ['C#', 'Console.WriteLine(', '"Oi"', ');'],
   ['HMJE', '', '"안녕"', '을 출력한다.'],
 ] as const;
