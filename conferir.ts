@@ -131,9 +131,14 @@ async function problemasDoSite(rascunhos: boolean): Promise<string[]> {
           continue;
         }
         if (url.startsWith('#')) continue;
-        const alvo = url.startsWith('/') ? join(pasta, url) : join(pasta, dirname(pagina), url);
-        const certo = url.endsWith('/') ? join(alvo, 'index.html') : alvo;
+        // A âncora (`../#reforco`) não é parte do caminho: separa, e confere o id na página de destino.
+        const [caminho = '', ancora] = url.split('#');
+        const alvo = caminho.startsWith('/') ? join(pasta, caminho) : join(pasta, dirname(pagina), caminho);
+        const certo = caminho.endsWith('/') ? join(alvo, 'index.html') : alvo;
         if (!existsSync(certo)) achados.push(`${pagina}: o ${atributo} ${url} não existe`);
+        else if (ancora !== undefined && ancora !== '' && !readFileSync(certo, 'utf8').includes(`id="${ancora}"`)) {
+          achados.push(`${pagina}: o ${atributo} ${url} aponta para uma âncora que não existe`);
+        }
       }
     }
     return achados;
@@ -161,6 +166,13 @@ export async function conferir(): Promise<boolean> {
     certo = false;
     console.log('✗ falta a página Sobre em coreano (paginas/sobre/ko.md)');
   } else if (existsSync(sobreKo)) lerTexto(readFileSync(sobreKo, 'utf8'));
+  // O curso é amostra, fora do site: o que falta nele se lista, e não segura os artigos.
+  if (existsSync(join(PASTA, 'curso'))) {
+    const { problemasDoCurso } = await import('./curso/curso.ts');
+    const achados = problemasDoCurso();
+    console.log(`${achados.length === 0 ? '✓' : '·'} o curso (amostra)${achados.length === 0 ? '' : ', falta:'}`);
+    for (const achado of achados) console.log(`    ${achado}`);
+  }
   const doSite = await problemasDoSite(true).catch((erro: unknown) => [`o site não se gera: ${String(erro)}`]);
   for (const achado of doSite) console.log(`✗ ${achado}`);
   if (doSite.length > 0) certo = false;

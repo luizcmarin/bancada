@@ -1,5 +1,5 @@
 ---
-titulo: Gureum, a nuvem que sempre volta
+titulo: Meu amigo imaginário, Gureum
 resposta: Ele é uma nuvenzinha de luz azul. Quase desistiu de programar, e hoje ajuda a contar as histórias deste blog.
 resumo: Quem é o Gureum, a nuvem azul que aparece nos desenhos do blog.
 foto: gureum.jpg
@@ -9,7 +9,7 @@ fotoMostra: O Gureum, uma nuvem azul sorridente, de chapéu e roupa tradicionais
 구름, "gureum", quer dizer nuvem em coreano. Criei o personagem para apresentar a HMJE a quem está começando, e os desenhos são feitos com IA. Ele é
 meu, não da Semtle.
 
-Por que uma nuvem? Porque ela parece que some, mas sempre volta. E porque é ela que traz a chuva que faz as coisas crescerem.
+Por que uma nuvem? Porque ela sempre desperta nossa imaginação por coisas novas quando olhamos para o céu, além disso ela é fofinha, por isso o Gureum é meu amigo imaginário (구름은 내 상상 친구예요).
 
 ## A história dele
 

@@ -148,7 +148,7 @@ export function blocosDeCodigo(corpo: string): { lingua: string; titulo: string;
 }
 
 /** O Markdown do artigo em HTML, com o que é só deste blog. `raiz` leva da página à raiz do site. */
-async function corpoEmHtml(texto: Texto, lingua: Lingua, pasta: string, raiz: string, fotos: string): Promise<string> {
+export async function corpoEmHtml(texto: Texto, lingua: Lingua, pasta: string, raiz: string, fotos: string): Promise<string> {
   const t = TEXTOS[lingua];
   const blocos = blocosDeCodigo(texto.corpo);
   let proximo = 0;
@@ -177,7 +177,9 @@ async function corpoEmHtml(texto: Texto, lingua: Lingua, pasta: string, raiz: st
 }
 
 async function peca(nome: string, lingua: Lingua): Promise<string> {
-  const { html } = (await import(`./pecas/${nome}.js`)) as { html: (lingua: Lingua) => string };
+  // A peça do curso mora com ele, que não vai ao site antes da estreia.
+  const pasta = existsSync(join(PASTA, 'pecas', `${nome}.js`)) ? './pecas' : './curso/pecas';
+  const { html } = (await import(`${pasta}/${nome}.js`)) as { html: (lingua: Lingua) => string };
   return `<div class="peca" data-peca="${nome}">${html(lingua)}</div>`;
 }
 
@@ -273,6 +275,8 @@ interface Pagina {
   readonly pagina?: NomeDaPagina;
   readonly aviso?: string;
   readonly artigo?: boolean;
+  /** A trilha e as lições. */
+  readonly curso?: boolean;
 }
 
 const pastaDaLingua = (lingua: Lingua): string => (lingua === 'pt' ? '' : `${lingua}/`);
@@ -296,6 +300,9 @@ export async function gerar(destino: string, opcoes: { rascunhos: boolean; aoViv
   const linguas = LINGUAS.filter((l) => l === 'pt' || artigos.some(({ textos }) => textos[l] !== undefined));
   const daLingua = (l: Lingua): Artigo[] => artigos.filter(({ textos }) => textos[l] !== undefined);
 
+  /** O curso, por enquanto, só existe na prévia e em português. */
+  const curso = opcoes.rascunhos && existsSync(join(PASTA, 'curso')) ? await import('./curso/curso.ts') : null;
+
   const pagina = (p: Pagina): void => {
     const t = TEXTOS[p.lingua];
     const aqui = pastaDaLingua(p.lingua) + p.caminho;
@@ -303,6 +310,8 @@ export async function gerar(destino: string, opcoes: { rascunhos: boolean; aoViv
     const casa = raiz + pastaDaLingua(p.lingua);
     const atual = (sim: boolean): string => (sim ? ' aria-current="page"' : '');
     const titulo = p.caminho === '' ? t.nome : `${p.titulo} · ${t.nome}`;
+    // O curso toma no menu o lugar do Gureum, que se conhece por ele.
+    const noMenu = curso !== null && p.lingua === 'pt';
     const alternativas = p.linguas.length > 1 ? p.linguas : [];
     escrever(
       `${aqui}index.html`,
@@ -322,15 +331,15 @@ ${alternativas.map((l) => `<link rel="alternate" hreflang="${TEXTOS[l].tag}" hre
 <link rel="icon" href="${raiz}marca.png" type="image/png">
 <link rel="apple-touch-icon" href="${raiz}icone-512.png">
 <link rel="manifest" href="${casa}site.webmanifest">
-<link rel="stylesheet" href="${raiz}estilo.css">
+<link rel="stylesheet" href="${raiz}estilo.css">${p.curso === true ? `\n<link rel="stylesheet" href="${raiz}curso.css">` : ''}
 <script src="${raiz}tema.js"></script>
-<script type="module" src="${raiz}pagina.js"></script>${opcoes.aoVivo === true ? '\n<script type="module" src="/ao-vivo.js"></script>' : ''}
+<script type="module" src="${raiz}pagina.js"></script>${p.curso === true ? `\n<script type="module" src="${raiz}curso.js"></script>` : ''}${opcoes.aoVivo === true ? '\n<script type="module" src="/ao-vivo.js"></script>' : ''}
 </head>
 <body>
 <a class="pular" href="#texto">${t.pular}</a>${p.aviso === undefined ? '' : `\n<div class="aviso"><div class="caixa">${p.aviso}</div></div>`}
 <header class="alto"><div class="caixa">
 <a class="nome" href="${casa}"><img src="${raiz}marca.png" width="44" height="44" alt="">${t.nome}</a>
-<nav aria-label="${t.navSite}"><a href="${casa}"${atual(p.caminho === '')}>${t.inicio}</a>${paginas.filter(({ textos }) => textos[p.lingua] !== undefined).map(({ nome }) => `<a href="${casa}${nome}/"${atual(p.pagina === nome)}>${t[nome]}</a>`).join('')}</nav>${
+<nav aria-label="${t.navSite}"><a href="${casa}"${atual(p.caminho === '')}>${t.inicio}</a>${noMenu ? `<a href="${casa}aprenda/"${atual(p.curso === true)}>Aprenda</a>` : ''}${paginas.filter(({ nome, textos }) => textos[p.lingua] !== undefined && !(noMenu && nome === 'gureum')).map(({ nome }) => `<a href="${casa}${nome}/"${atual(p.pagina === nome)}>${t[nome]}</a>`).join('')}</nav>${
         linguas.length < 2
           ? ''
           : `\n<nav aria-label="${t.navLinguas}">${linguas.map((l) => `<a href="${raiz}${pastaDaLingua(l)}${p.linguas.includes(l) ? p.caminho : ''}" lang="${TEXTOS[l].tag}" hreflang="${TEXTOS[l].tag}"${l === p.lingua ? ' aria-current="true"' : ''}>${TEXTOS[l].lingua}</a>`).join('')}</nav>`
@@ -532,6 +541,19 @@ ${publicados
 </feed>
 `,
     );
+  }
+
+  if (curso !== null) {
+    for (const p of await curso.paginasDoCurso()) {
+      pagina({ ...p, lingua: 'pt', linguas: ['pt'], curso: true, aviso: 'Amostra do curso: só aparece na prévia, e não vai para o site.' });
+    }
+    for (const arquivo of ['curso.css', 'curso.js']) escrever(arquivo, readFileSync(join(PASTA, 'curso', arquivo), 'utf8'));
+    cpSync(join(PASTA, 'curso', 'pecas'), join(destino, 'pecas'), { recursive: true });
+    // As fotos da janela que a lição mostra moram na pasta dela, ao lado do pt.md.
+    for (const nome of readdirSync(join(PASTA, 'curso', 'licoes'))) {
+      const pasta = join(PASTA, 'curso', 'licoes', nome);
+      for (const foto of readdirSync(pasta).filter(ehFoto)) cpSync(join(pasta, foto), join(destino, 'aprenda', nome, foto));
+    }
   }
 
   // O GitHub Pages mostra esta em qualquer caminho: os endereços dela partem da raiz.

@@ -1,0 +1,15 @@
+{
+  "tipo": "apresentacao",
+  "estado": "acompanhando",
+  "assuntos": ["hmje", "windows"],
+  "sim": "2026-12-19",
+  "data": "2026-12-19",
+  "testado": "2026-12-17",
+  "lido": "2026-12-17",
+  "versoes": "HMJE 1.0.0-beta.3, LLVM 22.1.8",
+  "maquina": "Windows 11 x64",
+  "exemplo": "primeira-frase",
+  "documentacao": "https://hmje.semtle.net/docs",
+  "peca": "instalar",
+  "ordem": 8
+}

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Instalar a HMJE, do zero à primeira frase · Minha bancada</title>
+<meta name="description" content="O que baixar, em que ordem e como saber se deu certo, até a primeira frase aparecer na tela. Com a lista do que costuma dar errado.">
+<meta property="og:title" content="Instalar a HMJE, do zero à primeira frase · Minha bancada">
+<meta property="og:description" content="O que baixar, em que ordem e como saber se deu certo, até a primeira frase aparecer na tela. Com a lista do que costuma dar errado.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://bancada.luizcmarin.com.br/instalar-a-hmje/">
+<link rel="alternate" hreflang="pt-BR" href="https://bancada.luizcmarin.com.br/instalar-a-hmje/">
+<link rel="alternate" hreflang="ko" href="https://bancada.luizcmarin.com.br/ko/instalar-a-hmje/">
+<link rel="alternate" type="application/atom+xml" title="Minha bancada" href="../atom.xml">
+<link rel="icon" href="../marca.png" type="image/png">
+<link rel="apple-touch-icon" href="../icone-512.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../estilo.css">
+<script src="../tema.js"></script>
+<script type="module" src="../pagina.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">Ir para o texto</a>
+<header class="alto"><div class="caixa">
+<a class="nome" href="../"><img src="../marca.png" width="44" height="44" alt="">Minha bancada</a>
+<nav aria-label="Páginas"><a href="../">Início</a><a href="../gureum/">Gureum</a><a href="../sobre/">Sobre</a></nav>
+<nav aria-label="Idioma"><a href="../instalar-a-hmje/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português</a><a href="../ko/instalar-a-hmje/" lang="ko" hreflang="ko">한국어</a></nav>
+<div class="botoes"><button class="icone abre-acessibilidade" type="button" hidden aria-haspopup="dialog" aria-label="Acessibilidade" title="Acessibilidade"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 10l5 1.2 5-1.2M12 11.2v3l-2.2 4.3M12 14.2l2.2 4.3"/></g><circle cx="12" cy="7" r="1.6" fill="currentColor"/></svg></button>
+<button class="icone tema" type="button" hidden data-claro="Usar o tema claro" data-escuro="Usar o tema escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+</div></header>
+<main id="texto">
+<div class="caixa">
+<article class="artigo">
+<header><h1>Instalar a HMJE, do zero à primeira frase</h1>
+<p class="resposta">No Windows 11 são três instalações, nesta ordem: o LLVM 22.1.8, as ferramentas de C++ da Microsoft e o pacote da HMJE. No fim, uma frase em coreano vira um programa seu.</p></header>
+<aside class="ficha" aria-label="Ficha"><h2>Ficha</h2><dl>
+<div><dt>Estado</dt><dd>Em acompanhamento</dd></div>
+<div><dt>Tipo</dt><dd>Apresentação</dd></div>
+<div><dt>Publicado em</dt><dd><time datetime="2026-12-19">2026-12-19</time></dd></div>
+<div><dt>Testado em</dt><dd><time datetime="2026-12-17">2026-12-17</time></dd></div>
+<div><dt>Fontes lidas em</dt><dd><time datetime="2026-12-17">2026-12-17</time></dd></div>
+<div><dt>Versões</dt><dd>HMJE 1.0.0-beta.3, LLVM 22.1.8</dd></div>
+<div><dt>Máquina</dt><dd>Windows 11 x64</dd></div>
+<div><dt>Exemplo</dt><dd><a href="https://github.com/luizcmarin/bancada/tree/main/exemplos/primeira-frase">exemplos/primeira-frase</a></dd></div>
+<div><dt>Documentação oficial</dt><dd><a href="https://hmje.semtle.net/docs">hmje.semtle.net</a>, em coreano e inglês</dd></div>
+</dl></aside>
+<div class="texto">
+<p>A HMJE (훈민정음) é a linguagem de programação escrita em coreano, que <a href="../hmje-lancamento/">apresentei aqui</a>. Este é o passo a passo para quem nunca
+instalou uma linguagem. Não precisa ler coreano: o que for para digitar tem o botão <strong>Copiar</strong>.</p>
+<h2>Qual arquivo é o seu</h2>
+<div class="base"><div class="peca" data-peca="instalar"><fieldset class="computadores"><legend>O seu computador</legend><label><input type="radio" name="computador" value="windows" checked><span>Windows 11</span></label><label><input type="radio" name="computador" value="windows-arm"><span>Windows 11 em ARM</span></label><label><input type="radio" name="computador" value="mac"><span>Mac com chip Apple</span></label><label><input type="radio" name="computador" value="mac-intel"><span>Mac com Intel</span></label><label><input type="radio" name="computador" value="linux"><span>Linux x64</span></label><label><input type="radio" name="computador" value="linux-arm"><span>Linux ARM</span></label></fieldset>
+<dl class="pacote" data-lingua="pt" aria-live="polite"><div><dt>O pacote</dt><dd><a href="https://github.com/Semtle-Inc/hmje/releases/download/v1.0.0-beta.3/Hunmin-1.0.0-beta.3-2026112903-windows-x86_64.zip">windows-x86_64.zip</a>, 252 MB</dd></div><div><dt>Precisa de</dt><dd>Windows 11</dd></div><div><dt>Instale antes</dt><dd>LLVM 22.1.8 e as ferramentas de C++ da Microsoft</dd></div><div><dt>Testei?</dt><dd>Sim. Os passos estão neste artigo.</dd></div></dl>
+<p class="nota">O link baixa direto da página oficial da HMJE no GitHub.</p></div></div>
+<p>O pacote traz a linguagem e a IDE, o programa em que se escreve e se roda o código. O resto deste artigo é para o <strong>Windows 11 comum</strong>, o único em que testei. Na dúvida, abra
+Configurações › Sistema › Sobre: se o tipo do sistema disser &quot;processador baseado em x64&quot;, é ele.</p>
+<h2>O que vai ser instalado</h2>
+<div class="tabela"><table>
+<thead>
+<tr><th></th><th>O quê</th><th>Para que serve</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>LLVM 22.1.8</td><td>transforma o que a HMJE produz em programa do Windows</td></tr>
+<tr><td>2</td><td>Ferramentas de C++ da Microsoft</td><td>trazem as peças do Windows que entram em todo programa</td></tr>
+<tr><td>3</td><td>O pacote da HMJE</td><td>a linguagem e a IDE</td></tr>
+</tbody>
+</table></div>
+<p>Os três são gratuitos para aprender em casa. Só os downloads do LLVM e da HMJE somam 1,1 GB.</p>
+<p>Alguns passos usam o PowerShell, a janela em que se digitam comandos. Para abrir: menu Iniciar, escreva <code>PowerShell</code>, Enter. Cole o comando com Ctrl+V e aperte Enter.</p>
+<h2>1. O LLVM, na versão certa</h2>
+<p>A versão importa. O guia oficial instala a mais nova, que hoje é a 23, e com ela nem um programa de duas linhas compila: contei isso em
+<a href="../llvm-23/">O LLVM 23 recusa o que o 22 aceitava</a>. Use a 22.1.8.</p>
+<ol>
+<li>Na <a href="https://github.com/llvm/llvm-project/releases/tag/llvmorg-22.1.8">página da versão 22.1.8</a>, baixe o <code>clang+llvm-22.1.8-x86_64-pc-windows-msvc.tar.xz</code>. São 862 MB.</li>
+<li>Extraia para uma pasta só dele. Este comando supõe que o arquivo está em Downloads, e não mostra nada enquanto trabalha:</li>
+</ol>
+<div class="codigo"><div><span>extrair o LLVM</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code>mkdir C:\LLVM-22
+tar -xf &quot;$HOME\Downloads\clang+llvm-22.1.8-x86_64-pc-windows-msvc.tar.xz&quot; -C C:\LLVM-22 --strip-components=1</code></pre></div>
+<ol start="3">
+<li>Diga à HMJE onde ele está:</li>
+</ol>
+<div class="codigo"><div><span>mostrar o caminho</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code>[Environment]::SetEnvironmentVariable(&#x27;HMJE_WINDOWS_CLANG&#x27;, &#x27;C:\LLVM-22\bin\clang.exe&#x27;, &#x27;User&#x27;)</code></pre></div>
+<ol start="4">
+<li><strong>Feche o PowerShell e abra outro.</strong> O aviso do passo 3 só chega às janelas novas. Confira:</li>
+</ol>
+<div class="codigo"><div><span>conferir</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code>&amp; $env:HMJE_WINDOWS_CLANG --version</code></pre></div>
+<p>A primeira linha deve dizer <code>clang version 22.1.8</code>.</p>
+<h2>2. As ferramentas da Microsoft</h2>
+<ol>
+<li>Baixe as <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">Ferramentas de Build do Visual Studio</a> e abra o arquivo.</li>
+<li>Na lista, marque <strong>Desenvolvimento para desktop com C++</strong>. Deixe o que já vem marcado ao lado: o SDK do Windows está ali, e a HMJE precisa dele.</li>
+<li>Clique em <strong>Instalar</strong> e espere.</li>
+</ol>
+<p>Quem já tem o Visual Studio com essa opção marcada pode pular esta parte. É o meu caso.</p>
+<h2>3. O pacote da HMJE</h2>
+<ol>
+<li>Baixe o ZIP pela peça do alto da página, ou pela <a href="https://github.com/Semtle-Inc/hmje/releases/tag/v1.0.0-beta.3">página da beta 3</a>.</li>
+<li>Confira se ele chegou inteiro:</li>
+</ol>
+<div class="codigo"><div><span>conferir o arquivo</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code>Get-FileHash &quot;$HOME\Downloads\Hunmin-1.0.0-beta.3-2026112903-windows-x86_64.zip&quot;</code></pre></div>
+<p>O resultado deve ser <code>09656BC5EA47E9967313B94BF4ABAB04F9944F074A5C34258846E9B6802C2F6B</code>. É o número que está no <code>SHA256SUMS</code>, na mesma página.</p>
+<ol start="3">
+<li>Clique com o botão direito no ZIP, escolha <strong>Extrair Tudo</strong> e use uma pasta curta e nova, como <code>C:\hunmin</code>. Os nomes lá dentro são compridos, e o Windows
+tem um limite para o caminho inteiro.</li>
+<li>Na pasta extraída, abra o <code>Install.cmd</code>. Não precisa ser administrador.</li>
+<li>O Windows pode mostrar um alerta azul, porque o pacote ainda não tem assinatura digital. As notas da versão avisam disso. Se o número do passo 2 bateu, clique em
+<strong>Mais informações</strong> e em <strong>Executar assim mesmo</strong>.</li>
+</ol>
+<p>No fim, a IDE aparece no menu Iniciar com o nome <code>훈민정음</code>. Procure pela letra ou, em Todos os aplicativos, depois do Z.</p>
+<h2>4. Conferir tudo</h2>
+<p>Abra um PowerShell novo:</p>
+<div class="codigo"><div><span>o diagnóstico</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code>hmjec --환경점검</code></pre></div>
+<p>O <code>hmjec</code> é o compilador, e <code>환경점검</code> quer dizer &quot;exame do ambiente&quot;. São três linhas, e cada uma deve começar com <code>[통과]</code>, &quot;passou&quot;:</p>
+<div class="tabela"><table>
+<thead>
+<tr><th>Linha</th><th>O que confere</th></tr>
+</thead>
+<tbody>
+<tr><td><code>clang.exe</code></td><td>o LLVM. <strong>Leia o caminho:</strong> tem de ser <code>C:\LLVM-22\bin\clang.exe</code></td></tr>
+<tr><td><code>C++ 도구(MSVC)</code></td><td>as ferramentas da Microsoft</td></tr>
+<tr><td><code>Windows SDK</code></td><td>as peças do Windows</td></tr>
+</tbody>
+</table></div>
+<p>O caminho da primeira linha importa porque o exame vê se o <code>clang</code> existe, e não a versão dele.</p>
+<h2>5. A primeira frase</h2>
+<p>Crie uma pasta e abra um arquivo novo no Bloco de Notas. Ele pergunta se deve criar o arquivo: diga que sim.</p>
+<div class="codigo"><div><span>criar o arquivo</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code>mkdir C:\hmje
+cd C:\hmje
+notepad oi.hmje</code></pre></div>
+<p>Cole isto, com os quatro espaços da segunda linha, salve e feche:</p>
+<div class="codigo"><div><span>oi.hmje</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko"><span class="pc">함수</span> 앱시작<span class="pt">은</span>
+    <span class="tx">"안녕, HMJE!"</span><span class="pt">를</span> <span class="pc">출력한다</span>.</code></pre></div>
+<div class="tabela"><table>
+<thead>
+<tr><th>Em HMJE</th><th>Em português</th></tr>
+</thead>
+<tbody>
+<tr><td><code>함수 앱시작은</code></td><td>A função &quot;início do aplicativo&quot; é:</td></tr>
+<tr><td><code>&quot;안녕, HMJE!&quot;를 출력한다.</code></td><td>Escreve &quot;Oi, HMJE!&quot;.</td></tr>
+</tbody>
+</table></div>
+<p>O ponto no fim faz parte da frase. Agora transforme o arquivo em programa e rode:</p>
+<div class="codigo"><div><span>compilar e rodar</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code>hmjec oi.hmje --target windows-exe -o oi.exe
+.\oi.exe</code></pre></div>
+<p>Deve aparecer <code>안녕, HMJE!</code>. Pronto: o <code>oi.exe</code> é um programa do Windows, feito por você.</p>
+<p><span class="prova medido" title="Rodou na minha máquina, e você pode repetir">medido</span>Quanto esperar, nesta máquina:</p>
+<div class="tabela"><table>
+<thead>
+<tr><th>O quê</th><th>Tempo</th></tr>
+</thead>
+<tbody>
+<tr><td>a primeira vez</td><td>18 s</td></tr>
+<tr><td>depois de mudar a frase</td><td>11 s</td></tr>
+<tr><td>sem mudar nada</td><td>3 s</td></tr>
+</tbody>
+</table></div>
+<p>Troque o <code>HMJE</code> dentro das aspas pelo seu nome, compile e rode de novo.</p>
+<h2>6. A mesma coisa pela IDE</h2>
+<p>O PowerShell serviu para provar a instalação. No dia a dia, é mais confortável usar a IDE. Ela está em coreano, e estes são os nomes que você vai procurar:</p>
+<div class="tabela"><table>
+<thead>
+<tr><th>Na tela</th><th>Quer dizer</th></tr>
+</thead>
+<tbody>
+<tr><td><code>시작 안내</code></td><td>primeiros passos</td></tr>
+<tr><td><code>환경 점검</code></td><td>o mesmo exame da parte 4</td></tr>
+<tr><td><code>새 프로젝트</code></td><td>novo projeto</td></tr>
+<tr><td><code>빈 화면</code></td><td>tela vazia, o modelo mais simples</td></tr>
+<tr><td><code>만들기</code></td><td>criar</td></tr>
+<tr><td><code>출력</code></td><td>saída: o que o compilador e o programa escrevem</td></tr>
+</tbody>
+</table></div>
+<ol>
+<li>Abra <code>훈민정음</code> pelo menu Iniciar.</li>
+<li>Escolha <code>새 프로젝트</code>, depois <code>빈 화면</code>, dê um nome em letras sem acento e clique em <code>만들기</code>.</li>
+<li>Clique no triângulo do alto, o botão de rodar, ou aperte Ctrl+R. A IDE compila e abre uma janela.</li>
+</ol>
+<p>A primeira janela demora mais do que a frase: a versão do Windows ainda não traz as bibliotecas de tela já compiladas.</p>
+<p><span class="prova deduzido" title="Leitura e raciocínio: pode estar errado">deduzido</span>Se o exame da IDE oferecer <code>한 번에 모두 설치</code> (&quot;instalar tudo de uma vez&quot;), prefira os passos daqui. O comando oficial não fixa a versão do LLVM, e deve trazer a 23.</p>
+<h2>Deu errado?</h2>
+<div class="tabela"><table>
+<thead>
+<tr><th>O que aparece</th><th>O que fazer</th></tr>
+</thead>
+<tbody>
+<tr><td><code>promise argument must refer to an alloca</code></td><td>É o LLVM 23. Volte à parte 1, e confira o caminho na parte 4</td></tr>
+<tr><td>O exame passa, mas o caminho do <code>clang.exe</code> é outro</td><td>A HMJE não achou o arquivo indicado e usou outro que havia no computador. Veja se o <code>C:\LLVM-22\bin\clang.exe</code> existe e refaça o passo 3 da parte 1</td></tr>
+<tr><td><code>hmjec</code> não é reconhecido</td><td>Abra um PowerShell novo. Se continuar, rode o <code>Install.cmd</code> outra vez</td></tr>
+<tr><td><code>--target과 -o가 필요합니다</code></td><td>Faltou um pedaço do comando. Ele precisa do <code>--target windows-exe</code> e do <code>-o oi.exe</code></td></tr>
+<tr><td>O ZIP não extrai, ou reclama do caminho</td><td>Troque o nome dele para <code>hunmin.zip</code> e extraia em <code>C:\hunmin</code></td></tr>
+<tr><td>O instalador diz que deve haver uma versão só (<code>툴체인 버전이 하나여야 합니다</code>)</td><td>Você extraiu por cima de uma versão antiga. Use uma pasta nova</td></tr>
+<tr><td>O instalador manda fechar a IDE (<code>close it and run the installer again</code>)</td><td>Feche a janela da IDE e abra o <code>Install.cmd</code> de novo</td></tr>
+</tbody>
+</table></div>
+<p>Para desinstalar: Configurações › Aplicativos › Aplicativos instalados › <code>훈민정음</code>. A pasta <code>C:\LLVM-22</code> se apaga à mão.</p>
+<h2>O que eu não testei</h2>
+<ul>
+<li><strong>Um computador recém-formatado.</strong> O meu já tinha as ferramentas. Repeti hoje o exame, a conferência do ZIP, a compilação e os erros do LLVM 23, do caminho errado e do
+comando incompleto. Os outros erros da lista vêm das notas da versão e do próprio instalador.</li>
+<li><strong>O LLVM baixado de novo.</strong> Usei o 22.1.8 que já estava aqui, e provei o comando de extrair com um arquivo pequeno.</li>
+<li><strong>A instalação e a IDE, hoje.</strong> As duas já estavam no computador. Os nomes da parte 6 são os da tela dela.</li>
+<li><strong>As Ferramentas de Build.</strong> Aqui elas vieram com o Visual Studio Community. O nome da opção é o mesmo.</li>
+<li><strong>Windows em ARM, Mac e Linux.</strong> Para eles valem as <a href="https://github.com/Semtle-Inc/hmje/releases/tag/v1.0.0-beta.3">notas oficiais</a>, em coreano.</li>
+</ul>
+<p>É uma beta, e a instalação deve mudar. A cada versão eu repito os passos e atualizo a data da ficha.</p>
+<div class="quem"><img src="../marca.png" width="64" height="64" alt=""><p>Escrito por Luiz Marin. <a href="../sobre/">Mais sobre mim</a></p></div></div>
+</article>
+</div></main>
+<footer class="pe"><div class="caixa">
+<p>Página pessoal de Luiz Marin, sem vínculo com a Semtle Inc., o KAIST ou a Microsoft. HMJE é marca de 오현우. Windows é marca do grupo Microsoft.</p>
+<p>Textos, fotos de tela e código do site em <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>; os exemplos, em <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>, sem obrigação de crédito. Os meus retratos e os desenhos do Gureum são meus. Texto e testes de Luiz Marin, com a ajuda de IA.</p>
+<p><a href="https://github.com/luizcmarin/bancada/issues">Achou um erro?</a> &nbsp; <a href="../atom.xml">Novidades (Atom)</a></p>
+<p><button class="abre-atalho" type="button" hidden>Criar atalho na tela inicial</button></p>
+</div></footer>
+<dialog class="painel" id="acessibilidade" aria-labelledby="titulo-acessibilidade"><form method="dialog">
+<h2 id="titulo-acessibilidade">Acessibilidade</h2>
+<p>Muda na hora, vale para o site inteiro e fica só neste aparelho.</p>
+<fieldset><legend>Tamanho do texto</legend><label><input type="radio" name="texto" value="100" checked><span>100%</span></label><label><input type="radio" name="texto" value="115"><span>115%</span></label><label><input type="radio" name="texto" value="130"><span>130%</span></label><label><input type="radio" name="texto" value="150"><span>150%</span></label></fieldset>
+<label class="ajuste"><input type="checkbox" name="contraste" aria-describedby="explica-contraste"><span>Mais contraste</span><small id="explica-contraste">Cores mais fortes entre o texto e o fundo.</small></label>
+<label class="ajuste"><input type="checkbox" name="espaco" aria-describedby="explica-espaco"><span>Mais espaço no texto</span><small id="explica-espaco">Linhas, palavras e letras mais afastadas.</small></label>
+<label class="ajuste"><input type="checkbox" name="links" aria-describedby="explica-links"><span>Sublinhar todos os links</span><small id="explica-links">Também os do menu e os títulos.</small></label>
+<label class="ajuste"><input type="checkbox" name="parado" aria-describedby="explica-parado"><span>Parar as animações</span><small id="explica-parado">A abertura da página inicial fica parada.</small></label>
+<div class="acoes"><button type="button" class="padrao">Voltar ao padrão</button><button>Fechar</button></div>
+</form></dialog>
+<dialog class="painel" id="atalho" aria-labelledby="titulo-atalho"><form method="dialog">
+<h2 id="titulo-atalho">Criar atalho na tela inicial</h2>
+<ol data-aparelho="android" hidden><li>Abra o menu do navegador (os três pontinhos).</li><li>Toque em <strong>Adicionar à tela inicial</strong> e confirme.</li></ol>
+<ol data-aparelho="ios" hidden><li>Toque em <strong>Compartilhar</strong>, o quadrado com a seta para cima.</li><li>Role a lista e toque em <strong>Adicionar à Tela de Início</strong>.</li><li>Toque em <strong>Adicionar</strong>.</li></ol>
+<ul data-aparelho="computador" hidden><li>No Chrome ou no Edge, clique no ícone de instalar, no fim da barra de endereço, e confirme.</li><li>No Safari do Mac, abra o menu <strong>Arquivo</strong> e escolha <strong>Adicionar ao Dock</strong>.</li></ul>
+<div class="acoes"><button>Fechar</button></div>
+</form></dialog>
+</body>
+</html>

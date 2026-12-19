@@ -86,7 +86,7 @@ for (const peca of document.querySelectorAll('[data-peca]')) {
   ligar(peca);
 }
 
-for (const botao of document.querySelectorAll('.codigo button')) {
+for (const botao of document.querySelectorAll('.codigo [data-copiado]')) {
   const antes = botao.textContent;
   botao.hidden = false;
   botao.addEventListener('click', async () => {

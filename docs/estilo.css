@@ -248,6 +248,17 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 600; line-height: 1.15; te
 .eixo text { fill: var(--sobre-base); font: 0.8125rem var(--titulo); text-anchor: middle; }
 .peca .historia { min-height: 3em; width: auto; font-size: 1rem; }
 
+/* Nome de arquivo e número de conferência não empurram a página para o lado. */
+.texto :is(p, li, td) code { overflow-wrap: anywhere; }
+
+/* A peça da instalação: o rótulo em cima das opções, e os dados numa tabela de duas colunas. */
+.peca .computadores { margin-top: 0; }
+.peca .computadores legend { float: none; margin-bottom: 0.6rem; font: 600 1.125rem/1.3 var(--titulo); }
+.pacote { margin: 1.25rem 0 0; background: var(--base); box-shadow: 0 0 0 0.4rem var(--base); font-size: 0.9375rem; line-height: 1.5; }
+.pacote div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0 0.9rem; padding-block: 0.45rem; border-top: 1px solid rgb(255 255 255 / 0.25); }
+.pacote dt, .pacote dd { margin: 0; }
+.pacote dd { overflow-wrap: anywhere; }
+
 @media (max-width: 34rem) {
   .peca .barras li, .peca .barra { grid-template-columns: 6rem minmax(0, 1fr) 4.5rem; gap: 0 0.6rem; font-size: 0.875rem; }
   .vez { grid-template-columns: 5.25rem minmax(0, 1fr); font-size: 0.875rem; }

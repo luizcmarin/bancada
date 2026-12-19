@@ -11,7 +11,7 @@ fim da página.
 ## 1443: as letras
 
 Há quase 600 anos, na Coreia, escrevia-se principalmente com caracteres chineses. Eles tinham sido feitos para outra língua e eram difíceis de
-aprender. Muita gente tinha o que dizer e não conseguia pôr no papel. No inverno de 1443, o **rei Sejong** criou 28 letras novas. 
+aprender. Muita gente tinha o que dizer e não conseguia pôr no papel. No inverno de 1443, o **rei Sejong** criou 28 letras novas.
 
 ![Rei Sejong pensando numa solução](1443.jpg "O Gureum imagina como estava difícil.")
 
