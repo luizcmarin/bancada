@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>작업실 둘러보기 · 나의 작업대</title>
+<meta name="description" content="IDE의 영역, 장부 프로젝트, 그리고 첫 Ctrl+R.">
+<meta property="og:title" content="작업실 둘러보기 · 나의 작업대">
+<meta property="og:description" content="IDE의 영역, 장부 프로젝트, 그리고 첫 Ctrl+R.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://bancada.luizcmarin.com.br/ko/aprenda/a-bancada-de-trabalho/">
+<link rel="alternate" hreflang="pt-BR" href="https://bancada.luizcmarin.com.br/aprenda/a-bancada-de-trabalho/">
+<link rel="alternate" hreflang="ko" href="https://bancada.luizcmarin.com.br/ko/aprenda/a-bancada-de-trabalho/">
+<link rel="alternate" type="application/atom+xml" title="나의 작업대" href="../../../ko/atom.xml">
+<link rel="icon" href="../../../marca.png" type="image/png">
+<link rel="apple-touch-icon" href="../../../icone-512.png">
+<link rel="manifest" href="../../../ko/site.webmanifest">
+<link rel="stylesheet" href="../../../estilo.css">
+<link rel="stylesheet" href="../../../curso.css">
+<script src="../../../tema.js"></script>
+<script type="module" src="../../../pagina.js"></script>
+<script type="module" src="../../../curso.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">본문으로 가기</a>
+<div class="aviso"><div class="caixa">이 강의는 번역이에요. <a href="../../../aprenda/a-bancada-de-trabalho/">포르투갈어 원문 보기</a></div></div>
+<header class="alto"><div class="caixa">
+<a class="nome" href="../../../ko/"><img src="../../../marca.png" width="44" height="44" alt="">나의 작업대</a>
+<nav aria-label="페이지"><a href="../../../ko/">처음</a><a href="../../../ko/aprenda/" aria-current="page">배우기</a><a href="../../../ko/sobre/">소개</a></nav>
+<nav aria-label="언어"><a href="../../../aprenda/a-bancada-de-trabalho/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../../../ko/aprenda/a-bancada-de-trabalho/" lang="ko" hreflang="ko" aria-current="true">한국어</a></nav>
+<div class="botoes"><button class="icone abre-acessibilidade" type="button" hidden aria-haspopup="dialog" aria-label="접근성" title="접근성"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 10l5 1.2 5-1.2M12 11.2v3l-2.2 4.3M12 14.2l2.2 4.3"/></g><circle cx="12" cy="7" r="1.6" fill="currentColor"/></svg></button>
+<button class="icone tema" type="button" hidden data-claro="밝은 테마로 바꾸기" data-escuro="어두운 테마로 바꾸기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+</div></header>
+<main id="texto">
+<div class="caixa">
+<article class="artigo licao" data-licao="a-bancada-de-trabalho">
+<header><p class="onde"><a href="../">가족장부 만들기</a> › 들어가며</p>
+<h1>작업실 둘러보기</h1>
+<p class="resposta">장부는 훈민정음 IDE 안에서 써요. 이 강의에서는 창의 영역을 알아보고, 강의용 프로젝트를 만들고, 실행 버튼을 처음으로 눌러 봐요.</p></header>
+<aside class="ficha" aria-label="과정"><h2>들어가며</h2>
+<ol class="licoes"><li data-licao="o-caderno-pronto"><b></b><div><a href="../o-caderno-pronto/">완성된 장부</a><small>마지막 프로그램을 만져 보고, 내 일을 골라요</small></div><i></i></li><li data-licao="as-letras-em-meia-hora"><b></b><div><a href="../as-letras-em-meia-hora/">컴퓨터가 알아듣는 말</a><small>컴퓨터에게는 왜 정확한 문장이 필요할까요</small></div><i></i></li><li data-licao="a-bancada-de-trabalho"><b></b><div><a href="../a-bancada-de-trabalho/" aria-current="page">작업실 둘러보기</a><small>IDE 안을 둘러보고 첫 프로젝트를 만들어요</small></div><i></i></li></ol>
+<dl><div><dt>검증한 날</dt><dd><time datetime="2026-12-19">2026-12-19</time>, HMJE 1.0.0-beta.3, Windows 11 x64</dd></div>
+<div><dt>공식 문서</dt><dd><a href="https://hmje.semtle.net/docs">hmje.semtle.net</a>, 한국어와 영어</dd></div></dl></aside>
+<div class="texto">
+<aside class="fala" data-cena="ola" aria-label="구름이의 말"><img src="../../../gureum/gureum.jpg" width="640" height="640" alt="구름이" loading="lazy"><div><p>작업장마다 작업대가 있죠. 우리 작업대는 IDE예요. 오늘은 자리를 정리해요. 무엇이 어디에 있는지, 어떤 버튼이 프로그램을 움직이는지요.</p>
+</div></aside><h2>장면</h2>
+<p>종이 장부는 서랍에 들어가요. 컴퓨터 장부는 쓸 곳이 필요하고, 그걸 기계의 말로 옮겨 줄 누군가도 필요해요. 이 둘이 프로그램 하나에 함께 들어 있어요.
+바로 <strong>IDE</strong>예요. 쓰고, 실행하고, 고치는 곳이에요.</p>
+<p>아직 HMJE를 설치하지 않았다면 <a href="../../../ko/instalar-a-hmje/">HMJE 설치하기, 처음부터 첫 문장까지</a>를 먼저 보고 돌아오세요. IDE도 함께 설치돼요.</p>
+<h2>장부가 얻는 것</h2>
+<p>이름만 있는 빈 프로젝트예요. 첫 문장을 기다리고 있지요. 별것 아니어 보여도, 모든 강의가 이곳에서 펼쳐져요.</p>
+<h2>열기 전에 만져 보기</h2>
+<div class="base"><div class="peca" data-peca="ide"><div class="mapa-ide"><h3>작업실 구조도</h3>
+<div class="ide-esquema" role="group" aria-label="IDE 창의 영역"><button type="button" class="area area-barra" data-area="barra" aria-pressed="false"><b lang="ko">실행</b></button><button type="button" class="area area-arquivos" data-area="arquivos" aria-pressed="false"><b lang="ko">개요</b><span>파일과 개요</span></button><button type="button" class="area area-codigo" data-area="codigo" aria-pressed="false"><span>코드</span></button><button type="button" class="area area-problemas" data-area="problemas" aria-pressed="false"><b lang="ko">문제</b></button><button type="button" class="area area-saida" data-area="saida" aria-pressed="false"><b lang="ko">출력</b></button><button type="button" class="area area-previa" data-area="previa" aria-pressed="false"><b lang="ko">미리보기</b></button><button type="button" class="area area-propriedades" data-area="propriedades" aria-pressed="false"><span>속성</span></button></div>
+<p class="nota" aria-live="polite">영역을 눌러 무엇을 하는 곳인지 보세요. 그림은 직접 그린 것이고, 자리만 실제 창과 같아요.</p></div></div></div>
+<p>자리는 일곱 군데이고, 강의에서 모두 써요.</p>
+<div class="tabela"><table>
+<thead>
+<tr><th>어디</th><th>IDE에서의 이름</th><th>하는 일</th></tr>
+</thead>
+<tbody>
+<tr><td>위쪽 가운데</td><td><code>실행</code></td><td>컴파일하고 프로그램을 열어요. 단축키: <strong>Ctrl+R</strong></td></tr>
+<tr><td>왼쪽</td><td>파일 트리, 그 아래 <code>개요</code></td><td>프로젝트의 파일, 그리고 아래에는 열린 파일의 화면과 함수</td></tr>
+<tr><td>가운데</td><td></td><td>열린 파일의 코드</td></tr>
+<tr><td>코드 아래, 첫 번째 탭</td><td><code>문제</code></td><td>오류와 경고, 파일과 줄 번호와 함께</td></tr>
+<tr><td>코드 아래, 옆 탭</td><td><code>출력</code></td><td>프로그램이 쓴 글</td></tr>
+<tr><td>코드 오른쪽</td><td><code>미리보기</code></td><td>쓰는 동안 보이는 화면 모양, 25강부터</td></tr>
+<tr><td>오른쪽 끝</td><td></td><td>코드나 미리보기에서 고른 것의 속성</td></tr>
+</tbody>
+</table></div>
+<h2>프로젝트</h2>
+<p>HMJE 프로그램은 폴더 하나에 살아요. 그 폴더가 <strong>프로젝트</strong>예요. 안에는 프로그램의 이름과 구성을 적은 <code>Project.hmjep</code> 파일과, 코드가 든 <code>Sources</code>
+폴더가 있어요. 1부와 2부에서는 장부가 파일 하나이고, 13강에서 여러 파일로 나눠요.</p>
+<h2>IDE에서</h2>
+<ol>
+<li>훈민정음 IDE를 열어요.</li>
+<li>새 프로젝트를 <code>가족장부</code>라는 이름으로, 나중에 찾기 쉬운 폴더에 만들어요. 문서 폴더도 좋아요.</li>
+<li>왼쪽 트리를 보세요. <code>Project.hmjep</code>와 <code>Sources</code> 폴더가 있어요.</li>
+<li>IDE가 만들어 준 코드 파일을 가운데에 열어요.</li>
+<li><strong>Ctrl+R</strong>을 눌러요. 첫 컴파일은 몇 초 걸려요. 출력과 문제가 어디에 나오는지 잘 보세요.</li>
+</ol>
+<aside class="fala" data-cena="cuidado" aria-label="구름이의 말"><img src="../../../aprenda/a-bancada-de-trabalho/cuidado.png" width="640" height="640" alt="구름이" loading="lazy"><div><p>처음 실행할 때가 가장 느려요. 언어에 필요한 것을 컴퓨터가 모두 준비하거든요. 중간에 창을 닫지 말고 출력이 나올 때까지 기다리세요. 그다음부터는 훨씬
+빨라요.</p>
+</div></aside><aside class="programador"><h3>프로그래밍을 해 봤다면</h3><p>프로젝트는 <code>Project.hmjep</code>에 HMJE로 선언해요. 이름, 버전, 폴더별 모듈과 그 모듈이 의존하는 라이브러리, 그리고 결과물(<code>실행 파일</code>, <code>앱</code>), 곧 프로젝트에서
+나오는 프로그램들이에요. IDE의 <code>실행</code>은 컴파일러 <code>hmjec</code>를 불러 LLVM으로 네이티브 실행 파일을 만들어요. IDE에는 디버거, 터미널, Git도 있어요.
+<a href="https://hmje.semtle.net/docs">공식 문서</a>는 한국어와 영어로 있고, 도구 부분에서 프로젝트를 설명해요.</p>
+</aside><h2>잘 안 되나요?</h2>
+<div class="tabela"><table>
+<thead>
+<tr><th>이런 일이 생기면</th><th>이렇게 해요</th></tr>
+</thead>
+<tbody>
+<tr><td>IDE가 열리지 않아요</td><td>설치 글 끝의 &quot;잘 안 될 때&quot;로 돌아가세요</td></tr>
+<tr><td>처음 실행이 1분을 넘겨요</td><td>정상이에요. 제 컴퓨터에서는 그날 첫 프로그램이 65초, 그다음부터는 11초 걸렸어요</td></tr>
+<tr><td><code>문제</code>에 LLVM 오류가 나와요</td><td>베타 3의 HMJE는 LLVM 22가 필요해요. 이유는 설치 글에 있어요</td></tr>
+</tbody>
+</table></div>
+<h2>직접 해 보기</h2>
+<p>IDE를 닫았다가 다시 열어 보세요. <code>가족장부</code> 프로젝트가 그대로 있나요? IDE는 그 폴더를 컴퓨터의 어디에 두었나요?</p>
+<details><summary>답의 예 보기</summary><p>프로젝트는 평범한 폴더예요. 만든 곳에 그대로 있고, IDE는 그걸 열 뿐이에요. 기억나지 않으면 파일 탐색기에서 <code>Project.hmjep</code>를 찾아보세요. 그 위치를
+적어 두세요. 다음 강의들에서 장부가 읽고 쓰는 파일이 그 근처에 살게 돼요.</p>
+</details><section class="fala resumo"><img src="../../../aprenda/a-bancada-de-trabalho/resumo-258.png" width="640" height="640" alt="구름이" loading="lazy"><div><h2>구름이의 정리</h2><ul>
+<li>IDE는 작업대예요. 가운데에서 쓰고, 위에서 실행하고, 아래에서 출력과 문제를 읽어요.</li>
+<li>창의 낱말: 실행, 출력, 문제, 미리보기.</li>
+<li>다음 강의에서는 장부의 첫 문장을 써요.</li>
+</ul>
+</div></section>
+<p class="botao-grande"><button type="button" class="terminei" aria-pressed="false" hidden>이 강의를 마쳤어요</button></p>
+<nav class="vizinhas" aria-label="이전 강의와 다음 강의"><a href="../as-letras-em-meia-hora/"><small>이전</small>컴퓨터가 알아듣는 말</a><a href="../a-primeira-frase/"><small>다음</small>첫 문장</a></nav>
+</div></article>
+</div></main>
+<footer class="pe"><div class="caixa">
+<p>Luiz Marin의 개인 페이지이며 Semtle Inc., KAIST, Microsoft와 관계가 없습니다. HMJE는 오현우의 상표이고, Windows는 Microsoft 그룹의 상표입니다.</p>
+<p>글, 화면 사진, 사이트 코드는 <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>, 예제는 출처 표시 의무가 없는 <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>입니다. 제 초상과 구름이 그림의 권리는 저에게 있습니다. 글과 시험은 Luiz Marin이 AI의 도움을 받아 했습니다.</p>
+<p><a href="https://github.com/luizcmarin/bancada/issues">틀린 곳을 찾으셨나요?</a> &nbsp; <a href="../../../ko/atom.xml">새 글 (Atom)</a></p>
+<p><button class="abre-atalho" type="button" hidden>홈 화면에 바로가기 만들기</button></p>
+</div></footer>
+<dialog class="painel" id="acessibilidade" aria-labelledby="titulo-acessibilidade"><form method="dialog">
+<h2 id="titulo-acessibilidade">접근성</h2>
+<p>바로 바뀌고 사이트 전체에 적용되며, 이 기기에만 저장됩니다.</p>
+<fieldset><legend>글자 크기</legend><label><input type="radio" name="texto" value="100" checked><span>100%</span></label><label><input type="radio" name="texto" value="115"><span>115%</span></label><label><input type="radio" name="texto" value="130"><span>130%</span></label><label><input type="radio" name="texto" value="150"><span>150%</span></label></fieldset>
+<label class="ajuste"><input type="checkbox" name="contraste" aria-describedby="explica-contraste"><span>대비 높이기</span><small id="explica-contraste">글자와 배경의 색 차이를 더 크게 합니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="espaco" aria-describedby="explica-espaco"><span>글 간격 넓히기</span><small id="explica-espaco">줄, 낱말, 글자 사이를 넓힙니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="links" aria-describedby="explica-links"><span>모든 링크에 밑줄 긋기</span><small id="explica-links">메뉴와 제목의 링크에도 긋습니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="parado" aria-describedby="explica-parado"><span>움직임 멈추기</span><small id="explica-parado">첫 페이지의 애니메이션을 멈춥니다.</small></label>
+<div class="acoes"><button type="button" class="padrao">기본값으로 되돌리기</button><button>닫기</button></div>
+</form></dialog>
+<dialog class="painel" id="atalho" aria-labelledby="titulo-atalho"><form method="dialog">
+<h2 id="titulo-atalho">홈 화면에 바로가기 만들기</h2>
+<ol data-aparelho="android" hidden><li>브라우저 메뉴(점 세 개)를 엽니다.</li><li><strong>홈 화면에 추가</strong>를 누르고 확인합니다.</li></ol>
+<ol data-aparelho="ios" hidden><li><strong>공유</strong>(위쪽 화살표가 있는 네모)를 누릅니다.</li><li>목록을 내려 <strong>홈 화면에 추가</strong>를 누릅니다.</li><li><strong>추가</strong>를 누릅니다.</li></ol>
+<ul data-aparelho="computador" hidden><li>Chrome이나 Edge에서는 주소 표시줄 끝의 설치 아이콘을 누르고 확인합니다.</li><li>Mac의 Safari에서는 <strong>파일</strong> 메뉴에서 <strong>Dock에 추가</strong>를 고릅니다.</li></ul>
+<div class="acoes"><button>닫기</button></div>
+</form></dialog>
+</body>
+</html>

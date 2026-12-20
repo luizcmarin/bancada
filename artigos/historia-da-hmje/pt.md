@@ -4,6 +4,8 @@ resposta: A HMJE começou em 2022, com um estudante do ensino médio que queria 
 resumo: Do rei Sejong ao lançamento de 2026, passando por um clube de escola e uma longa pausa. Com a estreia do Gureum.
 ---
 
+![Eu sou o Gureum!](eu-sou-gureum.png "Eu sou o Gureum!")
+
 Este é o **Gureum** (구름이). O nome vem de 구름, "nuvem" em coreano, e é isso que ele é: uma nuvenzinha de luz azul, de chapéu e roupa tradicionais. Ele
 nasceu nos meus materiais sobre a HMJE, e hoje é a estreia dele no blog. Os desenhos foram feitos com IA. Os fatos, não: cada um tem a fonte no
 fim da página.

@@ -38,6 +38,8 @@ interface Textos {
   readonly maisNovo: string;
   readonly inicio: string;
   readonly gureum: string;
+  /** O curso, no menu (o inglês não o tem). */
+  readonly aprenda: string;
   readonly sobre: string;
   /** A assinatura no fim do artigo. */
   readonly quem: string;
@@ -118,6 +120,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     maisNovo: 'O artigo mais novo',
     inicio: 'Início',
     gureum: 'Gureum',
+    aprenda: 'Aprenda',
     sobre: 'Sobre',
     quem: 'Escrito por Luiz Marin.',
     maisSobre: 'Mais sobre mim',
@@ -203,6 +206,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     maisNovo: '가장 새로운 글',
     inicio: '처음',
     gureum: '구름이',
+    aprenda: '배우기',
     sobre: '소개',
     quem: '글쓴이는 루이스 마린입니다.',
     maisSobre: '글쓴이 소개',
@@ -288,6 +292,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     maisNovo: 'The newest article',
     inicio: 'Home',
     gureum: 'Gureum',
+    aprenda: 'Learn',
     sobre: 'About',
     quem: 'Written by Luiz Marin.',
     maisSobre: 'More about me',

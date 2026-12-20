@@ -1,0 +1,396 @@
+/* O que só o curso tem; o resto é do estilo.css. */
+
+.curso { max-width: 52rem; padding-block: clamp(2rem, 5vw, 3.5rem); }
+.curso h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem); }
+
+.botao-grande { margin: 1.75rem 0; }
+.botao-grande :is(a, button) { display: inline-block; min-height: 2.75rem; padding: 0.65rem 1.25rem; border: 1px solid var(--base); border-radius: 4px; background: var(--base); color: var(--sobre-base); font: 600 1.0625rem/1.35 var(--corpo); text-decoration: none; cursor: pointer; }
+.botao-grande :is(a, button):hover { text-decoration: underline; }
+.botao-grande [hidden] { display: none; }
+.botao-grande [aria-pressed='true'] { background: none; border-color: var(--medido); color: var(--medido); }
+
+/* ---------- o Gureum fala ---------- */
+
+.fala { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1.25rem; align-items: center; margin: 2rem 0; padding: 1.1rem 1.25rem; border-radius: 6px; background: var(--bloco); }
+.fala > img { width: 100%; height: auto; border-radius: 6%; }
+.fala :is(p, ul):last-child { margin-bottom: 0; }
+.professor { grid-template-columns: 8rem minmax(0, 1fr); gap: 1.75rem; font-size: 1.125rem; }
+.professor p { margin: 0 0 0.6rem; }
+.texto .resumo { margin-top: 3rem; align-items: start; grid-template-columns: 11rem minmax(0, 1fr); }
+.resumo > img { border-radius: 6px; }
+.texto .resumo h2 { margin: 0 0 0.6rem; font-size: 1.25rem; }
+.resumo ul { padding-left: 1.1rem; }
+.texto .resumo li { margin-bottom: 0.4rem; }
+
+.parte-abre { margin-bottom: 2.5rem; }
+.texto .parte-abre .espaco { margin: 0; border-bottom: 0; border-radius: 6px 6px 0 0; }
+.parte-abre .fala { margin-top: 0; border-radius: 0 0 6px 6px; }
+/* A imagem grande da parte, a `abertura...` da pasta da lição: a fala vem embaixo, sem o retrato pequeno. */
+.imagem-da-parte { margin: 0; }
+.imagem-da-parte img { display: block; width: 100%; height: auto; max-height: 28rem; object-fit: contain; border-radius: 6px 6px 0 0; background: var(--bloco); }
+.fala.sem-retrato { grid-template-columns: minmax(0, 1fr); }
+
+/* A imagem que ainda falta. */
+.espaco { display: grid; place-items: center; aspect-ratio: 16 / 8; margin: 1.5rem 0; padding: 1.5rem; border: 2px dashed var(--apoio); border-radius: 6px; color: var(--apoio); text-align: center; }
+.texto .espaco p { margin: 0; max-width: 36ch; line-height: 1.5; }
+.espaco strong { display: block; color: var(--texto); }
+
+/* ---------- a trilha ---------- */
+
+.entradas { margin: 1rem 0 0; }
+.entradas > div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0.25rem 1.5rem; padding-block: 0.9rem; border-top: 1px solid var(--linha); }
+.entradas dt { font-weight: 600; }
+.entradas dd { margin: 0; }
+.entradas i { color: var(--apoio); font-style: normal; white-space: nowrap; }
+
+.curso .secao h2 { margin-bottom: 1rem; }
+.curso details { border-top: 1px solid var(--linha); }
+.curso summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; padding-block: 1rem; list-style: none; cursor: pointer; }
+.curso summary::-webkit-details-marker { display: none; }
+.curso summary::before { content: '+'; width: 1ch; font: 600 1.25rem/1 var(--titulo); color: var(--medido); }
+.curso details[open] > summary::before { content: '–'; }
+.curso summary span { color: var(--apoio); font-size: 0.9375rem; }
+.curso summary h3 { font-size: 1.25rem; }
+.curso .fim { margin: 0.5rem 0 1.5rem 3.25rem; color: var(--apoio); }
+.nao-oficial { margin-top: 3rem; color: var(--apoio); font-size: 0.9375rem; }
+
+.licoes { list-style: none; margin: 0; padding: 0; }
+.licoes li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; gap: 0 1rem; align-items: baseline; padding-block: 0.55rem; }
+.licoes b { font: 600 1.0625rem/1.3 var(--titulo); text-align: right; font-variant-numeric: tabular-nums; }
+.licoes a { font-weight: 600; }
+.licoes small { display: block; color: var(--apoio); font-size: 0.9375rem; line-height: 1.4; }
+.licoes i { font-style: normal; font-size: 0.875rem; color: var(--apoio); }
+.licoes .em-breve :is(b, span) { color: var(--apoio); font-weight: 400; }
+.licoes .feita i { color: var(--medido); font-weight: 600; }
+
+/* ---------- a lição ---------- */
+
+.licao .onde { margin: 0 0 0.75rem; color: var(--apoio); font-size: 0.9375rem; }
+.licao h1 span { margin-right: 0.15em; color: var(--medido); }
+.ficha .licoes { margin-bottom: 1.5rem; }
+.ficha .licoes li { grid-template-columns: 1.1rem minmax(0, 1fr) auto; gap: 0 0.6rem; padding-block: 0.3rem; }
+.ficha .licoes b { font-size: 0.9375rem; }
+.ficha .reforco li { grid-template-columns: 2rem minmax(0, 1fr) auto; }
+.ficha .licoes :is(small, .em-breve i) { display: none; }
+.ficha .licoes a { font-weight: 400; }
+.ficha .licoes [aria-current] { color: var(--texto); font-weight: 600; text-decoration: none; }
+.texto h3 { font-size: 1.125rem; }
+
+.saida { overflow: hidden; border-radius: 4px; background: #17201d; color: #eef6f3; }
+.texto .saida { margin: 1.5rem 0; }
+.texto .saida figcaption { margin: 0; padding: 0.5rem 1rem; border-bottom: 1px solid #3a4743; color: #b9c9c3; }
+.saida pre { margin: 0; padding: 0.9rem 1rem; overflow-x: auto; font: 1.0625rem/1.6 var(--codigo); }
+
+/* A palavra que se toca: só o pontilhado a mostra. */
+.codigo .palavra { padding: 0; border: 0; border-bottom: 1px dotted var(--apoio); border-radius: 0; color: inherit; font: inherit; }
+.codigo .palavra:hover, .codigo .tocada { background: light-dark(#cfe3dc, #27463d); }
+.texto .leitura { margin: 0; min-height: 2.9rem; padding: 0.6rem 1rem; border-top: 1px solid var(--linha); font-size: 0.9375rem; line-height: 1.5; }
+.leitura i { color: var(--medido); font-style: normal; font-weight: 600; }
+.leitura i::after { content: ':'; }
+
+.cartao { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.5rem 1.5rem; margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--medido); border-radius: 6px; }
+.texto .cartao p { margin: 0; }
+.cartao .termo b { display: block; font-size: 1.625rem; line-height: 1.3; }
+.cartao .termo span { color: var(--medido); font-weight: 600; }
+.texto .cartao .sentido { margin-bottom: 0.3rem; font-weight: 600; }
+
+.adivinhe { margin: 1.5rem 0; }
+.texto .adivinhe ul { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.adivinhe ul button { display: block; width: 100%; min-height: 2.75rem; margin-bottom: 0.5rem; padding: 0.55rem 1rem; border: 1px solid var(--apoio); border-radius: 4px; background: none; color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
+.adivinhe ul button:hover { background: var(--bloco); }
+.adivinhe ul .certa { border: 2px solid var(--medido); font-weight: 600; }
+.adivinhe ul .errada { border-style: dashed; border-color: var(--deduzido); }
+.texto .veredito { margin-bottom: 0.5rem; font-weight: 600; }
+.texto .veredito:empty { display: none; }
+
+.texto summary { width: fit-content; padding-block: 0.4rem; color: var(--medido); text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+.texto details[open] > summary { margin-bottom: 0.5rem; }
+
+.programador { margin: 2rem 0; padding-block: 1.1rem; border-block: 1px solid var(--linha); }
+.programador h3 { margin-bottom: 0.5rem; }
+.texto .programador p { margin: 0; }
+
+.vizinhas { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--linha); }
+.vizinhas > :last-child { text-align: right; }
+.vizinhas span { color: var(--apoio); }
+.vizinhas small { display: block; color: var(--apoio); }
+
+/* ---------- as peças ---------- */
+
+.peca :is(.monte, .pagou, .passo, .conta, .terminal, .ficha-viva, .estados, .dias, .milhar, .particula, .primeira-letra, .csv, .teclado, .mensagem-erro, .duas-tabelas, .aviso, .cadeado, .exata) .programa { min-height: 0; font: 1.0625rem/1.6 var(--codigo); }
+.peca :is(.monte, .pagou, .passo, .conta, .maquina, .terminal, .ficha-viva, .estados, .dias) .nota { margin-bottom: 0; }
+.peca .botoes [aria-pressed='true'] { border: 2px solid #f2c14e; color: #f2c14e; font-weight: 600; }
+.frase-montada, .pedacos { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; min-height: 5rem; padding: 0.6rem; }
+.frase-montada { border-bottom: 2px solid var(--sobre-base); background: var(--base); }
+.pedacos:empty { display: none; }
+.monte button { padding: 0.45rem 0.8rem; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 4px; background: var(--base); color: inherit; font: inherit; cursor: pointer; }
+.monte button:hover { border-color: #fff; }
+.monte b { display: block; font-size: 1.25rem; line-height: 1.4; }
+.monte small { font-size: 0.875rem; }
+.pronta .frase-montada button { border-color: #f2c14e; }
+.monte .recomecar { margin-top: 1rem; }
+.monte .recomecar[hidden] { display: none; }
+
+.texto .caminhos { display: grid; gap: 0.5rem; list-style: none; margin: 1.1rem 0 0; padding: 0; }
+.caminhos li { display: grid; gap: 0.1rem; padding: 0.7rem 1rem; border: 2px dashed rgb(255 255 255 / 0.3); border-radius: 4px; background: var(--base); }
+.caminhos li:not(.vale) { color: #b4cfc7; }
+.caminhos .vale { border: 2px solid #f2c14e; }
+.caminhos code { padding: 0; background: none; font-size: 1.0625rem; }
+.caminhos .vale code { color: #f2c14e; }
+.caminhos span { font-size: 0.9375rem; }
+
+/* O passo a passo: a linha que acontece, as caixas e a tela. */
+.texto .passo .linhas { list-style: none; margin: 0; padding: 0.4rem 0; overflow-x: auto; border-radius: 4px; background: rgb(0 0 0 / 0.18); counter-reset: linha; }
+.passo .linhas li { padding: 0.1rem 0.8rem 0.1rem 0; border-left: 4px solid transparent; white-space: pre; counter-increment: linha; }
+.passo .linhas li::before { content: counter(linha); display: inline-block; width: 2.2rem; color: #b4cfc7; text-align: right; margin-right: 0.8rem; font: 0.8125rem var(--codigo); }
+.passo .linhas code { padding: 0; background: none; color: inherit; font-size: 0.9375rem; }
+.passo .linhas .agora { border-left-color: #f2c14e; background: rgb(242 193 78 / 0.16); }
+.passo .linhas .agora code { color: #f2c14e; }
+.caixas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0; }
+.caixas > div { min-width: 7rem; padding: 0.45rem 0.8rem; border: 2px solid rgb(255 255 255 / 0.55); border-radius: 4px; background: var(--base); }
+.caixas .fixa { border-style: double; border-width: 4px; }
+.caixas dt { font-size: 0.875rem; }
+.caixas dd { margin: 0; font: 600 1.125rem/1.4 var(--codigo); }
+.caixas .mudou { color: #f2c14e; }
+.peca .botoes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; background: var(--base); }
+.peca .botoes button { min-height: 2.75rem; padding: 0.45rem 0.9rem; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 4px; background: var(--base); color: inherit; font: inherit; cursor: pointer; }
+.peca .botoes button:hover:not(:disabled) { border-color: #fff; }
+.peca .botoes button:disabled { opacity: 0.45; cursor: default; }
+.peca .botoes [hidden] { display: none; }
+
+/* A conta: os serviços marcados e as linhas que acontecem. */
+.servicos { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; background: var(--base); }
+.servicos label { display: flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; }
+.servicos input { accent-color: var(--sobre-base); width: 1.1rem; height: 1.1rem; }
+.texto .contas { display: grid; gap: 0.4rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+.contas li { padding: 0.35rem 0.9rem; border: 2px dashed rgb(255 255 255 / 0.3); border-radius: 4px; background: var(--base); color: #b4cfc7; }
+.contas .vale { border: 2px solid #f2c14e; color: inherit; }
+.contas code { padding: 0; background: none; color: inherit; font-size: 1rem; }
+
+/* A máquina: o que entra, o que acontece, o que sai. */
+.engrenagem { display: grid; grid-template-columns: 1fr 1.4fr 0.8fr; gap: 0.6rem; margin-top: 1.1rem; }
+.texto .engrenagem p { margin: 0; padding: 0.6rem 0.8rem; border: 2px solid rgb(255 255 255 / 0.45); border-radius: 4px; background: var(--base); font-size: 0.9375rem; line-height: 1.45; }
+.engrenagem small { display: block; color: #b4cfc7; font-size: 0.8125rem; }
+.engrenagem code { padding: 0; background: none; color: inherit; font-size: 1rem; }
+.texto .engrenagem .sai { border-color: #f2c14e; }
+.engrenagem .sai code { color: #f2c14e; font-size: 1.375rem; font-weight: 600; }
+
+/* A ficha: o código e a tela, um em cima do outro. */
+.ficha-viva .nota { margin-top: 1rem; }
+.texto .ficha-viva .programa { margin-bottom: 0; }
+
+/* O projeto: a árvore dos arquivos, e o que mora no tocado. */
+.texto .arvore { display: grid; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+.arvore button { width: 100%; min-height: 2.75rem; padding: 0.4rem 0.9rem; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 4px; background: var(--base); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.arvore li:nth-child(n + 2) button { padding-left: 2rem; }
+.arvore button:hover { border-color: #fff; }
+.arvore [aria-pressed='true'] { border: 2px solid #f2c14e; }
+.arvore code { padding: 0; background: none; color: inherit; font-size: 1rem; }
+.projeto .engrenagem { grid-template-columns: 1fr 1.5fr 1.2fr; }
+.engrenagem .sai span { color: #f2c14e; }
+
+/* A espera: uma barra por mensagem, do segundo em que começa ao em que acaba. */
+.texto .barras { display: grid; gap: 0.4rem; list-style: none; margin: 1.1rem 0; padding: 0; }
+.barras li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.15rem 0.75rem; align-items: center; }
+.barras svg { width: 100%; height: 1.25rem; border-radius: 2px; background: rgb(255 255 255 / 0.12); }
+.barras rect { fill: #f2c14e; }
+.barras small { grid-column: 2; color: #b4cfc7; font-size: 0.875rem; }
+
+/* O terminal: o que se digitou aparece em destaque. */
+.terminal .programa b { color: #1c6b58; }
+.terminal .cursor { animation: piscar 1s steps(1) infinite; }
+@keyframes piscar { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .terminal .cursor { animation: none; } }
+
+/* A janelinha: a janela do programa da parte 4, com as cores das fotos (o Windows em tema escuro). */
+.janelinha { max-width: 30rem; margin-top: 1rem; border-radius: 6px; overflow: hidden; background: #141517; color: #f2f2f4; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.3); }
+.janelinha.clara { background: #fff; color: #141517; }
+.texto .janelinha .barra-da-janela { display: flex; justify-content: space-between; margin: 0; padding: 0.3rem 0.8rem; background: #eef0f5; color: #1b1b1b; font-size: 0.8125rem; }
+.janelinha .corpo-da-janela { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; min-height: 12rem; padding: 1.2rem; }
+.janelinha .pilha-mini { display: flex; width: 100%; margin: -1.2rem; padding: 1.2rem; }
+.janelinha .grande { font-size: 1.6rem; line-height: 1.2; }
+.janelinha .cartao-mini, .janelinha .sem-roupa { display: grid; gap: 0.15rem; width: min(18rem, 100%); }
+.janelinha .cartao-mini { padding: 0.7rem 0.9rem; border-radius: 10px; background: #262b2a; color: #fff; }
+.janelinha .cartao-mini.vez { background: #2f6f5e; }
+.janelinha .cartao-mini b, .janelinha .sem-roupa b { font-weight: 400; font-size: 1.125rem; }
+.janelinha .cartao-mini small, .janelinha .sem-roupa small { font-size: 0.875rem; }
+.janelinha .botao-mini { min-height: 2.5rem; padding: 0.45rem 1rem; border: 0; border-radius: 7px; background: #2f6f5e; color: #fff; font: inherit; cursor: pointer; }
+.janelinha .botao-mini:hover { background: #3d8c75; }
+.janelinha .nu { min-height: 2.5rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.janelinha .linha-mini { display: flex; gap: 0.5rem; align-items: center; width: 100%; }
+.janelinha .campo-mini { flex: 1; min-width: 0; padding: 0.3rem 0; border: 0; background: none; color: inherit; font: inherit; }
+.janelinha .campo-mini::placeholder { color: #8a8d93; }
+.janelinha .barra-mini { height: 1.1rem; border-radius: 3px; background: #3d8c75; }
+.janela-viva .programa { margin-top: 1rem; }
+.janela-viva .caixas dd { font-weight: 400; font-size: 1rem; }
+.texto .saida-mini { margin: 1rem 0 0; }
+.nucleo-mini { display: grid; gap: 0.1rem; width: fit-content; margin-top: 1rem; padding: 0.6rem 0.9rem; border: 2px solid #f2c14e; border-radius: 4px; background: var(--base); }
+.nucleo-mini small { color: #b4cfc7; }
+.janelinha .botao-mini.apagado { background: #262b2a; }
+.janelinha .barra-linha { gap: 0.75rem; min-height: 1.8rem; text-align: left; }
+.janelinha .rotulo-mini { flex: none; width: 4rem; }
+.janelinha .titulo-mini { margin-top: 0.5rem; font-weight: 400; font-size: 1.25rem; }
+.janelinha.sem-letras .corpo-da-janela { font-family: "D2Coding", ui-monospace, monospace; line-height: 1.7; }
+.pilha-de-telas { display: flex; flex-direction: column-reverse; gap: 0.3rem; width: fit-content; padding: 0; list-style: none; }
+.pilha-de-telas li { padding: 0.3rem 0.8rem; border: 2px solid #f2c14e; border-radius: 4px; background: var(--base); }
+.arquivo-mini { display: grid; gap: 0.3rem; margin-top: 1rem; }
+.arquivo-mini textarea { max-width: 30rem; padding: 0.6rem; border: 1px solid currentColor; border-radius: 4px; background: var(--base); color: inherit; font: 1rem/1.5 ui-monospace, monospace; }
+.pasta-mini { padding-left: 0; list-style: none; }
+.pasta-mini small, .aviso-mini { color: #b4cfc7; }
+
+/* O fluxograma: as caixas e as setas acendem por onde a cliente passou. */
+.fluxograma { display: block; width: 100%; max-width: 40rem; height: auto; margin: 1rem 0; }
+.fluxograma .no :is(rect, path) { fill: var(--base); stroke: rgb(255 255 255 / 0.55); stroke-width: 1.5; }
+.fluxograma text { fill: currentColor; font: 14px var(--corpo); text-anchor: middle; }
+.fluxograma .seta path { fill: none; stroke: rgb(255 255 255 / 0.45); stroke-width: 1.5; }
+.fluxograma .seta text { fill: #b4cfc7; font-size: 13px; }
+.fluxograma .ponta { fill: rgb(255 255 255 / 0.45); stroke: none; }
+.fluxograma .ponta-acesa { fill: #f2c14e; stroke: none; }
+.fluxograma .seta.acesa path { stroke: #f2c14e; stroke-width: 2.5; }
+.fluxograma .seta.acesa text { fill: #f2c14e; font-weight: 600; }
+.fluxograma .passou :is(rect, path) { stroke: #f2c14e; }
+.fluxograma .agora :is(rect, path) { fill: rgb(242 193 78 / 0.18); stroke: #f2c14e; stroke-width: 3; }
+.fluxograma .agora text { fill: #f2c14e; font-weight: 600; }
+.peca .fluxo .programa { min-height: 0; font: 1.0625rem/1.6 var(--codigo); }
+.peca .fluxo .dados { margin-top: 0.75rem; }
+
+/* A entrevista: a frase ouvida, os lugares e a folha que se enche. */
+.texto .separar .ouvida { margin: 0.5rem 0 0; padding: 0.8rem 1rem; border-left: 4px solid #f2c14e; background: rgb(0 0 0 / 0.18); font-size: 1.125rem; }
+.separar .contador { margin: 0; color: #b4cfc7; font-size: 0.875rem; }
+.separar .lugares [aria-pressed='true'] { border: 2px solid #f2c14e; color: #f2c14e; font-weight: 600; }
+.separar .folha { margin-top: 1.25rem; padding: 0.8rem 1rem; border: 2px dashed rgb(255 255 255 / 0.3); border-radius: 4px; background: var(--base); }
+.separar .folha h4 { margin: 0 0 0.4rem; font-size: 1rem; }
+.texto .separar .folha p { margin: 0; color: #b4cfc7; font-size: 0.875rem; }
+.separar .folha dl { margin: 0; }
+.separar .folha dt { margin-top: 0.6rem; color: #f2c14e; font-weight: 600; font-size: 0.9375rem; }
+.separar .folha dd { margin: 0.15rem 0 0 1rem; font-size: 0.9375rem; }
+
+@media (max-width: 52rem) {
+  /* No celular a trilha vem depois da lição. */
+  .licao .ficha { grid-row: 4; margin-top: 2.5rem; }
+  .licao .ficha dl { display: block; }
+}
+@media (max-width: 34rem) {
+  .fala { grid-template-columns: 3.75rem minmax(0, 1fr); gap: 0.9rem; padding: 1rem; }
+  .texto .resumo { grid-template-columns: minmax(0, 1fr); }
+  .resumo > img { max-width: 11rem; }
+  .professor { grid-template-columns: 5rem minmax(0, 1fr); font-size: 1.0625rem; }
+  .cartao, .entradas > div, .engrenagem, .projeto .engrenagem { grid-template-columns: minmax(0, 1fr); }
+  .espaco { aspect-ratio: 4 / 3; }
+  .curso .fim { margin-left: 0; }
+}
+
+/* O ritmo: as freguesas, com os dias em que vieram, e a linha de quem a regra põe no 챙길 것. */
+.ritmo .botoes label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; }
+.ritmo .botoes input { width: 4.5rem; min-height: 2.5rem; padding: 0.3rem 0.5rem; border: 1px solid currentColor; border-radius: 4px; background: var(--base); color: inherit; font: inherit; }
+.ritmo .botoes input:disabled { opacity: 0.45; }
+.ritmo .freguesas { width: 100%; margin-top: 1rem; border-collapse: collapse; font-size: 0.9375rem; }
+.ritmo .freguesas :is(th, td) { padding: 0.35rem 0.6rem; border-bottom: 1px solid rgb(255 255 255 / 0.25); text-align: left; }
+.ritmo .freguesas thead th { color: #b4cfc7; font-weight: 400; }
+.ritmo .freguesas .marcada { box-shadow: inset 4px 0 0 #f2c14e; background: rgb(242 193 78 / 0.16); }
+.ritmo .freguesas .marcada th { color: #f2c14e; }
+
+/* A loja: o código de rastreio e o botão de enviar, na linha do pedido. */
+.loja { overflow-x: auto; }
+.loja .envio { white-space: nowrap; }
+.loja .envio :is(input, button) { min-height: 2.5rem; padding: 0.3rem 0.6rem; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 4px; background: var(--base); color: inherit; font: inherit; }
+.loja .envio input { width: 10rem; }
+.loja .envio input:disabled { opacity: 0.45; }
+.loja .envio button { cursor: pointer; }
+.loja .envio button:hover { border-color: #fff; }
+
+/* As aulas: o estado de cada aula é um botão, que troca a cada toque. */
+.aulas td button { min-width: 4.5rem; min-height: 2.5rem; margin-right: 0.4rem; padding: 0.3rem 0.6rem; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 4px; background: var(--base); color: inherit; font: inherit; cursor: pointer; }
+.aulas td button:hover { border-color: #fff; }
+
+/* Os consertos: o orçamento tem até nove algarismos. */
+.consertos .orcamento { width: 9rem; }
+
+/* O corretor: o campo do dia mostra a data inteira, e no fundo escuro. */
+.corretor .hoje { width: 10rem; color-scheme: dark; }
+.primeira-letra .achou :is(th, td) { font-weight: 600; }
+.teclado .fileira { display: flex; gap: 0.3rem; margin: 0.3rem 0; }
+.teclado .fileira:nth-child(2) { padding-left: 1rem; }
+.teclado .fileira:nth-child(3) { padding-left: 2rem; }
+.teclado .fileira button { display: grid; justify-items: center; min-width: 2.4rem; padding: 0.3rem 0.4rem; line-height: 1.2; }
+.teclado .fileira small { font-size: 0.75rem; opacity: 0.75; }
+.mensagem-erro .mensagem { padding-left: 1.2rem; }
+.mensagem-erro .partes { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 0.8rem; margin: 0.4rem 0 1rem; }
+.mensagem-erro .partes dt { font-weight: 600; }
+.mensagem-erro .partes dd { margin: 0; }
+.duas-tabelas .lados { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+.duas-tabelas .lados .tabela { flex: 1 1 12rem; }
+.duas-tabelas caption { text-align: left; font-weight: 700; }
+.duas-tabelas .mudou td { background: rgb(242 193 78 / 0.18); }
+.calendario .grade { width: auto; }
+.calendario .grade :is(th, td) { min-width: 2.25rem; text-align: center; }
+.calendario .grade td:not(.vazia) { background: var(--base); color: var(--sobre-base); }
+.nitido .lados { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem; }
+.nitido figure { margin: 0; }
+.nitido canvas { display: block; max-width: 100%; image-rendering: pixelated; border: 1px solid rgb(255 255 255 / 0.3); }
+.aviso .toast { max-width: 28rem; margin-top: 1rem; padding: 0.75rem 1rem 1rem; border: 1px solid rgb(255 255 255 / 0.2); border-radius: 8px; background: #2b2b2b; color: #fff; font-family: 'Segoe UI', system-ui, sans-serif; }
+.aviso .toast p { margin: 0; }
+.aviso .cabeca { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; }
+.aviso .cabeca .fechar { margin-left: auto; opacity: 0.7; }
+.aviso .icone, .aviso .sem-icone { width: 1rem; height: 1rem; border-radius: 3px; }
+.aviso .icone { background: #2f6f5e; box-shadow: inset 0.25rem 0.2rem 0 0.05rem #f7f4ec; }
+.aviso .titulo { margin-top: 0.75rem !important; }
+.aviso .texto { color: rgb(255 255 255 / 0.75); }
+.cadeado .campos { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; margin: 1rem 0 0; }
+.cadeado .campos[hidden] { display: none; }
+.cadeado .campos .botoes { margin: 0; }
+.cadeado input { display: block; min-height: 2.75rem; margin-top: 0.25rem; padding: 0.4rem 0.6rem; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 4px; background: var(--base); color: inherit; font: inherit; }
+.cadeado .partes { margin: 1rem 0 0; }
+.cadeado .partes div { margin-bottom: 0.5rem; }
+.cadeado .partes dd { margin: 0; overflow-wrap: anywhere; }
+
+/* O caderno pronto: as quatro telas do programa do fim, com a família inventada. */
+.caderno-pronto .janelinha { max-width: 34rem; }
+.caderno-pronto .corpo-da-janela { min-height: 22rem; }
+.caderno-pronto .abas-mini { flex-wrap: wrap; }
+.caderno-pronto .tela-mini, .caderno-pronto .lista-de-pessoas, .caderno-pronto .ficha-mini { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; }
+.caderno-pronto [hidden] { display: none; }
+.janelinha .lista-mini { display: grid; gap: 0.35rem; width: 100%; margin: 0; padding: 0; list-style: none; }
+.janelinha .lista-mini li { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: baseline; }
+.janelinha .lista-mini small { color: #b9bcc2; }
+.janelinha .cobrar, .janelinha small.cobrar { color: #f0b46a; }
+.janelinha .contas-mini { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.janelinha .contas-mini :is(th, td) { padding: 0.3rem 0.4rem; border-bottom: 1px solid #2c2f33; text-align: right; font-weight: 400; }
+.janelinha .contas-mini th:first-child { text-align: left; }
+.janelinha .riscada { color: #8a8d93; }
+
+/* A frase exata (a lição das letras, em coreano): o que o 문제 e o 출력 dizem de cada jeito. */
+.exata .resultado { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 0.8rem; margin: 0.75rem 0 0; }
+.exata .resultado dt { font-weight: 600; }
+.exata .resultado dd { margin: 0; font-family: var(--codigo); }
+
+/* As letras: as palavras abertas e a sílaba montada. */
+.letras .abertas { display: grid; gap: 1rem; margin: 0.75rem 0 1.5rem; padding: 0; list-style: none; }
+.letras .palavra-aberta { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline; margin: 0; }
+.letras .palavra-aberta b { font-size: 1.75rem; font-weight: 400; }
+.letras .silabas { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 0.3rem; }
+.letras .silaba { display: flex; gap: 0.5rem; align-items: baseline; }
+.letras .silaba > b { font-size: 1.25rem; font-weight: 400; }
+.letras fieldset b { font-weight: 400; font-size: 1.25rem; }
+.letras .montada { display: flex; gap: 1rem; align-items: baseline; margin: 1rem 0 0; }
+.letras .montada b { font-size: 3.5rem; font-weight: 400; line-height: 1.1; }
+.letras .montada span { font-size: 1.5rem; }
+
+/* O mapa da IDE: retângulos e nomes, nunca o desenho dela. */
+.ide-esquema { display: grid; grid-template-columns: 1fr 1fr 1.4fr 1.3fr 1fr; grid-template-rows: auto minmax(8rem, auto) auto; gap: 0.35rem; margin-top: 0.75rem; padding: 0.35rem; border: 1px solid currentColor; border-radius: 6px; }
+.ide-esquema .area { display: flex; flex-direction: column; justify-content: center; gap: 0.15rem; min-height: 2.75rem; padding: 0.5rem 0.7rem; border: 1px dashed currentColor; border-radius: 4px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ide-esquema .area[aria-pressed="true"] { border-style: solid; background: color-mix(in srgb, currentColor 14%, transparent); }
+.ide-esquema .area b { font-weight: 600; }
+.ide-esquema .area span { font-size: 0.875rem; }
+.ide-esquema .area-barra { grid-column: 1 / -1; }
+.ide-esquema .area-arquivos { grid-column: 1; grid-row: 2 / 4; }
+.ide-esquema .area-codigo { grid-column: 2 / 4; grid-row: 2; }
+.ide-esquema .area-problemas { grid-column: 2; grid-row: 3; }
+.ide-esquema .area-saida { grid-column: 3; grid-row: 3; }
+.ide-esquema .area-previa { grid-column: 4; grid-row: 2 / 4; }
+.ide-esquema .area-propriedades { grid-column: 5; grid-row: 2 / 4; }
+@media (max-width: 40rem) {
+  .ide-esquema { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .ide-esquema .area { grid-column: auto; grid-row: auto; }
+  .ide-esquema .area-barra, .ide-esquema .area-codigo { grid-column: 1 / -1; }
+}

@@ -177,10 +177,11 @@ export async function corpoEmHtml(texto: Texto, lingua: Lingua, pasta: string, r
 }
 
 async function peca(nome: string, lingua: Lingua): Promise<string> {
-  // A peça do curso mora com ele, que não vai ao site antes da estreia.
+  // A peça do curso mora com ele, em curso/pecas/.
   const pasta = existsSync(join(PASTA, 'pecas', `${nome}.js`)) ? './pecas' : './curso/pecas';
-  const { html } = (await import(`${pasta}/${nome}.js`)) as { html: (lingua: Lingua) => string };
-  return `<div class="peca" data-peca="${nome}">${html(lingua)}</div>`;
+  // A peça que lê dados (o caderno pronto lê a família) monta o desenho com `await`.
+  const { html } = (await import(`${pasta}/${nome}.js`)) as { html: (lingua: Lingua) => string | Promise<string> };
+  return `<div class="peca" data-peca="${nome}">${await html(lingua)}</div>`;
 }
 
 /** As linguagens da abertura, na ordem da régua: o que vem antes do "oi", o "oi" e o que vem depois. */
@@ -300,8 +301,13 @@ export async function gerar(destino: string, opcoes: { rascunhos: boolean; aoViv
   const linguas = LINGUAS.filter((l) => l === 'pt' || artigos.some(({ textos }) => textos[l] !== undefined));
   const daLingua = (l: Lingua): Artigo[] => artigos.filter(({ textos }) => textos[l] !== undefined);
 
-  /** O curso, por enquanto, só existe na prévia e em português. */
-  const curso = opcoes.rascunhos && existsSync(join(PASTA, 'curso')) ? await import('./curso/curso.ts') : null;
+  /** O curso, em português e em coreano: a prévia mostra toda lição escrita; o site, só as que têm o sim e a data. */
+  const curso = existsSync(join(PASTA, 'curso')) ? await import('./curso/curso.ts') : null;
+  const doCurso = new Map<Lingua, Awaited<ReturnType<NonNullable<typeof curso>['paginasDoCurso']>>>();
+  for (const l of curso?.LINGUAS_DO_CURSO ?? []) {
+    const paginasDoCurso = linguas.includes(l) ? await (curso as NonNullable<typeof curso>).paginasDoCurso(l, opcoes.rascunhos) : [];
+    if (paginasDoCurso.length > 0) doCurso.set(l, paginasDoCurso);
+  }
 
   const pagina = (p: Pagina): void => {
     const t = TEXTOS[p.lingua];
@@ -311,7 +317,7 @@ export async function gerar(destino: string, opcoes: { rascunhos: boolean; aoViv
     const atual = (sim: boolean): string => (sim ? ' aria-current="page"' : '');
     const titulo = p.caminho === '' ? t.nome : `${p.titulo} · ${t.nome}`;
     // O curso toma no menu o lugar do Gureum, que se conhece por ele.
-    const noMenu = curso !== null && p.lingua === 'pt';
+    const noMenu = doCurso.has(p.lingua);
     const alternativas = p.linguas.length > 1 ? p.linguas : [];
     escrever(
       `${aqui}index.html`,
@@ -339,7 +345,7 @@ ${alternativas.map((l) => `<link rel="alternate" hreflang="${TEXTOS[l].tag}" hre
 <a class="pular" href="#texto">${t.pular}</a>${p.aviso === undefined ? '' : `\n<div class="aviso"><div class="caixa">${p.aviso}</div></div>`}
 <header class="alto"><div class="caixa">
 <a class="nome" href="${casa}"><img src="${raiz}marca.png" width="44" height="44" alt="">${t.nome}</a>
-<nav aria-label="${t.navSite}"><a href="${casa}"${atual(p.caminho === '')}>${t.inicio}</a>${noMenu ? `<a href="${casa}aprenda/"${atual(p.curso === true)}>Aprenda</a>` : ''}${paginas.filter(({ nome, textos }) => textos[p.lingua] !== undefined && !(noMenu && nome === 'gureum')).map(({ nome }) => `<a href="${casa}${nome}/"${atual(p.pagina === nome)}>${t[nome]}</a>`).join('')}</nav>${
+<nav aria-label="${t.navSite}"><a href="${casa}"${atual(p.caminho === '')}>${t.inicio}</a>${noMenu ? `<a href="${casa}aprenda/"${atual(p.curso === true)}>${t.aprenda}</a>` : ''}${paginas.filter(({ nome, textos }) => textos[p.lingua] !== undefined && !(noMenu && nome === 'gureum')).map(({ nome }) => `<a href="${casa}${nome}/"${atual(p.pagina === nome)}>${t[nome]}</a>`).join('')}</nav>${
         linguas.length < 2
           ? ''
           : `\n<nav aria-label="${t.navLinguas}">${linguas.map((l) => `<a href="${raiz}${pastaDaLingua(l)}${p.linguas.includes(l) ? p.caminho : ''}" lang="${TEXTOS[l].tag}" hreflang="${TEXTOS[l].tag}"${l === p.lingua ? ' aria-current="true"' : ''}>${TEXTOS[l].lingua}</a>`).join('')}</nav>`
@@ -522,6 +528,16 @@ ${await corpoEmHtml(texto, l, pasta, raiz, fotos)}</div></article>`,
 
     const publicados = meus.filter(({ ficha }) => ficha.data !== null);
     const instante = (ficha: Ficha): string => `${ficha.revisto ?? ficha.data}T12:00:00Z`;
+    // As lições que já saíram entram junto com os artigos (o inglês não tem o curso).
+    const novidades = [
+      ...publicados.map(({ nome, ficha, textos }) => {
+        const texto = textos[l] as Texto;
+        return { titulo: texto.titulo, caminho: `${nome}/`, publicado: `${ficha.data}T12:00:00Z`, mudado: instante(ficha), resumo: texto.resumo };
+      }),
+      ...(curso !== null && l !== 'en'
+        ? curso.novidadesDoCurso(l).map(({ caminho, titulo, resumo, data }) => ({ titulo, caminho, publicado: `${data}T12:00:00Z`, mudado: `${data}T12:00:00Z`, resumo }))
+        : []),
+    ].toSorted((a, b) => (a.publicado < b.publicado ? 1 : a.publicado > b.publicado ? -1 : 0));
     escrever(
       `${pastaDaLingua(l)}atom.xml`,
       `<?xml version="1.0" encoding="utf-8"?>
@@ -529,13 +545,12 @@ ${await corpoEmHtml(texto, l, pasta, raiz, fotos)}</div></article>`,
 <title>${t.nome}</title><subtitle>${escapar(t.frase)}</subtitle>
 <id>${ENDERECO}${pastaDaLingua(l)}</id>
 <link href="${ENDERECO}${pastaDaLingua(l)}"/><link rel="self" href="${ENDERECO}${pastaDaLingua(l)}atom.xml"/>
-<updated>${publicados.map(({ ficha }) => instante(ficha)).toSorted().at(-1) ?? '2026-12-16T12:00:00Z'}</updated>
+<updated>${novidades.map(({ mudado }) => mudado).toSorted().at(-1) ?? '2026-12-16T12:00:00Z'}</updated>
 <author><name>Luiz Marin</name></author>
-${publicados
-  .map(({ nome, ficha, textos }) => {
-    const texto = textos[l] as Texto;
-    const url = `${ENDERECO}${pastaDaLingua(l)}${nome}/`;
-    return `<entry><title>${escapar(texto.titulo)}</title><id>${url}</id><link href="${url}"/><published>${ficha.data}T12:00:00Z</published><updated>${instante(ficha)}</updated><summary>${escapar(texto.resumo)}</summary></entry>`;
+${novidades
+  .map(({ titulo, caminho, publicado, mudado, resumo }) => {
+    const url = `${ENDERECO}${pastaDaLingua(l)}${caminho}`;
+    return `<entry><title>${escapar(titulo)}</title><id>${url}</id><link href="${url}"/><published>${publicado}</published><updated>${mudado}</updated><summary>${escapar(resumo)}</summary></entry>`;
   })
   .join('\n')}
 </feed>
@@ -543,16 +558,22 @@ ${publicados
     );
   }
 
-  if (curso !== null) {
-    for (const p of await curso.paginasDoCurso()) {
-      pagina({ ...p, lingua: 'pt', linguas: ['pt'], curso: true, aviso: 'Amostra do curso: só aparece na prévia, e não vai para o site.' });
+  if (curso !== null && doCurso.size > 0) {
+    for (const [l, paginasDoCurso] of doCurso) {
+      for (const p of paginasDoCurso) {
+        const linguasDela = [...doCurso].filter(([, outras]) => outras.some((outra) => outra.caminho === p.caminho)).map(([outra]) => outra);
+        pagina({ ...p, lingua: l, linguas: linguasDela, curso: true });
+      }
     }
     for (const arquivo of ['curso.css', 'curso.js']) escrever(arquivo, readFileSync(join(PASTA, 'curso', arquivo), 'utf8'));
     cpSync(join(PASTA, 'curso', 'pecas'), join(destino, 'pecas'), { recursive: true });
-    // As fotos da janela que a lição mostra moram na pasta dela, ao lado do pt.md.
-    for (const nome of readdirSync(join(PASTA, 'curso', 'licoes'))) {
+    // O Gureum da página do curso; o das lições mora na pasta de cada uma, com as fotos da janela.
+    for (const imagem of curso.imagensDa(join(PASTA, 'curso'), 'ola')) cpSync(join(PASTA, 'curso', imagem), join(destino, 'aprenda', imagem));
+    // As imagens das lições que saem, nas duas línguas: as do Gureum e as fotos citadas no texto (o curso.ts escolhe).
+    const saem = new Set([...doCurso.keys()].flatMap((l) => (l === 'en' ? [] : [...curso.paginasQueSaem(l, opcoes.rascunhos)])));
+    for (const nome of saem) {
       const pasta = join(PASTA, 'curso', 'licoes', nome);
-      for (const foto of readdirSync(pasta).filter(ehFoto)) cpSync(join(pasta, foto), join(destino, 'aprenda', nome, foto));
+      for (const foto of curso.imagensQueSaem(nome)) cpSync(join(pasta, foto), join(destino, 'aprenda', nome, foto));
     }
   }
 

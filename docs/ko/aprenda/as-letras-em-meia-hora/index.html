@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>컴퓨터가 알아듣는 말 · 나의 작업대</title>
+<meta name="description" content="사람의 말과 컴퓨터의 말은 어떻게 다른지, 그리고 한 글자가 빠지면 IDE가 무엇을 알려 주는지.">
+<meta property="og:title" content="컴퓨터가 알아듣는 말 · 나의 작업대">
+<meta property="og:description" content="사람의 말과 컴퓨터의 말은 어떻게 다른지, 그리고 한 글자가 빠지면 IDE가 무엇을 알려 주는지.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://bancada.luizcmarin.com.br/ko/aprenda/as-letras-em-meia-hora/">
+<link rel="alternate" hreflang="pt-BR" href="https://bancada.luizcmarin.com.br/aprenda/as-letras-em-meia-hora/">
+<link rel="alternate" hreflang="ko" href="https://bancada.luizcmarin.com.br/ko/aprenda/as-letras-em-meia-hora/">
+<link rel="alternate" type="application/atom+xml" title="나의 작업대" href="../../../ko/atom.xml">
+<link rel="icon" href="../../../marca.png" type="image/png">
+<link rel="apple-touch-icon" href="../../../icone-512.png">
+<link rel="manifest" href="../../../ko/site.webmanifest">
+<link rel="stylesheet" href="../../../estilo.css">
+<link rel="stylesheet" href="../../../curso.css">
+<script src="../../../tema.js"></script>
+<script type="module" src="../../../pagina.js"></script>
+<script type="module" src="../../../curso.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">본문으로 가기</a>
+<div class="aviso"><div class="caixa">이 강의는 한국어판을 위해 따로 썼어요.</div></div>
+<header class="alto"><div class="caixa">
+<a class="nome" href="../../../ko/"><img src="../../../marca.png" width="44" height="44" alt="">나의 작업대</a>
+<nav aria-label="페이지"><a href="../../../ko/">처음</a><a href="../../../ko/aprenda/" aria-current="page">배우기</a><a href="../../../ko/sobre/">소개</a></nav>
+<nav aria-label="언어"><a href="../../../aprenda/as-letras-em-meia-hora/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../../../ko/aprenda/as-letras-em-meia-hora/" lang="ko" hreflang="ko" aria-current="true">한국어</a></nav>
+<div class="botoes"><button class="icone abre-acessibilidade" type="button" hidden aria-haspopup="dialog" aria-label="접근성" title="접근성"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 10l5 1.2 5-1.2M12 11.2v3l-2.2 4.3M12 14.2l2.2 4.3"/></g><circle cx="12" cy="7" r="1.6" fill="currentColor"/></svg></button>
+<button class="icone tema" type="button" hidden data-claro="밝은 테마로 바꾸기" data-escuro="어두운 테마로 바꾸기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+</div></header>
+<main id="texto">
+<div class="caixa">
+<article class="artigo licao" data-licao="as-letras-em-meia-hora">
+<header><p class="onde"><a href="../">가족장부 만들기</a> › 들어가며</p>
+<h1>컴퓨터가 알아듣는 말</h1>
+<p class="resposta">HMJE는 한국어로 쓰지만, 컴퓨터는 사람처럼 눈치로 알아듣지 못해요. 이 강의에서는 컴퓨터가 알아듣는 문장이 어떤 모양인지, 왜 그렇게 정확해야 하는지 알아봐요.</p></header>
+<aside class="ficha" aria-label="과정"><h2>들어가며</h2>
+<ol class="licoes"><li data-licao="o-caderno-pronto"><b></b><div><a href="../o-caderno-pronto/">완성된 장부</a><small>마지막 프로그램을 만져 보고, 내 일을 골라요</small></div><i></i></li><li data-licao="as-letras-em-meia-hora"><b></b><div><a href="../as-letras-em-meia-hora/" aria-current="page">컴퓨터가 알아듣는 말</a><small>컴퓨터에게는 왜 정확한 문장이 필요할까요</small></div><i></i></li><li data-licao="a-bancada-de-trabalho"><b></b><div><a href="../a-bancada-de-trabalho/">작업실 둘러보기</a><small>IDE 안을 둘러보고 첫 프로젝트를 만들어요</small></div><i></i></li></ol>
+<dl><div><dt>검증한 날</dt><dd><time datetime="2026-12-19">2026-12-19</time>, HMJE 1.0.0-beta.3, Windows 11 x64</dd></div>
+<div><dt>공식 문서</dt><dd><a href="https://hmje.semtle.net/docs">hmje.semtle.net</a>, 한국어와 영어</dd></div></dl></aside>
+<div class="texto">
+<aside class="fala" data-cena="ola" aria-label="구름이의 말"><img src="../../../gureum/gureum.jpg" width="640" height="640" alt="구름이" loading="lazy"><div><p>컴퓨터는 아주 고지식해요. 말한 그대로만 해요. 처음엔 답답하지만, 알고 나면 그게 오히려 편해요!</p>
+</div></aside><h2>장면</h2>
+<p>미용실 사장님이 아르바이트생에게 &quot;오늘 장부 좀 써 줘&quot;라고 하면, 아르바이트생은 알아서 공책을 펴고 날짜를 적어요. 말이 조금 달라도, 조사가 하나 빠져도
+괜찮아요. 사람은 앞뒤를 보고 짐작하니까요.</p>
+<p>컴퓨터는 짐작하지 않아요. 그래서 컴퓨터에게 하는 말에는 정해진 모양이 있어요. HMJE는 그 모양을 최대한 한국어에 가깝게 만든 언어예요.</p>
+<h2>사람의 말, 컴퓨터의 말</h2>
+<p>1부 첫 강의에서 쓸 문장은 <code>&quot;오늘 장부&quot;를 출력한다.</code>예요. 그냥 한국어로 읽히지요. 그런데 이 문장은 네 조각으로 정확히 짜여 있어요.</p>
+<ol>
+<li><strong>따옴표 안의 글</strong> <code>&quot;오늘 장부&quot;</code>: 화면에 보일 글이에요. 컴퓨터는 따옴표 안을 해석하지 않고 그대로 옮겨요.</li>
+<li><strong>조사</strong> <code>를</code>: 앞의 것이 목적어라는 표시예요.</li>
+<li><strong>동사</strong> <code>출력한다</code>: 할 일이에요. 한국어처럼 끝에 와요.</li>
+<li><strong>마침표</strong> <code>.</code>: 문장이 끝났다는 표시예요.</li>
+</ol>
+<p>그리고 이 문장은 <code>함수 앱시작은</code> 아래에 공백 네 칸을 띄우고 써요. 그 네 칸이 &quot;이 줄은 프로그램이 시작하는 부분 안에 있다&quot;는 뜻이에요.</p>
+<h2>먼저 만져 보기</h2>
+<div class="base"><div class="peca" data-peca="exata"><div class="exata"><h3>같은 말, 다섯 가지로 쓰기</h3>
+<fieldset><legend>어떻게 쓸까요</legend><label><input type="radio" name="exata" value="0" checked> 정확한 문장</label><label><input type="radio" name="exata" value="1"> 를 대신 을</label><label><input type="radio" name="exata" value="2"> 마침표가 없음</label><label><input type="radio" name="exata" value="3"> 따옴표 하나가 없음</label><label><input type="radio" name="exata" value="4"> 들여쓰기가 없음</label></fieldset>
+<pre class="programa" lang="ko">함수 앱시작은
+    &quot;오늘 장부&quot;를 출력한다.</pre>
+<div class="onde-sai"><dl class="resultado"><div><dt lang="ko">문제</dt><dd lang="ko">없음</dd></div>
+<div><dt lang="ko">출력</dt><dd lang="ko">오늘 장부</dd></div></dl><p class="nota" aria-live="polite">따옴표, 조사, 동사, 마침표가 모두 제자리에 있어요. 컴퓨터는 그대로 따라 해요.</p></div></div></div></div>
+<h2>정확해서 친절해요</h2>
+<p>컴퓨터가 고지식한 덕분에 좋은 점도 있어요. 틀린 곳을 짐작으로 넘기지 않고 바로 알려 줘요. IDE의 <code>문제</code> 탭에 무엇이 잘못됐는지, 몇 번째 줄인지
+나와요. 메시지도 한국어예요.</p>
+<p>모든 실수가 같은 무게는 아니에요.</p>
+<ul>
+<li><strong>경고</strong>는 &quot;고치는 게 좋겠어요&quot;라는 뜻이에요. 프로그램은 돌아가요. 마침표가 빠졌을 때가 그래요.</li>
+<li><strong>오류</strong>는 &quot;이대로는 못 해요&quot;라는 뜻이에요. 프로그램이 만들어지지 않아요. 따옴표가 닫히지 않았거나 들여쓰기가 없을 때가 그래요.</li>
+</ul>
+<aside class="fala" data-cena="ideia" aria-label="구름이의 말"><img src="../../../gureum/gureum.jpg" width="640" height="640" alt="구름이" loading="lazy"><div><p>을과 를은 사람에게는 다르지만, 베타 3의 컴퓨터에게는 같아요. 받침을 따지지 않고 둘 다 받아 줘요. 그러니 조사 때문에 겁먹지 마세요.</p>
+</div></aside><h2>맞혀 보기</h2>
+<section class="adivinhe"><h3>다음 중 실행되는 것은?</h3><p>프로그램의 다른 곳은 모두 맞고, 이 한 줄만 다르다고 해요.</p>
+<ul><li><button type="button" data-certa="false">따옴표가 하나 빠진 <code>&quot;오늘 장부를 출력한다.</code></button></li><li><button type="button" data-certa="true">마침표가 빠진 <code>&quot;오늘 장부&quot;를 출력한다</code></button></li><li><button type="button" data-certa="false">앞의 공백 네 칸이 없는 <code>&quot;오늘 장부&quot;를 출력한다.</code></button></li></ul>
+<p class="veredito" aria-live="polite"></p><details><summary>정답 보기</summary><p><strong>마침표가 빠진 <code>&quot;오늘 장부&quot;를 출력한다</code>.</strong> 마침표만 빠진 문장은 경고가 나오지만 실행돼요. 따옴표가 닫히지 않거나 들여쓰기가 없으면 오류라서 프로그램이 만들어지지 않아요.</p>
+</details></section><h2>IDE에서</h2>
+<p>아직은 할 일이 없어요. 다음 강의에서 작업실, 곧 IDE를 열어요.</p>
+<aside class="programador"><h3>프로그래밍을 해 봤다면</h3><p>HMJE의 식별자는 한글이어도 다른 언어의 식별자와 똑같이 다뤄져요. 문장은 마침표로 끝나고, 블록은 들여쓰기로 만들어요. 조사가 인자의 역할을 나타내므로
+동사가 끝에 오는 순서가 돼요. 자세한 문법은 <a href="https://hmje.semtle.net/docs">공식 문서</a>에 있어요.</p>
+</aside><h2>직접 해 보기</h2>
+<p>다음 줄은 실행될까요? 된다면 화면에 무엇이 나올까요?</p>
+<p><code>&quot;영희, 세 시&quot;을 출력한다.</code></p>
+<details><summary>답의 예 보기</summary><p>실행돼요. 화면에는 <code>영희, 세 시</code>가 나와요. 받침 없는 &quot;시&quot; 뒤라서 사람이라면 를을 쓰겠지만, 컴퓨터는 을과 를을 가리지 않아요. 꼭 고칠 필요는 없어도,
+읽는 사람을 위해 를로 쓰는 게 좋아요.</p>
+</details><section class="fala resumo"><img src="../../../aprenda/as-letras-em-meia-hora/resumo-166.png" width="640" height="640" alt="구름이" loading="lazy"><div><h2>구름이의 정리</h2><ul>
+<li>컴퓨터는 짐작하지 않아요. HMJE 문장은 따옴표 안의 글, 조사, 동사, 마침표로 정확히 짜여 있어요.</li>
+<li>경고는 고치면 좋은 것, 오류는 고쳐야 실행되는 것이에요. 둘 다 <code>문제</code> 탭에 나와요.</li>
+<li>다음 강의에서는 작업실을 둘러보고 IDE를 처음 열어요.</li>
+</ul>
+</div></section>
+<p class="botao-grande"><button type="button" class="terminei" aria-pressed="false" hidden>이 강의를 마쳤어요</button></p>
+<nav class="vizinhas" aria-label="이전 강의와 다음 강의"><a href="../o-caderno-pronto/"><small>이전</small>완성된 장부</a><a href="../a-bancada-de-trabalho/"><small>다음</small>작업실 둘러보기</a></nav>
+</div></article>
+</div></main>
+<footer class="pe"><div class="caixa">
+<p>Luiz Marin의 개인 페이지이며 Semtle Inc., KAIST, Microsoft와 관계가 없습니다. HMJE는 오현우의 상표이고, Windows는 Microsoft 그룹의 상표입니다.</p>
+<p>글, 화면 사진, 사이트 코드는 <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>, 예제는 출처 표시 의무가 없는 <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>입니다. 제 초상과 구름이 그림의 권리는 저에게 있습니다. 글과 시험은 Luiz Marin이 AI의 도움을 받아 했습니다.</p>
+<p><a href="https://github.com/luizcmarin/bancada/issues">틀린 곳을 찾으셨나요?</a> &nbsp; <a href="../../../ko/atom.xml">새 글 (Atom)</a></p>
+<p><button class="abre-atalho" type="button" hidden>홈 화면에 바로가기 만들기</button></p>
+</div></footer>
+<dialog class="painel" id="acessibilidade" aria-labelledby="titulo-acessibilidade"><form method="dialog">
+<h2 id="titulo-acessibilidade">접근성</h2>
+<p>바로 바뀌고 사이트 전체에 적용되며, 이 기기에만 저장됩니다.</p>
+<fieldset><legend>글자 크기</legend><label><input type="radio" name="texto" value="100" checked><span>100%</span></label><label><input type="radio" name="texto" value="115"><span>115%</span></label><label><input type="radio" name="texto" value="130"><span>130%</span></label><label><input type="radio" name="texto" value="150"><span>150%</span></label></fieldset>
+<label class="ajuste"><input type="checkbox" name="contraste" aria-describedby="explica-contraste"><span>대비 높이기</span><small id="explica-contraste">글자와 배경의 색 차이를 더 크게 합니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="espaco" aria-describedby="explica-espaco"><span>글 간격 넓히기</span><small id="explica-espaco">줄, 낱말, 글자 사이를 넓힙니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="links" aria-describedby="explica-links"><span>모든 링크에 밑줄 긋기</span><small id="explica-links">메뉴와 제목의 링크에도 긋습니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="parado" aria-describedby="explica-parado"><span>움직임 멈추기</span><small id="explica-parado">첫 페이지의 애니메이션을 멈춥니다.</small></label>
+<div class="acoes"><button type="button" class="padrao">기본값으로 되돌리기</button><button>닫기</button></div>
+</form></dialog>
+<dialog class="painel" id="atalho" aria-labelledby="titulo-atalho"><form method="dialog">
+<h2 id="titulo-atalho">홈 화면에 바로가기 만들기</h2>
+<ol data-aparelho="android" hidden><li>브라우저 메뉴(점 세 개)를 엽니다.</li><li><strong>홈 화면에 추가</strong>를 누르고 확인합니다.</li></ol>
+<ol data-aparelho="ios" hidden><li><strong>공유</strong>(위쪽 화살표가 있는 네모)를 누릅니다.</li><li>목록을 내려 <strong>홈 화면에 추가</strong>를 누릅니다.</li><li><strong>추가</strong>를 누릅니다.</li></ol>
+<ul data-aparelho="computador" hidden><li>Chrome이나 Edge에서는 주소 표시줄 끝의 설치 아이콘을 누르고 확인합니다.</li><li>Mac의 Safari에서는 <strong>파일</strong> 메뉴에서 <strong>Dock에 추가</strong>를 고릅니다.</li></ul>
+<div class="acoes"><button>닫기</button></div>
+</form></dialog>
+</body>
+</html>
