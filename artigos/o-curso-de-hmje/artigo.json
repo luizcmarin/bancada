@@ -1,0 +1,15 @@
+{
+  "tipo": "apresentacao",
+  "estado": "acompanhando",
+  "assuntos": ["hmje"],
+  "sim": "2026-12-20",
+  "data": "2026-12-20",
+  "testado": "2026-12-19",
+  "versoes": "HMJE 1.0.0-beta.3",
+  "maquina": "Windows 11 x64",
+  "documentacao": "https://hmje.semtle.net/docs",
+  "fotos": {
+    "gureum-ola.png": "desenho do Gureum feito com IA para o curso, o mesmo da lição O caderno pronto"
+  },
+  "ordem": 9
+}
