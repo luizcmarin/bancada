@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>이름 있는 일 · 나의 작업대</title>
+<meta name="description" content="함수로 일에 이름을 붙이고, 값을 보내고, 결과를 돌려받기.">
+<meta property="og:title" content="이름 있는 일 · 나의 작업대">
+<meta property="og:description" content="함수로 일에 이름을 붙이고, 값을 보내고, 결과를 돌려받기.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://bancada.luizcmarin.com.br/ko/aprenda/uma-tarefa-com-nome/">
+<link rel="alternate" hreflang="pt-BR" href="https://bancada.luizcmarin.com.br/aprenda/uma-tarefa-com-nome/">
+<link rel="alternate" hreflang="ko" href="https://bancada.luizcmarin.com.br/ko/aprenda/uma-tarefa-com-nome/">
+<link rel="alternate" type="application/atom+xml" title="나의 작업대" href="../../../ko/atom.xml">
+<link rel="icon" href="../../../marca.png" type="image/png">
+<link rel="apple-touch-icon" href="../../../icone-512.png">
+<link rel="manifest" href="../../../ko/site.webmanifest">
+<link rel="stylesheet" href="../../../estilo.css">
+<link rel="stylesheet" href="../../../curso.css">
+<script src="../../../tema.js"></script>
+<script type="module" src="../../../pagina.js"></script>
+<script type="module" src="../../../curso.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">본문으로 가기</a>
+<div class="aviso"><div class="caixa">이 강의는 번역이에요. <a href="../../../aprenda/uma-tarefa-com-nome/">포르투갈어 원문 보기</a></div></div>
+<header class="alto"><div class="caixa">
+<a class="nome" href="../../../ko/"><img src="../../../marca.png" width="44" height="44" alt="">나의 작업대</a>
+<nav aria-label="페이지"><a href="../../../ko/">처음</a><a href="../../../ko/aprenda/" aria-current="page">배우기</a><a href="../../../ko/sobre/">소개</a></nav>
+<nav aria-label="언어"><a href="../../../aprenda/uma-tarefa-com-nome/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../../../ko/aprenda/uma-tarefa-com-nome/" lang="ko" hreflang="ko" aria-current="true">한국어</a></nav>
+<div class="botoes"><button class="icone abre-acessibilidade" type="button" hidden aria-haspopup="dialog" aria-label="접근성" title="접근성"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 10l5 1.2 5-1.2M12 11.2v3l-2.2 4.3M12 14.2l2.2 4.3"/></g><circle cx="12" cy="7" r="1.6" fill="currentColor"/></svg></button>
+<button class="icone tema" type="button" hidden data-claro="밝은 테마로 바꾸기" data-escuro="어두운 테마로 바꾸기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+</div></header>
+<main id="texto">
+<div class="caixa">
+<article class="artigo licao" data-licao="uma-tarefa-com-nome">
+<header><p class="onde"><a href="../">가족장부 만들기</a> › 1부, 오늘 한 쪽</p>
+<h1><span>6</span> 이름 있는 일</h1>
+<p class="resposta">오늘은 외상 계산에 이름이 생겨요. 한 번 써 두면, 장부가 손님마다 각자의 숫자로 그 일을 해요.</p></header>
+<aside class="ficha" aria-label="과정"><h2>오늘 한 쪽</h2>
+<ol class="licoes"><li data-licao="a-primeira-frase"><b>1</b><div><a href="../a-primeira-frase/">첫 문장</a><small>오늘의 제목</small></div><i></i></li><li data-licao="dar-nome-as-coisas"><b>2</b><div><a href="../dar-nome-as-coisas/">이름 붙이기</a><small>손님과 가격</small></div><i></i></li><li data-licao="contas-de-dinheiro"><b>3</b><div><a href="../contas-de-dinheiro/">돈 계산</a><small>합계</small></div><i></i></li><li data-licao="pagou-ou-ficou-fiado"><b>4</b><div><a href="../pagou-ou-ficou-fiado/">냈나요, 외상인가요?</a><small>외상 표시</small></div><i></i></li><li data-licao="um-por-um"><b>5</b><div><a href="../um-por-um/">하나씩</a><small>오늘의 목록</small></div><i></i></li><li data-licao="uma-tarefa-com-nome"><b>6</b><div><a href="../uma-tarefa-com-nome/" aria-current="page">이름 있는 일</a><small>사람마다 남은 돈</small></div><i></i></li><li data-licao="o-caderno-pergunta"><b>7</b><div><a href="../o-caderno-pergunta/">장부가 묻는다</a><small>메뉴, 그리고 오지 않은 대답</small></div><i></i></li></ol>
+<dl><div><dt>검증한 날</dt><dd><time datetime="2026-12-17">2026-12-17</time>, HMJE 1.0.0-beta.3, Windows 11 x64</dd></div>
+<div><dt>공식 문서</dt><dd><a href="https://hmje.semtle.net/docs">hmje.semtle.net</a>, 한국어와 영어</dd></div></dl></aside>
+<div class="texto">
+<h2>장면</h2>
+<p>4강에서 장부는 외상 계산을 배웠지만, 영희 것만 했어요. 오늘은 민수와 지수도 다녀갔고, 저마다 가격과 낸 돈이 달라요. 질문 전체를 세 번 복사해도
+돌아가요. 규칙이 바뀌고, 복사본 하나가 고쳐지지 않고 남는 날까지는요.</p>
+<h2>장부가 얻는 것</h2>
+<figure class="saida"><figcaption>이 강의를 마치면 이렇게 나와요</figcaption><pre tabindex="0" lang="ko">영희: 외상 20000원
+민수: 외상 0원
+지수: 외상 10000원</pre></figure><p>손님마다 남은 돈이에요. 영희는 20,000원, 민수는 없고, 지수는 10,000원이에요.</p>
+<h2>쓰기 전에 만져 보기</h2>
+<p>이름 있는 일은 기계처럼 움직여요. 숫자가 들어가고, 안에서 계산하고, 대답이 나와요. 낸 돈을 밀어 보고 무엇이 나오는지 보세요.</p>
+<div class="base"><div class="peca" data-peca="maquina"><div class="maquina"><h3>값은 30,000원이에요. 손님은 얼마를 냈나요?</h3>
+<label class="deslizar"><input type="range" min="0" max="50000" step="5000" value="10000" aria-label="낸 돈, 원"><output>10,000</output></label>
+<div class="engrenagem"><p class="entra"><small>들어가는 것</small><code lang="ko">외상(30000, 10000)</code></p>
+<p class="dentro"><small>안에서</small><span>10,000이 30,000보다 작아요. 함수는 차이를 돌려줘요.</span></p>
+<p class="sai"><small>나오는 것</small><code lang="ko" aria-live="polite">20000</code></p></div></div></div></div>
+<p>30,000원부터는 언제나 0이 나와요. 기계는 손님이 누구인지 몰라요. 숫자 둘을 받고 하나를 돌려줄 뿐이에요.</p>
+<h2>코드</h2>
+<p>일은 앱 시작 <strong>앞에</strong>, 맨 왼쪽에 붙여서 써요.</p>
+<div class="codigo"><div><span>일</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko"><span class="pc">함수</span> 외상<span class="pt">은</span> (값: <span class="pc">정수</span>, 받은돈: <span class="pc">정수</span>)<span class="pt">를</span> <span class="pc">받아</span>
+    <span class="pc">만약</span> 받은돈<span class="pt">이</span> 값보다 <span class="pc">작으면</span>
+        (값 - 받은돈)<span class="pt">을</span> 정수<span class="pt">로</span> <span class="pc">반환한다</span>.
+    <span class="nu">0</span><span class="pt">을</span> 정수<span class="pt">로</span> <span class="pc">반환한다</span>.</code></pre></div>
+<ol>
+<li><code>함수 외상은</code>이 이름을 붙여요. 이 일의 이름은 외상이에요. 1강부터 써 온 <code>앱시작</code>도 이런 일이고, 이름만 달라요.</li>
+<li><code>(값: 정수, 받은돈: 정수)를 받아</code>는 무엇이 <strong>들어오는지</strong> 알려요. 정수 둘, 가격과 낸 돈이에요. 안에서는 2강의 상자들처럼 쓰여요.</li>
+<li>질문은 4강의 그 질문이에요. 모자라면 <code>(값 - 받은돈)을 정수로 반환한다.</code>가 차이를 <strong>돌려주고</strong>, 일은 거기서 끝나요.</li>
+<li>질문의 대답이 &quot;아니요&quot;면 마지막 줄까지 와서 0을 돌려줘요.</li>
+</ol>
+<section class="cartao" aria-label="새 낱말"><p class="termo"><b lang="ko">반환한다</b></p><div><p class="sentido">값을 돌려주고 일을 끝낸다</p><p>일을 부른 쪽에 값을 돌려주고, 일을 끝내요. 정수로는 돌아가는 값의 타입이에요.</p>
+</div></section><p>쓸 때는 이름을 쓰고, 괄호 안에 숫자를 일이 받는 순서대로 넣어요.</p>
+<div class="codigo"><div><span>일 부르기</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko"><span class="pc">함수</span> 앱시작<span class="pt">은</span>
+    <span class="tx">"영희: 외상 </span><span class="it">\(외상(30000, 10000)</span><span class="tx">)원"</span><span class="pt">을</span> <span class="pc">출력한다</span>.
+    <span class="tx">"민수: 외상 </span><span class="it">\(외상(50000, 50000)</span><span class="tx">)원"</span><span class="pt">을</span> <span class="pc">출력한다</span>.
+    <span class="tx">"지수: 외상 </span><span class="it">\(외상(15000, 5000)</span><span class="tx">)원"</span><span class="pt">을</span> <span class="pc">출력한다</span>.</code></pre></div>
+<p><code>외상(30000, 10000)</code>은 영희의 가격과 낸 돈을 보내고, 그 자리에는 일이 돌려준 20000이 들어가요. 계산은 한 번 쓰였고, 세 번 쓰여요.</p>
+<section class="cartao" aria-label="새 낱말"><p class="termo"><b lang="ko">함수</b></p><div><p class="sentido">이름 있는 일: 한 번 써 두고 여러 번 불러요</p><p>이름 있는 일이에요. 한 번 써 두고, 다른 값으로 원하는 만큼 불러요.</p>
+</div></section><aside class="fala" data-cena="explica" aria-label="구름이의 말"><img src="../../../aprenda/uma-tarefa-com-nome/explica-10.png" width="640" height="640" alt="구름이" loading="lazy"><div><p>외상 규칙이 바뀌면 한 곳만 고치면 되고, 세 손님 모두 새 규칙을 따라요. 일에 이름을 붙이는 이유가 바로 그거예요.</p>
+</div></aside><p>복사할 수 있는 프로그램 전체예요.</p>
+<div class="codigo"><div><span>funcao.hmje</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko"><span class="cm"># 오늘 장부</span>
+<span class="pc">함수</span> 외상<span class="pt">은</span> (값: <span class="pc">정수</span>, 받은돈: <span class="pc">정수</span>)<span class="pt">를</span> <span class="pc">받아</span>
+    <span class="pc">만약</span> 받은돈<span class="pt">이</span> 값보다 <span class="pc">작으면</span>
+        (값 - 받은돈)<span class="pt">을</span> 정수<span class="pt">로</span> <span class="pc">반환한다</span>.
+    <span class="nu">0</span><span class="pt">을</span> 정수<span class="pt">로</span> <span class="pc">반환한다</span>.
+
+<span class="pc">함수</span> 앱시작<span class="pt">은</span>
+    <span class="tx">"영희: 외상 </span><span class="it">\(외상(30000, 10000)</span><span class="tx">)원"</span><span class="pt">을</span> <span class="pc">출력한다</span>.
+    <span class="tx">"민수: 외상 </span><span class="it">\(외상(50000, 50000)</span><span class="tx">)원"</span><span class="pt">을</span> <span class="pc">출력한다</span>.
+    <span class="tx">"지수: 외상 </span><span class="it">\(외상(15000, 5000)</span><span class="tx">)원"</span><span class="pt">을</span> <span class="pc">출력한다</span>.</code></pre></div>
+<h2>실행하기 전에 맞혀 보기</h2>
+<section class="adivinhe"><h3>일이 둘이에요. 무엇이 나올까요?</h3><div class="codigo"><div><span>adivinhe.hmje</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko"><span class="pc">함수</span> 인사<span class="pt">는</span>
+    <span class="tx">"어서 오세요"</span><span class="pt">를</span> <span class="pc">출력한다</span>.
+
+<span class="pc">함수</span> 앱시작<span class="pt">은</span>
+    <span class="tx">"오늘 장부"</span><span class="pt">를</span> <span class="pc">출력한다</span>.</code></pre></div>
+<ul><li><button type="button" data-certa="false"><code>어서 오세요</code>, 그다음 <code>오늘 장부</code></button></li><li><button type="button" data-certa="false"><code>오늘 장부</code>, 그다음 <code>어서 오세요</code></button></li><li><button type="button" data-certa="true"><code>오늘 장부</code>만</button></li></ul>
+<p class="veredito" aria-live="polite"></p><details><summary>정답 보기</summary><p><strong><code>오늘 장부</code>만.</strong> 프로그램은 언제나 <code>앱시작</code>에서 시작하고, 아무도 인사를 부르지 않았어요. 써 두고 부르지 않은 일은 실행되지 않아요.</p>
+</details></section><h2>IDE에서</h2>
+<ol>
+<li>프로그램을 붙여 넣고 <strong>Ctrl+R</strong>로 실행해요. <code>출력</code>에 세 줄이 나오고, 민수 줄은 <code>0원</code>이에요.</li>
+<li>규칙을 바꿔 보세요. 일의 마지막 줄 <code>0</code>을 <code>-1</code>로 바꾸고 실행해요. 갚을 돈이 없던 민수가 <code>-1원</code>으로 나와요. 한 줄을 바꿨는데, 그 줄을 지나는 모든
+부르기가 새 규칙을 따랐어요. 다 보고 나면 되돌려 놓으세요.</li>
+</ol>
+<aside class="programador"><h3>프로그래밍을 해 봤다면</h3><p>이름과 타입이 있는 매개변수를 받는 함수이고, 반환 타입은 <code>반환한다</code> 문장에 적어요. 부를 때는 순서대로 <code>외상(30000, 10000)</code>, 이름으로
+<code>외상(값: 30000, 받은돈: 10000)</code>, 또는 이름 없는 것을 앞에 두고 섞어서 <code>외상(30000, 받은돈: 10000)</code>도 돼요. 반환값이 없는 함수는 문장으로 불러요.
+<code>인사를 실행한다.</code> <a href="https://hmje.semtle.net/docs">공식 문서</a>를 보세요.</p>
+</aside><h2>잘 안 되나요?</h2>
+<div class="tabela"><table>
+<thead>
+<tr><th>메시지</th><th>무슨 일인가요</th></tr>
+</thead>
+<tbody>
+<tr><td><code>함수 '외상'의 모든 경로에서 값을 반환해야 합니다</code></td><td>마지막 줄 <code>0을 정수로 반환한다.</code>가 빠졌어요. 질문의 대답이 &quot;아니요&quot;면 돌려줄 값이 없어요</td></tr>
+<tr><td><code>함수를 찾을 수 없습니다: 외상</code></td><td>이름은 맞는데 숫자가 틀렸어요. 이 일은 둘을 받는데, 다른 개수로 불렀어요</td></tr>
+</tbody>
+</table></div>
+<h2>직접 해 보기</h2>
+<p>수아는 30,000원짜리 커트에 40,000원을 내서 거스름돈이 필요해요. 거스름돈이나 0을 돌려주는 둘째 일, 거스름돈을 써 보세요. &quot;크면&quot;은 <code>크면</code>이에요.</p>
+<details><summary>답의 예 보기</summary><div class="codigo"><div><span>resposta.hmje</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko"><span class="cm"># 오늘 장부</span>
+<span class="pc">함수</span> 외상<span class="pt">은</span> (값: <span class="pc">정수</span>, 받은돈: <span class="pc">정수</span>)<span class="pt">를</span> <span class="pc">받아</span>
+    <span class="pc">만약</span> 받은돈<span class="pt">이</span> 값보다 <span class="pc">작으면</span>
+        (값 - 받은돈)<span class="pt">을</span> 정수<span class="pt">로</span> <span class="pc">반환한다</span>.
+    <span class="nu">0</span><span class="pt">을</span> 정수<span class="pt">로</span> <span class="pc">반환한다</span>.
+
+<span class="pc">함수</span> 거스름돈<span class="pt">은</span> (값: <span class="pc">정수</span>, 받은돈: <span class="pc">정수</span>)<span class="pt">를</span> <span class="pc">받아</span>
+    <span class="pc">만약</span> 받은돈<span class="pt">이</span> 값보다 <span class="pc">크면</span>
+        (받은돈 - 값)<span class="pt">을</span> 정수<span class="pt">로</span> <span class="pc">반환한다</span>.
+    <span class="nu">0</span><span class="pt">을</span> 정수<span class="pt">로</span> <span class="pc">반환한다</span>.
+
+<span class="pc">함수</span> 앱시작<span class="pt">은</span>
+    <span class="tx">"영희: 외상 </span><span class="it">\(외상(30000, 10000)</span><span class="tx">)원"</span><span class="pt">을</span> <span class="pc">출력한다</span>.
+    <span class="tx">"민수: 외상 </span><span class="it">\(외상(50000, 50000)</span><span class="tx">)원"</span><span class="pt">을</span> <span class="pc">출력한다</span>.
+    <span class="tx">"지수: 외상 </span><span class="it">\(외상(15000, 5000)</span><span class="tx">)원"</span><span class="pt">을</span> <span class="pc">출력한다</span>.
+    <span class="tx">"수아: 거스름돈 </span><span class="it">\(거스름돈(30000, 40000)</span><span class="tx">)원"</span><span class="pt">을</span> <span class="pc">출력한다</span>.</code></pre></div>
+<p>마지막에 <code>수아: 거스름돈 10000원</code>이 나와요. 새 일은 첫 번째 일을 거울에 비춘 모습이에요. 질문과 계산의 양쪽이 바뀌었어요.</p>
+</details><section class="fala resumo"><img src="../../../aprenda/uma-tarefa-com-nome/resumo-265.png" width="640" height="640" alt="구름이" loading="lazy"><div><h2>구름이의 정리</h2><ul>
+<li>이름 있는 일은 값을 받고, 계산하고, 결과를 돌려줘요.</li>
+<li>새 낱말은 일을 뜻하는 함수, 그리고 돌려주는 반환한다예요.</li>
+<li>다음 강의에서는 장부가 모든 걸 미리 알지 않아요. 장부가 묻고, 여러분이 대답해요.</li>
+</ul>
+</div></section>
+<p class="botao-grande"><button type="button" class="terminei" aria-pressed="false" hidden>이 강의를 마쳤어요</button></p>
+<nav class="vizinhas" aria-label="이전 강의와 다음 강의"><a href="../um-por-um/"><small>이전</small>하나씩</a><a href="../o-caderno-pergunta/"><small>다음</small>장부가 묻는다</a></nav>
+</div></article>
+</div></main>
+<footer class="pe"><div class="caixa">
+<p>Luiz Marin의 개인 페이지이며 Semtle Inc., KAIST, Microsoft와 관계가 없습니다. HMJE는 오현우의 상표이고, Windows는 Microsoft 그룹의 상표입니다.</p>
+<p>글, 화면 사진, 사이트 코드는 <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>, 예제는 출처 표시 의무가 없는 <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>입니다. 제 초상과 구름이 그림의 권리는 저에게 있습니다. 글과 시험은 Luiz Marin이 AI의 도움을 받아 했습니다.</p>
+<p><a href="https://github.com/luizcmarin/bancada/issues">틀린 곳을 찾으셨나요?</a> &nbsp; <a href="../../../ko/atom.xml">새 글 (Atom)</a></p>
+<p><button class="abre-atalho" type="button" hidden>홈 화면에 바로가기 만들기</button></p>
+</div></footer>
+<button class="icone topo" type="button" hidden aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<dialog class="painel" id="acessibilidade" aria-labelledby="titulo-acessibilidade"><form method="dialog">
+<h2 id="titulo-acessibilidade">접근성</h2>
+<p>바로 바뀌고 사이트 전체에 적용되며, 이 기기에만 저장됩니다.</p>
+<fieldset><legend>글자 크기</legend><label><input type="radio" name="texto" value="100" checked><span>100%</span></label><label><input type="radio" name="texto" value="115"><span>115%</span></label><label><input type="radio" name="texto" value="130"><span>130%</span></label><label><input type="radio" name="texto" value="150"><span>150%</span></label></fieldset>
+<label class="ajuste"><input type="checkbox" name="contraste" aria-describedby="explica-contraste"><span>대비 높이기</span><small id="explica-contraste">글자와 배경의 색 차이를 더 크게 합니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="espaco" aria-describedby="explica-espaco"><span>글 간격 넓히기</span><small id="explica-espaco">줄, 낱말, 글자 사이를 넓힙니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="links" aria-describedby="explica-links"><span>모든 링크에 밑줄 긋기</span><small id="explica-links">메뉴와 제목의 링크에도 긋습니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="parado" aria-describedby="explica-parado"><span>움직임 멈추기</span><small id="explica-parado">첫 페이지의 애니메이션을 멈춥니다.</small></label>
+<div class="acoes"><button type="button" class="padrao">기본값으로 되돌리기</button><button>닫기</button></div>
+</form></dialog>
+<dialog class="painel" id="atalho" aria-labelledby="titulo-atalho"><form method="dialog">
+<h2 id="titulo-atalho">홈 화면에 바로가기 만들기</h2>
+<ol data-aparelho="android" hidden><li>브라우저 메뉴(점 세 개)를 엽니다.</li><li><strong>홈 화면에 추가</strong>를 누르고 확인합니다.</li></ol>
+<ol data-aparelho="ios" hidden><li><strong>공유</strong>(위쪽 화살표가 있는 네모)를 누릅니다.</li><li>목록을 내려 <strong>홈 화면에 추가</strong>를 누릅니다.</li><li><strong>추가</strong>를 누릅니다.</li></ol>
+<ul data-aparelho="computador" hidden><li>Chrome이나 Edge에서는 주소 표시줄 끝의 설치 아이콘을 누르고 확인합니다.</li><li>Mac의 Safari에서는 <strong>파일</strong> 메뉴에서 <strong>Dock에 추가</strong>를 고릅니다.</li></ul>
+<div class="acoes"><button>닫기</button></div>
+</form></dialog>
+</body>
+</html>

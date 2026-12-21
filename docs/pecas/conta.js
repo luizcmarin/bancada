@@ -19,17 +19,31 @@ const SAIDAS = [
 ];
 const COMECO = 3;
 
-const milhar = (valor) => String(valor).replace(/\B(?=(\d{3})+$)/g, '.');
+const TEXTOS = {
+  pt: {
+    titulo: 'O que a Younghee fez hoje?',
+    servicos: 'Os serviços',
+    preco: (pt, valor) => ` ${pt}, ${String(valor).replace(/\B(?=(\d{3})+$)/g, '.')} won`,
+    nota: 'O desconto de freguês é o total dividido por 10, e o que cobrar é o total menos o desconto.',
+  },
+  ko: {
+    titulo: '영희는 오늘 무엇을 했나요?',
+    servicos: '서비스',
+    preco: (_, valor) => ` ${String(valor).replace(/\B(?=(\d{3})+$)/g, ',')}원`,
+    nota: '단골 할인은 합계를 10으로 나눈 값이고, 받을 돈은 합계에서 할인을 뺀 값이에요.',
+  },
+};
 
-export function html() {
-  return `<div class="conta"><h3>O que a Younghee fez hoje?</h3>
-<div class="servicos" role="group" aria-label="Os serviços">${SERVICOS.map(
+export function html(lingua = 'pt') {
+  const t = TEXTOS[lingua === 'ko' ? 'ko' : 'pt'];
+  return `<div class="conta"><h3>${t.titulo}</h3>
+<div class="servicos" role="group" aria-label="${t.servicos}">${SERVICOS.map(
     ([ko, preco, pt], i) =>
-      `<label><input type="checkbox" value="${2 ** i}"${COMECO & (2 ** i) ? ' checked' : ''}> <b lang="ko">${ko}</b> ${pt}, ${milhar(preco)} won</label>`,
+      `<label><input type="checkbox" value="${2 ** i}"${COMECO & (2 ** i) ? ' checked' : ''}> <b lang="ko">${ko}</b>${t.preco(pt, preco)}</label>`,
   ).join('')}</div>
 <ol class="contas" lang="ko">${SERVICOS.map(([ko], i) => `<li${COMECO & (2 ** i) ? ' class="vale"' : ''}><code>합계는 합계 + ${ko}이다.</code></li>`).join('')}</ol>
 <pre class="programa" lang="ko" aria-live="polite">${SAIDAS[COMECO].join('\n')}</pre>
-<p class="nota">O desconto de freguês é o total dividido por 10, e o que cobrar é o total menos o desconto.</p></div>`;
+<p class="nota">${t.nota}</p></div>`;
 }
 
 export function ligar(peca) {

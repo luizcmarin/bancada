@@ -17,6 +17,7 @@
 .professor { grid-template-columns: 8rem minmax(0, 1fr); gap: 1.75rem; font-size: 1.125rem; }
 .professor p { margin: 0 0 0.6rem; }
 .texto .resumo { margin-top: 3rem; align-items: start; grid-template-columns: 11rem minmax(0, 1fr); }
+.texto .comemora { margin-top: 5rem; align-items: start; grid-template-columns: 11rem minmax(0, 1fr); }
 .resumo > img { border-radius: 6px; }
 .texto .resumo h2 { margin: 0 0 0.6rem; font-size: 1.25rem; }
 .resumo ul { padding-left: 1.1rem; }
