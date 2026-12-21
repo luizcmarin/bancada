@@ -92,6 +92,11 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 600; line-height: 1.15; te
 .icone { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--texto); cursor: pointer; }
 .icone[hidden] { display: none; }
 .icone:hover { background: var(--bloco); }
+
+/* O botão que volta ao topo: aparece quando a página já rolou mais de uma tela. */
+.topo { position: fixed; right: 1rem; bottom: 1rem; z-index: 1; background: var(--fundo); border: 1px solid var(--linha); box-shadow: 0 2px 8px rgb(0 0 0 / 0.15); }
+.topo:hover { background: var(--bloco); }
+@media print { .topo { display: none; } }
 .tema svg { transition: rotate 0.4s; }
 :root[data-tema='dark'] .tema svg { rotate: 180deg; }
 

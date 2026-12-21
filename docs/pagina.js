@@ -78,6 +78,18 @@ criarAtalho.addEventListener('click', async () => {
   passos.showModal();
 });
 
+// O botão de voltar ao topo só aparece depois de uma tela rolada.
+const topo = document.querySelector('.topo');
+const mostrarTopo = () => (topo.hidden = scrollY < innerHeight);
+mostrarTopo();
+addEventListener('scroll', mostrarTopo, { passive: true });
+topo.addEventListener('click', () => {
+  // Quem pediu menos movimento (no sistema ou no painel) sobe sem rolar devagar.
+  scrollTo({ top: 0, behavior: acessibilidade.ler().parado ? 'instant' : 'smooth' });
+  // O botão some lá em cima: o foco do teclado vai para o começo da página.
+  document.querySelector('.nome').focus({ preventScroll: true });
+});
+
 const abertura = document.querySelector('.abertura');
 if (abertura !== null) (await import('./abertura.js')).ligar(abertura);
 

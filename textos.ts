@@ -51,6 +51,8 @@ interface Textos {
   readonly navAssuntos: string;
   readonly navLinguas: string;
   readonly pular: string;
+  /** O botão que volta ao alto da página, quando ela já rolou. */
+  readonly topo: string;
   readonly ficha: string;
   readonly estado: string;
   readonly tipo: string;
@@ -137,6 +139,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     navAssuntos: 'Assuntos',
     navLinguas: 'Idioma',
     pular: 'Ir para o texto',
+    topo: 'Voltar ao topo',
     ficha: 'Ficha',
     estado: 'Estado',
     tipo: 'Tipo',
@@ -223,6 +226,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     navAssuntos: '주제',
     navLinguas: '언어',
     pular: '본문으로 가기',
+    topo: '맨 위로',
     ficha: '시험 정보',
     estado: '상태',
     tipo: '종류',
@@ -309,6 +313,7 @@ export const TEXTOS: Readonly<Record<Lingua, Textos>> = {
     navAssuntos: 'Topics',
     navLinguas: 'Language',
     pular: 'Skip to the text',
+    topo: 'Back to top',
     ficha: 'Test record',
     estado: 'Status',
     tipo: 'Kind',

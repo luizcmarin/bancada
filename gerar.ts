@@ -363,6 +363,7 @@ ${p.conteudo}
 <p><a href="${REPOSITORIO}/issues">${t.erro}</a> &nbsp; <a href="${casa}atom.xml">${t.novidades}</a></p>
 <p><button class="abre-atalho" type="button" hidden>${t.atalho}</button></p>
 </div></footer>
+<button class="icone topo" type="button" hidden aria-label="${t.topo}" title="${t.topo}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 ${paineis(p.lingua)}
 </body>
 </html>
