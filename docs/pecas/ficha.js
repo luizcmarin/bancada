@@ -12,14 +12,21 @@ const FICHAS = [
 
 const codigo = ([, nome, telefone, fiado]) => `사람(이름: "${nome}", 전화: "${telefone}", 외상: ${fiado})`;
 
-export function html() {
+const TEXTOS = {
+  pt: { titulo: 'Escolha a ficha', codigo: 'O código que cria a ficha:', tela: 'O que o programa escreve:' },
+  ko: { titulo: '카드를 골라 보세요', codigo: '카드를 만드는 코드:', tela: '프로그램이 쓰는 것:' },
+};
+
+export function html(lingua = 'pt') {
+  const l = lingua === 'ko' ? 'ko' : 'pt';
+  const t = TEXTOS[l];
   const [primeira] = FICHAS;
-  return `<div class="ficha-viva"><h3>Escolha a ficha</h3>
-<p class="botoes">${FICHAS.map(([rotulo], i) => `<button type="button" data-ficha="${i}" aria-pressed="${i === 0}">${rotulo}</button>`).join(' ')}</p>
-<p class="nota">O código que cria a ficha:</p>
+  return `<div class="ficha-viva"><h3>${t.titulo}</h3>
+<p class="botoes">${FICHAS.map(([rotulo, nome], i) => `<button type="button" data-ficha="${i}" aria-pressed="${i === 0}">${l === 'ko' ? nome : rotulo}</button>`).join(' ')}</p>
+<p class="nota">${t.codigo}</p>
 <pre class="programa" lang="ko">${escapar(codigo(primeira))}</pre>
 <dl class="caixas">${['이름', '전화', '외상'].map((campo, i) => `<div><dt lang="ko">${campo}</dt><dd lang="ko">${escapar(primeira[i + 1])}</dd></div>`).join('')}</dl>
-<p class="nota">O que o programa escreve:</p>
+<p class="nota">${t.tela}</p>
 <pre class="programa tela" lang="ko" aria-live="polite">${escapar(primeira[4])}</pre></div>`;
 }
 

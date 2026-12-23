@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>담아 두기 · 나의 작업대</title>
+<meta name="description" content="저장되는 클래스로 담아 두는 카드, 파일 속의 테이블, 추가할 행의로 새 줄, 그리고 직접 질의로 모두 읽기.">
+<meta property="og:title" content="담아 두기 · 나의 작업대">
+<meta property="og:description" content="저장되는 클래스로 담아 두는 카드, 파일 속의 테이블, 추가할 행의로 새 줄, 그리고 직접 질의로 모두 읽기.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://bancada.luizcmarin.com.br/ko/aprenda/guardar/">
+<link rel="alternate" hreflang="pt-BR" href="https://bancada.luizcmarin.com.br/aprenda/guardar/">
+<link rel="alternate" hreflang="ko" href="https://bancada.luizcmarin.com.br/ko/aprenda/guardar/">
+<link rel="alternate" type="application/atom+xml" title="나의 작업대" href="../../../ko/atom.xml">
+<link rel="icon" href="../../../marca.png" type="image/png">
+<link rel="apple-touch-icon" href="../../../icone-512.png">
+<link rel="manifest" href="../../../ko/site.webmanifest">
+<link rel="stylesheet" href="../../../estilo.css">
+<link rel="stylesheet" href="../../../curso.css">
+<script src="../../../tema.js"></script>
+<script type="module" src="../../../pagina.js"></script>
+<script type="module" src="../../../curso.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">본문으로 가기</a>
+<div class="aviso"><div class="caixa">이 강의는 번역이에요. <a href="../../../aprenda/guardar/">포르투갈어 원문 보기</a></div></div>
+<header class="alto"><div class="caixa">
+<a class="nome" href="../../../ko/"><img src="../../../marca.png" width="44" height="44" alt="">나의 작업대</a>
+<nav aria-label="페이지"><a href="../../../ko/">처음</a><a href="../../../ko/aprenda/" aria-current="page">배우기</a><a href="../../../ko/sobre/">소개</a></nav>
+<nav aria-label="언어"><a href="../../../aprenda/guardar/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../../../ko/aprenda/guardar/" lang="ko" hreflang="ko" aria-current="true">한국어</a></nav>
+<div class="botoes"><button class="icone abre-acessibilidade" type="button" hidden aria-haspopup="dialog" aria-label="접근성" title="접근성"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 10l5 1.2 5-1.2M12 11.2v3l-2.2 4.3M12 14.2l2.2 4.3"/></g><circle cx="12" cy="7" r="1.6" fill="currentColor"/></svg></button>
+<button class="icone tema" type="button" hidden data-claro="밝은 테마로 바꾸기" data-escuro="어두운 테마로 바꾸기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+</div></header>
+<main id="texto">
+<div class="caixa">
+<article class="artigo licao" data-licao="guardar">
+<header><p class="onde"><a href="../">가족장부 만들기</a> › 3부, 잊지 않는 장부</p>
+<h1><span>18</span> 담아 두기</h1>
+<p class="resposta">오늘 첫 손님이 파일 jangbu.sqlite에 들어가요. 프로그램을 닫았다가 다시 열어도 그대로 있어요.</p></header>
+<aside class="ficha" aria-label="과정"><h2>잊지 않는 장부</h2>
+<ol class="licoes"><li data-licao="esperar-sem-travar"><b>17</b><div><a href="../esperar-sem-travar/">멈추지 않고 기다리기</a><small>메시지 세 개를 한꺼번에</small></div><i></i></li><li data-licao="guardar"><b>18</b><div><a href="../guardar/" aria-current="page">담아 두기</a><small>기억하는 파일</small></div><i></i></li><li data-licao="perguntar"><b>19</b><div><a href="../perguntar/">묻기</a><small>오늘 누가 오는지, 시계 순서대로</small></div><i></i></li><li data-licao="corrigir-sem-apagar"><b>20</b><div><a href="../corrigir-sem-apagar/">지우지 않고 고치기</a><small>줄이 그어진 줄</small></div><i></i></li><li data-licao="tudo-ou-nada"><b>21</b><div><a href="../tudo-ou-nada/">모두 아니면 아무것도</a><small>끝냄과 받음을 함께</small></div><i></i></li><li data-licao="um-campo-a-mais"><b>22</b><div><a href="../um-campo-a-mais/">칸 하나 더</a><small>장부가 가득 찬 채로 전화번호를</small></div><i></i></li><li data-licao="a-copia-de-seguranca"><b>23</b><div><a href="../a-copia-de-seguranca/">안전한 사본</a><small>복사하고 되살리기</small></div><i></i></li></ol>
+<dl><div><dt>검증한 날</dt><dd><time datetime="2026-12-17">2026-12-17</time>, HMJE 1.0.0-beta.3, Windows 11 x64</dd></div>
+<div><dt>공식 문서</dt><dd><a href="https://hmje.semtle.net/docs">hmje.semtle.net</a>, 한국어와 영어</dd></div></dl></aside>
+<div class="texto">
+<h2>장면</h2>
+<p>지금까지 장부가 아는 것은 모두 프로그램의 기억 속에 있었어요. 그리고 기억은 프로그램을 닫으면 지워져요. 미용실 사장님이 아침에 영희를 적고, 점심때 컴퓨터를
+끄면, 오후에는 영희가 더는 없어요. 잊어버리는 장부는 장부가 아니에요.</p>
+<h2>장부가 얻는 것</h2>
+<figure class="saida"><figcaption>처음, 빈 폴더에서</figcaption><pre tabindex="0" lang="ko">1번 영희: 커피는 설탕 없이</pre></figure><p>1번 손님 영희예요. 가족만 아는 것도 함께요. &quot;커피는 설탕 없이.&quot; 이제 아무것도 바꾸지 말고 다시 실행해 보세요.</p>
+<figure class="saida"><figcaption>두 번째</figcaption><pre tabindex="0" lang="ko">1번 영희: 커피는 설탕 없이
+2번 영희: 커피는 설탕 없이</pre></figure><p>전의 영희가 파일에 남았고, 프로그램이 하나를 더 적었어요. 장부가 기억해요. 너무 잘 기억하는데, 그건 강의 끝에서 다뤄요.</p>
+<h2>쓰기 전에 만져 보기</h2>
+<p>프로그램을 몇 번 실행하면서 파일이 자라는 걸 보세요. 그다음 파일을 지우고 다시 시작해요.</p>
+<div class="base"><div class="peca" data-peca="guardar"><div class="terminal guardar"><h3>프로그램과 파일</h3>
+<p class="botoes"><button type="button" data-fazer="rodar">프로그램 실행하기</button> <button type="button" data-fazer="apagar">jangbu.sqlite 지우기</button></p>
+<pre class="programa" lang="ko" aria-live="polite"> </pre>
+<p class="nota">아직 실행하지 않았어요. 폴더가 비어 있어요. <code>jangbu.sqlite</code>가 없어요.</p></div></div></div>
+<p>파일 <code>jangbu.sqlite</code>는 프로그램 폴더에 있어요. 그 파일이 있는 동안 장부는 기억해요.</p>
+<h2>코드</h2>
+<p>데이터베이스에는 13강처럼 프로젝트가 필요해요. 이번 부의 프로젝트에는 강의마다 화면 하나에 들어가도록 모듈이 장부 하나뿐이고, 새 줄이 하나 있어요.
+데이터베이스 라이브러리예요.</p>
+<div class="codigo"><div><span>guardar/Project.hmjep</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code>프로젝트 가족장부의
+    버전은 &quot;0.3.0&quot;이다.
+
+모듈 장부의
+    원본 경로는 &quot;Sources/장부&quot;이고,
+    의존 라이브러리는 SQLiteAsync이다.
+
+실행 파일 가족장부의
+    시작 모듈은 장부이고,
+    지원 플랫폼은 Windows 11 이상이다.</code></pre></div>
+<p><code>의존 라이브러리는 SQLiteAsync이다.</code>는 모듈이 HMJE와 함께 오는 데이터베이스 SQLite를 쓴다고 말해요. SQLite는 모든 것을 파일 하나에 담아요. 여러분의 휴대폰
+안에 있는 것과 같은 데이터베이스예요.</p>
+<p>그다음은 담아 두는 카드예요. 8강의 구조체와 닮았는데, 두 가지가 달라요. <code>저장되는 클래스</code>로 시작하고, 칸마다 블록이에요.</p>
+<div class="codigo"><div><span>담아 두는 카드</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko">저장되<span class="pt">는</span> 클래스 손님<span class="pt">의</span>
+    <span class="pc">상수</span> 필드 번호<span class="pt">의</span>
+        타입<span class="pt">은</span> 자연수<span class="pc">이고</span>,
+        기본키<span class="pc">이고</span>,
+        자동 생성된다.
+    <span class="pc">변수</span> 필드 이름<span class="pt">의</span>
+        타입<span class="pt">은</span> 문자열<span class="pc">이다</span>.
+    <span class="pc">변수</span> 필드 특징<span class="pt">의</span>
+        타입<span class="pt">은</span> 문자열<span class="pc">이다</span>.</code></pre></div>
+<ol>
+<li><code>필드</code>는 파일로 가는 칸이에요. 타입은 블록 안에 와요. <code>타입은 문자열이다.</code></li>
+<li>번호는 카드의 열쇠, <code>기본키</code>예요. 같은 번호를 가진 카드는 둘이 없어요.</li>
+<li><code>자동 생성된다.</code> 데이터베이스가 1, 2, 3 하고 번호를 주고, 여러분은 절대 적지 않아요.</li>
+</ol>
+<section class="cartao" aria-label="새 낱말"><p class="termo"><b lang="ko">저장되는</b></p><div><p class="sentido">저장되는 클래스: 파일에 담기는 카드</p><p><code>저장되는 클래스</code>는 파일 속에서 테이블이 되는 카드예요. 카드 하나가 한 줄이에요.</p>
+</div></section><section class="cartao" aria-label="새 낱말"><p class="termo"><b lang="ko">필드</b></p><div><p class="sentido">파일로 가는 칸</p><p>담아 두는 카드의 칸이에요.</p>
+</div></section><section class="cartao" aria-label="새 낱말"><p class="termo"><b lang="ko">기본키</b></p><div><p class="sentido">카드 하나를 구별하는 칸</p><p>카드 하나를 다른 모든 카드와 구별하는 칸이에요.</p>
+</div></section><p>읽으려면 데이터베이스에 물어요. 가장 간단한 물음, &quot;손님 모두&quot;예요.</p>
+<div class="codigo"><div><span>물음</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko">직접 질<span class="pt">의</span> 손님전부<span class="pt">의</span>
+    손님들에서 손님<span class="pt">을</span> 선택한다.</code></pre></div>
+<p><code>손님들에서 손님을 선택한다.</code> 복수의 들이 붙은 손님들은 테이블 전체예요. 다음 강의에서 물음에 거르기가 생겨요.</p>
+<section class="cartao" aria-label="새 낱말"><p class="termo"><b lang="ko">질의</b></p><div><p class="sentido">데이터베이스에 하는 물음</p><p>데이터베이스에 하는 물음이에요. <code>직접 질의</code>는 찾은 것의 목록을 돌려주는 비동기 일이 돼요.</p>
+</div></section><p>그리고 프로그램의 시작이에요. 파일을 열고, 테이블을 마련하고, 적고, 읽어요.</p>
+<div class="codigo"><div><span>열고, 적고, 읽기</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko">비동기<span class="pc">인</span> <span class="pc">함수</span> 앱시작<span class="pt">은</span>
+    <span class="pc">상수</span> 열기<span class="pt">는</span> SQLite비동기열기(<span class="tx">"jangbu.sqlite"</span>)<span class="pt">를</span> 기다린 결과<span class="pc">이고</span>, SQLite비동기열기결과<span class="pc">이다</span>.
+    <span class="pc">상수</span> 데이터베이스<span class="pt">는</span> 열기.연결<span class="pc">이고</span>, SQLite비동기연결<span class="pc">이다</span>.
+    손님 테이블<span class="pt">을</span> 생성한다.
+    손님들<span class="pt">에</span> 추가할 행<span class="pt">의</span>
+        이름<span class="pt">은</span> <span class="tx">"영희"</span><span class="pc">이고</span>,
+        특징<span class="pt">은</span> <span class="tx">"커피는 설탕 없이"</span><span class="pc">이다</span>.</code></pre></div>
+<ol>
+<li><code>SQLite비동기열기</code>는 파일을 열고, 아직 없으면 만들어요. 여는 데 시간이 걸려서, 17강의 <code>기다린 결과</code>와 함께 와요.</li>
+<li>연결은 열린 장부예요. 이름은 꼭 <code>데이터베이스</code>여야 해요. 데이터베이스 문장들이 그 이름을 찾으니까요.</li>
+<li><code>손님 테이블을 생성한다.</code>는 테이블이 아직 없으면 만들어요. 두 번째에는 아무것도 하지 않아요.</li>
+<li><code>손님들에 추가할 행의</code>는 새 카드를 적어요. 번호는 나오지 않아요. 데이터베이스가 주니까요.</li>
+</ol>
+<section class="cartao" aria-label="새 낱말"><p class="termo"><b lang="ko">테이블</b></p><div><p class="sentido">한 종류의 카드가 줄로 담긴 곳</p><p>한 종류의 카드들이 파일 속에 줄로 담긴 거예요.</p>
+</div></section><section class="cartao" aria-label="새 낱말"><p class="termo"><b lang="ko">추가할</b></p><div><p class="sentido">추가할 행의: 테이블에 새 줄</p><p><code>추가할 행의</code>는 테이블에 새 줄, 행을 넣는 블록을 열어요.</p>
+</div></section><aside class="fala" data-cena="cuidado" aria-label="구름이의 말"><img src="../../../aprenda/guardar/cuidado.png" width="640" height="640" alt="구름이" loading="lazy"><div><p><code>데이터베이스</code>라는 이름은 마음대로 고르는 게 아니에요. <code>테이블을 생성한다</code>와 <code>추가할 행의</code> 문장은 그 이름을 가진 장부를 써요. 다른 이름이면 장부를 찾지 못해요.</p>
+</div></aside><p>프로젝트 전체는 파일 두 개예요. 위의 <code>Project.hmjep</code>와 이것이에요.</p>
+<div class="codigo"><div><span>guardar/Sources/장부/main.hmje</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko"><span class="cm"># 장부: 손님을 기억한다</span>
+SQLiteAsync<span class="pt">를</span> <span class="pc">가져온다</span>.
+
+저장되<span class="pt">는</span> 클래스 손님<span class="pt">의</span>
+    <span class="pc">상수</span> 필드 번호<span class="pt">의</span>
+        타입<span class="pt">은</span> 자연수<span class="pc">이고</span>,
+        기본키<span class="pc">이고</span>,
+        자동 생성된다.
+    <span class="pc">변수</span> 필드 이름<span class="pt">의</span>
+        타입<span class="pt">은</span> 문자열<span class="pc">이다</span>.
+    <span class="pc">변수</span> 필드 특징<span class="pt">의</span>
+        타입<span class="pt">은</span> 문자열<span class="pc">이다</span>.
+
+직접 질<span class="pt">의</span> 손님전부<span class="pt">의</span>
+    손님들에서 손님<span class="pt">을</span> 선택한다.
+
+비동기<span class="pc">인</span> <span class="pc">함수</span> 앱시작<span class="pt">은</span>
+    <span class="pc">상수</span> 열기<span class="pt">는</span> SQLite비동기열기(<span class="tx">"jangbu.sqlite"</span>)<span class="pt">를</span> 기다린 결과<span class="pc">이고</span>, SQLite비동기열기결과<span class="pc">이다</span>.
+    <span class="pc">상수</span> 데이터베이스<span class="pt">는</span> 열기.연결<span class="pc">이고</span>, SQLite비동기연결<span class="pc">이다</span>.
+    손님 테이블<span class="pt">을</span> 생성한다.
+    손님들<span class="pt">에</span> 추가할 행<span class="pt">의</span>
+        이름<span class="pt">은</span> <span class="tx">"영희"</span><span class="pc">이고</span>,
+        특징<span class="pt">은</span> <span class="tx">"커피는 설탕 없이"</span><span class="pc">이다</span>.
+    <span class="pc">상수</span> 찾음<span class="pt">은</span> 손님전부()<span class="pt">를</span> 기다린 결과<span class="pc">이다</span>.
+    <span class="pc">만약</span> 찾음<span class="pt">이</span> <span class="pc">없으면</span>
+        <span class="tx">"읽지 못했어요"</span><span class="pt">를</span> <span class="pc">출력한다</span>.
+        <span class="pc">반환한다</span>.
+    찾음!<span class="pt">의</span> <span class="pc">각</span> 손님<span class="pt">에</span> <span class="pc">대해</span>
+        <span class="tx">"</span><span class="it">\(손님.번호)</span><span class="tx">번 </span><span class="it">\(손님.이름)</span><span class="tx">: </span><span class="it">\(손님.특징)</span><span class="tx">"</span><span class="pt">을</span> <span class="pc">출력한다</span>.</code></pre></div>
+<p>물음은 7강의 키보드 대답처럼, 오지 않을 수도 있는 목록을 돌려줘요. 읽기에 실패하면 <code>없음</code>이 오고, 프로그램은 &quot;읽지 못했어요&quot;라고 말해요. 오면 <code>!</code>가 목록을
+열고, 카드마다 써요.</p>
+<h2>실행하기 전에 맞혀 보기</h2>
+<section class="adivinhe"><h3>빈 폴더에서 테이블 줄을 잊은 이 프로그램을 실행해요. 무엇이 나올까요?</h3><div class="codigo"><div><span>adivinhe/Sources/장부/main.hmje</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko">SQLiteAsync<span class="pt">를</span> <span class="pc">가져온다</span>.
+
+저장되<span class="pt">는</span> 클래스 손님<span class="pt">의</span>
+    <span class="pc">상수</span> 필드 번호<span class="pt">의</span>
+        타입<span class="pt">은</span> 자연수<span class="pc">이고</span>,
+        기본키<span class="pc">이고</span>,
+        자동 생성된다.
+    <span class="pc">변수</span> 필드 이름<span class="pt">의</span>
+        타입<span class="pt">은</span> 문자열<span class="pc">이다</span>.
+    <span class="pc">변수</span> 필드 특징<span class="pt">의</span>
+        타입<span class="pt">은</span> 문자열<span class="pc">이다</span>.
+
+직접 질<span class="pt">의</span> 손님전부<span class="pt">의</span>
+    손님들에서 손님<span class="pt">을</span> 선택한다.
+
+비동기<span class="pc">인</span> <span class="pc">함수</span> 앱시작<span class="pt">은</span>
+    <span class="pc">상수</span> 열기<span class="pt">는</span> SQLite비동기열기(<span class="tx">"jangbu.sqlite"</span>)<span class="pt">를</span> 기다린 결과<span class="pc">이고</span>, SQLite비동기열기결과<span class="pc">이다</span>.
+    <span class="pc">상수</span> 데이터베이스<span class="pt">는</span> 열기.연결<span class="pc">이고</span>, SQLite비동기연결<span class="pc">이다</span>.
+    손님들<span class="pt">에</span> 추가할 행<span class="pt">의</span>
+        이름<span class="pt">은</span> <span class="tx">"영희"</span><span class="pc">이고</span>,
+        특징<span class="pt">은</span> <span class="tx">"커피는 설탕 없이"</span><span class="pc">이다</span>.
+    <span class="pc">상수</span> 찾음<span class="pt">은</span> 손님전부()<span class="pt">를</span> 기다린 결과<span class="pc">이다</span>.
+    <span class="pc">만약</span> 찾음<span class="pt">이</span> <span class="pc">없으면</span>
+        <span class="tx">"읽지 못했어요"</span><span class="pt">를</span> <span class="pc">출력한다</span>.
+        <span class="pc">반환한다</span>.
+    <span class="tx">"</span><span class="it">\(찾음!.길이)</span><span class="tx">명"</span><span class="pt">을</span> <span class="pc">출력한다</span>.</code></pre></div>
+<ul><li><button type="button" data-certa="false"><code>1명</code>: 첫 줄에서 테이블이 저절로 생겨요</button></li><li><button type="button" data-certa="false">프로젝트가 컴파일되지 않아요</button></li><li><button type="button" data-certa="true"><code>읽지 못했어요</code></button></li></ul>
+<p class="veredito" aria-live="polite"></p><details><summary>정답 보기</summary><p><strong><code>읽지 못했어요</code>.</strong> 컴파일되고 실행돼요. 테이블이 없으면 적기가 실패하는데, 조용히 실패해요. 메시지가 하나도 없어요. 읽기만 알아채고 <code>없음</code>을 돌려줘요. 그래서 <code>만약 찾음이 없으면</code>은 장식이 아니에요. 21강에서 적기도 알려 주게 하는 방법을 봐요.</p>
+</details></section><h2>IDE에서</h2>
+<ol>
+<li>새 프로젝트를 만들고, <code>Project.hmjep</code>와 <code>Sources/장부</code>의 <code>main.hmje</code>를 두고, <strong>Ctrl+R</strong>로 실행해요. <code>출력</code>에 1번 영희가 나와요.</li>
+<li>다시 실행해요. 이제 둘이에요.</li>
+<li>프로그램이 실행된 폴더에서 <code>jangbu.sqlite</code>를 찾아보세요. 지우고 실행하면 다시 하나뿐이에요.</li>
+</ol>
+<aside class="programador"><h3>프로그래밍을 해 봤다면</h3><p><code>저장되는 클래스</code>는 모델이면서 테이블이에요. 테이블과 열의 이름을 고르는 <code>저장 이름은 &quot;people&quot;이다.</code>, 그리고 <code>고유하다</code>와 <code>기본값은</code>이 있어요.
+<code>X 테이블을 생성한다.</code>는 <code>CREATE TABLE IF NOT EXISTS</code>를 해요. <code>직접 질의</code>는 연결 타입의 제네릭 함수가 되고 <code>X의 배열?</code>를 돌려줘요. <code>없음</code>은 실패(닫힌 연결, SQL,
+타입)이고, 빈 목록은 &quot;찾은 게 없음&quot;이에요. 값은 늘 매개변수로 가고, SQL에 붙여 넣지 않아요. 데이터베이스 작업은 모두 비동기이고, 연결마다 작업자 하나에서 돌아요.
+베타 3에서는 <code>SQLiteAsync를 가져온다.</code>가 있는 파일 하나짜리 프로그램이 분석은 통과하지만 링크되지 않아서(SQLite 네이티브 심볼이 없어요), 강의는 프로젝트를
+써요. <a href="https://hmje.semtle.net/docs">공식 문서</a>의 &quot;데이터베이스&quot;를 보세요.</p>
+</aside><h2>잘 안 되나요?</h2>
+<div class="tabela"><table>
+<thead>
+<tr><th>메시지</th><th>무슨 일인가요</th></tr>
+</thead>
+<tbody>
+<tr><td><code>lld-link: error: undefined symbol: hmje_sqlite_bind_int64</code></td><td>프로젝트 밖에서 <code>main.hmje</code>만 컴파일했어요. <code>Project.hmjep</code>가 있는 프로젝트를 실행해요</td></tr>
+<tr><td><code>타입 수식어 저장되는은 정의되어 있지 않습니다</code></td><td>파일 맨 위에 <code>SQLiteAsync를 가져온다.</code>가 빠졌어요. 저장되는은 데이터베이스 라이브러리에서 와요</td></tr>
+<tr><td>다른 오류 없이 <code>읽지 못했어요</code></td><td>테이블이 없어요. 적기 전에 <code>손님 테이블을 생성한다.</code>가 빠졌어요</td></tr>
+</tbody>
+</table></div>
+<h2>직접 해 보기</h2>
+<p>장부는 열 때마다 새 영희를 적어요. 테이블이 비어 있을 때만 적게 해 보세요. 주의할 점: 데이터베이스 문장은 일의 본문에서만 통하고, <code>만약</code> 안에서는 안 돼요. 적기를
+자기만의 일에 넣어요.</p>
+<details><summary>답의 예 보기</summary><div class="codigo"><div><span>resposta/Sources/장부/main.hmje</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko"><span class="cm"># 장부: 손님을 기억한다</span>
+SQLiteAsync<span class="pt">를</span> <span class="pc">가져온다</span>.
+
+저장되<span class="pt">는</span> 클래스 손님<span class="pt">의</span>
+    <span class="pc">상수</span> 필드 번호<span class="pt">의</span>
+        타입<span class="pt">은</span> 자연수<span class="pc">이고</span>,
+        기본키<span class="pc">이고</span>,
+        자동 생성된다.
+    <span class="pc">변수</span> 필드 이름<span class="pt">의</span>
+        타입<span class="pt">은</span> 문자열<span class="pc">이다</span>.
+    <span class="pc">변수</span> 필드 특징<span class="pt">의</span>
+        타입<span class="pt">은</span> 문자열<span class="pc">이다</span>.
+
+직접 질<span class="pt">의</span> 손님전부<span class="pt">의</span>
+    손님들에서 손님<span class="pt">을</span> 선택한다.
+
+비동기<span class="pc">인</span> <span class="pc">함수</span> 채우기<span class="pt">는</span> (데이터베이스: SQLite비동기연결)<span class="pt">를</span> <span class="pc">받아</span>
+    손님들<span class="pt">에</span> 추가할 행<span class="pt">의</span>
+        이름<span class="pt">은</span> <span class="tx">"영희"</span><span class="pc">이고</span>,
+        특징<span class="pt">은</span> <span class="tx">"커피는 설탕 없이"</span><span class="pc">이다</span>.
+
+비동기<span class="pc">인</span> <span class="pc">함수</span> 앱시작<span class="pt">은</span>
+    <span class="pc">상수</span> 열기<span class="pt">는</span> SQLite비동기열기(<span class="tx">"jangbu.sqlite"</span>)<span class="pt">를</span> 기다린 결과<span class="pc">이고</span>, SQLite비동기열기결과<span class="pc">이다</span>.
+    <span class="pc">상수</span> 데이터베이스<span class="pt">는</span> 열기.연결<span class="pc">이고</span>, SQLite비동기연결<span class="pc">이다</span>.
+    손님 테이블<span class="pt">을</span> 생성한다.
+    <span class="pc">상수</span> 처음<span class="pt">은</span> 손님전부()<span class="pt">를</span> 기다린 결과<span class="pc">이다</span>.
+    <span class="pc">만약</span> 처음<span class="pt">이</span> <span class="pc">있으면</span>
+        <span class="pc">만약</span> 처음!.길이<span class="pt">가</span> <span class="nu">0</span><span class="pc">이면</span>
+            채우기<span class="pt">를</span> (데이터베이스: 데이터베이스)<span class="pt">로</span> <span class="pc">실행한다</span>.
+    <span class="pc">상수</span> 찾음<span class="pt">은</span> 손님전부()<span class="pt">를</span> 기다린 결과<span class="pc">이다</span>.
+    <span class="pc">만약</span> 찾음<span class="pt">이</span> <span class="pc">없으면</span>
+        <span class="tx">"읽지 못했어요"</span><span class="pt">를</span> <span class="pc">출력한다</span>.
+        <span class="pc">반환한다</span>.
+    찾음!<span class="pt">의</span> <span class="pc">각</span> 손님<span class="pt">에</span> <span class="pc">대해</span>
+        <span class="tx">"</span><span class="it">\(손님.번호)</span><span class="tx">번 </span><span class="it">\(손님.이름)</span><span class="tx">: </span><span class="it">\(손님.특징)</span><span class="tx">"</span><span class="pt">을</span> <span class="pc">출력한다</span>.</code></pre></div>
+<p>빈 폴더에서는 <code>1번 영희: 커피는 설탕 없이</code>가 나오고, 두 번째에도 같은 줄 하나만 나와요. 채우기 일은 열린 장부를 <code>데이터베이스</code>라는 이름으로 받고, 데이터베이스
+문장들이 그 안에서 장부를 찾아요. 적기가 <code>만약</code> 안에 있으면 프로젝트가 컴파일되지 않아요. <code>DB 실행문은 함수 또는 거래의 직접 본문에 있어야 합니다</code>.</p>
+</details><section class="fala resumo"><img src="../../../aprenda/guardar/resumo.png" width="640" height="640" alt="구름이" loading="lazy"><div><h2>구름이의 정리</h2><ul>
+<li>담아 두는 카드는 저장되는 클래스이고, 테이블은 테이블을 생성한다로, 새 줄은 추가할 행의로 생겨요.</li>
+<li>새 낱말은 저장되는, 필드, 기본키, 테이블, 추가할, 질의예요.</li>
+<li>다음 강의에서는 장부가 필요한 것만 물어요. 오늘의 예약을, 시계 순서대로요.</li>
+</ul>
+</div></section>
+<p class="botao-grande"><button type="button" class="terminei" aria-pressed="false" hidden>이 강의를 마쳤어요</button></p>
+<nav class="vizinhas" aria-label="이전 강의와 다음 강의"><a href="../esperar-sem-travar/"><small>이전</small>멈추지 않고 기다리기</a><a href="../perguntar/"><small>다음</small>묻기</a></nav>
+</div></article>
+</div></main>
+<footer class="pe"><div class="caixa">
+<p>Luiz Marin의 개인 페이지이며 Semtle Inc., KAIST, Microsoft와 관계가 없습니다. HMJE는 오현우의 상표이고, Windows는 Microsoft 그룹의 상표입니다.</p>
+<p>글, 화면 사진, 사이트 코드는 <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>, 예제는 출처 표시 의무가 없는 <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>입니다. 제 초상과 구름이 그림의 권리는 저에게 있습니다. 글과 시험은 Luiz Marin이 AI의 도움을 받아 했습니다.</p>
+<p><a href="https://github.com/luizcmarin/bancada/issues">틀린 곳을 찾으셨나요?</a> &nbsp; <a href="../../../ko/atom.xml">새 글 (Atom)</a></p>
+<p><button class="abre-atalho" type="button" hidden>홈 화면에 바로가기 만들기</button></p>
+</div></footer>
+<button class="icone topo" type="button" hidden aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<dialog class="painel" id="acessibilidade" aria-labelledby="titulo-acessibilidade"><form method="dialog">
+<h2 id="titulo-acessibilidade">접근성</h2>
+<p>바로 바뀌고 사이트 전체에 적용되며, 이 기기에만 저장됩니다.</p>
+<fieldset><legend>글자 크기</legend><label><input type="radio" name="texto" value="100" checked><span>100%</span></label><label><input type="radio" name="texto" value="115"><span>115%</span></label><label><input type="radio" name="texto" value="130"><span>130%</span></label><label><input type="radio" name="texto" value="150"><span>150%</span></label></fieldset>
+<label class="ajuste"><input type="checkbox" name="contraste" aria-describedby="explica-contraste"><span>대비 높이기</span><small id="explica-contraste">글자와 배경의 색 차이를 더 크게 합니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="espaco" aria-describedby="explica-espaco"><span>글 간격 넓히기</span><small id="explica-espaco">줄, 낱말, 글자 사이를 넓힙니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="links" aria-describedby="explica-links"><span>모든 링크에 밑줄 긋기</span><small id="explica-links">메뉴와 제목의 링크에도 긋습니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="parado" aria-describedby="explica-parado"><span>움직임 멈추기</span><small id="explica-parado">첫 페이지의 애니메이션을 멈춥니다.</small></label>
+<div class="acoes"><button type="button" class="padrao">기본값으로 되돌리기</button><button>닫기</button></div>
+</form></dialog>
+<dialog class="painel" id="atalho" aria-labelledby="titulo-atalho"><form method="dialog">
+<h2 id="titulo-atalho">홈 화면에 바로가기 만들기</h2>
+<ol data-aparelho="android" hidden><li>브라우저 메뉴(점 세 개)를 엽니다.</li><li><strong>홈 화면에 추가</strong>를 누르고 확인합니다.</li></ol>
+<ol data-aparelho="ios" hidden><li><strong>공유</strong>(위쪽 화살표가 있는 네모)를 누릅니다.</li><li>목록을 내려 <strong>홈 화면에 추가</strong>를 누릅니다.</li><li><strong>추가</strong>를 누릅니다.</li></ol>
+<ul data-aparelho="computador" hidden><li>Chrome이나 Edge에서는 주소 표시줄 끝의 설치 아이콘을 누르고 확인합니다.</li><li>Mac의 Safari에서는 <strong>파일</strong> 메뉴에서 <strong>Dock에 추가</strong>를 고릅니다.</li></ul>
+<div class="acoes"><button>닫기</button></div>
+</form></dialog>
+</body>
+</html>
