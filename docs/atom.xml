@@ -3,8 +3,9 @@
 <title>Minha bancada</title><subtitle>Aqui eu desmonto programas até entender como funcionam, e conto o que achei.</subtitle>
 <id>https://bancada.luizcmarin.com.br/</id>
 <link href="https://bancada.luizcmarin.com.br/"/><link rel="self" href="https://bancada.luizcmarin.com.br/atom.xml"/>
-<updated>2026-12-22T12:00:00Z</updated>
+<updated>2026-12-26T12:00:00Z</updated>
 <author><name>Luiz Marin</name></author>
+<entry><title>Criar o jogo das frutas em HMJE, passo a passo</title><id>https://bancada.luizcmarin.com.br/criar-o-jogo-das-frutas/</id><link href="https://bancada.luizcmarin.com.br/criar-o-jogo-das-frutas/"/><published>2026-12-26T12:00:00Z</published><updated>2026-12-26T12:00:00Z</updated><summary>A queda, o choque, a junção e um fim que avisa antes de acabar. Quatro programas em HMJE, do primeiro círculo a um jogo de verdade.</summary></entry>
 <entry><title>A ficha</title><id>https://bancada.luizcmarin.com.br/aprenda/a-ficha/</id><link href="https://bancada.luizcmarin.com.br/aprenda/a-ficha/"/><published>2026-12-22T12:00:00Z</published><updated>2026-12-22T12:00:00Z</updated><summary>Juntar o que é de uma pessoa numa ficha só, com 구조체, e ler cada campo pelo nome.</summary></entry>
 <entry><title>Combinado é combinado</title><id>https://bancada.luizcmarin.com.br/aprenda/combinado-e-combinado/</id><link href="https://bancada.luizcmarin.com.br/aprenda/combinado-e-combinado/"/><published>2026-12-22T12:00:00Z</published><updated>2026-12-22T12:00:00Z</updated><summary>Uma lista fechada de casos com 종류, e um caminho para cada caso com 인 경우.</summary></entry>
 <entry><title>O dia é um número</title><id>https://bancada.luizcmarin.com.br/aprenda/o-dia-e-um-numero/</id><link href="https://bancada.luizcmarin.com.br/aprenda/o-dia-e-um-numero/"/><published>2026-12-22T12:00:00Z</published><updated>2026-12-22T12:00:00Z</updated><summary>Transformar a data num número com 날짜일수, fazer contas com ele, e repetir enquanto for preciso com 동안.</summary></entry>

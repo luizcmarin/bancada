@@ -37,15 +37,23 @@
 <div class="regua"><ol><li><button type="button" data-antes="10 PRINT " data-dito="&quot;Oi&quot;" data-depois="" data-lingua="pt-BR" aria-pressed="false">BASIC</button></li><li><button type="button" data-antes="DISPLAY " data-dito="&quot;Oi&quot;" data-depois="." data-lingua="pt-BR" aria-pressed="false">COBOL</button></li><li><button type="button" data-antes="? " data-dito="&quot;Oi&quot;" data-depois="" data-lingua="pt-BR" aria-pressed="false">Clipper</button></li><li><button type="button" data-antes="MESSAGE(" data-dito="&#x27;Oi&#x27;" data-depois=")" data-lingua="pt-BR" aria-pressed="false">Clarion</button></li><li><button type="button" data-antes="ShowMessage(" data-dito="&#x27;Oi&#x27;" data-depois=");" data-lingua="pt-BR" aria-pressed="false">Delphi</button></li><li><button type="button" data-antes="MsgBox " data-dito="&quot;Oi&quot;" data-depois="" data-lingua="pt-BR" aria-pressed="false">Visual Basic</button></li><li><button type="button" data-antes="echo " data-dito="&quot;Oi&quot;" data-depois=";" data-lingua="pt-BR" aria-pressed="false">PHP</button></li><li><button type="button" data-antes="println(" data-dito="&quot;Oi&quot;" data-depois=")" data-lingua="pt-BR" aria-pressed="false">Kotlin/KMP</button></li><li><button type="button" data-antes="Console.WriteLine(" data-dito="&quot;Oi&quot;" data-depois=");" data-lingua="pt-BR" aria-pressed="false">C#</button></li><li><button type="button" data-antes="" data-dito="&quot;안녕&quot;" data-depois="을 출력한다." data-lingua="ko" aria-pressed="true">HMJE</button></li></ol><p>제가 거쳐 온 언어로 쓴 같은 인사입니다. Oi는 포르투갈어로 안녕입니다. 하나를 눌러 보십시오.</p></div>
 </div></section>
 <div class="caixa">
-<section class="destaque sem-peca" aria-label="가장 새로운 글">
-<div><h2><a href="./o-curso-de-hmje/">가족장부 만들기, HMJE 강좌를 시작합니다</a></h2>
-<p>짧은 강의로 이루어진 포르투갈어·한국어 강좌로, 마지막에는 우리 가족의 장부가 컴퓨터 창에서 돌아갑니다.</p>
-<p class="dados">HMJE. 지켜보는 중. <time datetime="2026-12-20">2026-12-20</time></p></div>
-
+<section class="destaque" aria-label="가장 새로운 글">
+<div><h2><a href="./criar-o-jogo-das-frutas/">HMJE로 과일 놀이 만들기, 한 단계씩</a></h2>
+<p>떨어지기, 부딪히기, 합치기, 그리고 끝나기 전에 미리 알려 주는 끝. 동그라미 하나에서 제대로 된 놀이까지, HMJE 프로그램 네 개입니다.</p>
+<p class="dados">HMJE. 직접 만든 것. <time datetime="2026-12-26">2026-12-26</time></p></div>
+<div class="base"><div class="peca" data-peca="choque"><div class="par">
+<div><div class="tela" role="img" aria-label="겹쳐 있는 과일 둘"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="27.17" cy="32.06" r="20" fill="#6b4326" fill-opacity="0.85"/><ellipse cx="19.57" cy="23.06" rx="4" ry="2.6" fill="#fff" fill-opacity="0.55"/><circle cx="44.16" cy="19.71" r="6" fill="#d3222a" fill-opacity="0.85"/><ellipse cx="41.88" cy="17.01" rx="1.2" ry="0.78" fill="#fff" fill-opacity="0.55"/></svg></div><p>떨어진 뒤: 서로 겹쳐 있습니다</p></div>
+<div><div class="tela" role="img" aria-label="맞닿기만 한 같은 과일 둘과, 각각 움직인 거리를 나타내는 화살표"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="26.83" cy="32.3" r="20" fill="#6b4326" fill-opacity="0.85"/><ellipse cx="19.23" cy="23.3" rx="4" ry="2.6" fill="#fff" fill-opacity="0.55"/><circle cx="47.87" cy="17.02" r="6" fill="#d3222a" fill-opacity="0.85"/><ellipse cx="45.59" cy="14.32" rx="1.2" ry="0.78" fill="#fff" fill-opacity="0.55"/><circle cx="27.17" cy="32.06" r="20" fill="none" stroke="#5b6b65" stroke-width="0.4" stroke-dasharray="1.4 1.1"/><circle cx="44.16" cy="19.71" r="6" fill="none" stroke="#5b6b65" stroke-width="0.4" stroke-dasharray="1.4 1.1"/><g stroke="#17201d" stroke-width="0.6" fill="none" stroke-linecap="round"><path d="M44.16 19.71L47.87 17.02"/><path d="M-1.6 -1.1L0 0L-1.6 1.1" transform="translate(47.87 17.02) rotate(-36)"/></g></svg></div><p>계산한 뒤: 맞닿아 있습니다</p></div>
+</div>
+<fieldset><legend>아세롤라가 부딪히는 과일</legend><label><input type="radio" name="outra" value="acerola"><span>다른 아세롤라</span></label><label><input type="radio" name="outra" value="laranja"><span>오렌지</span></label><label><input type="radio" name="outra" value="coco" checked><span>코코넛</span></label></fieldset>
+<label class="deslizar">겹친 깊이 <input type="range" min="0" max="9" step="0.5" value="5"> <output>5.0</output></label>
+<p class="nota" role="status">아세롤라는 4.6, 상대 과일은 0.4만큼 물러납니다.</p>
+<p class="nota">점선은 과일이 있던 자리입니다. 단위는 상자의 단위이고, 상자의 너비는 100입니다.</p></div></div>
 </section>
 <section class="secao"><h2>글</h2>
 <nav class="assuntos" aria-label="주제"><a href="./assunto/hmje/">HMJE</a><a href="./assunto/windows/">Windows</a><a href="./assunto/graficos/">그래픽</a></nav>
 <ul class="lista">
+<li><time datetime="2026-12-20">2026-12-20</time><div><h3><a href="./o-curso-de-hmje/">가족장부 만들기, HMJE 강좌를 시작합니다</a></h3><p>짧은 강의로 이루어진 포르투갈어·한국어 강좌로, 마지막에는 우리 가족의 장부가 컴퓨터 창에서 돌아갑니다.</p></div><span class="estado">지켜보는 중<br>HMJE</span></li>
 <li><time datetime="2026-12-19">2026-12-19</time><div><h3><a href="./instalar-a-hmje/">HMJE 설치하기, 처음부터 첫 문장까지</a></h3><p>무엇을 내려받고, 어떤 순서로 설치하고, 잘 되었는지 어떻게 확인하는지를 첫 문장이 화면에 나올 때까지 적었습니다. 자주 생기는 문제도 정리했습니다.</p></div><span class="estado">지켜보는 중<br>HMJE, Windows</span></li>
 <li><time datetime="2026-12-17">2026-12-17</time><div><h3><a href="./dez-linguagens-e-a-hmje/">아홉 언어를 지나 만난 HMJE</a></h3><p>COBOL, BASIC, Clipper, Clarion, Visual Basic, Delphi, PHP, C#, Kotlin을 HMJE와 나란히 놓았습니다. 연표와 열 언어로 쓴 같은 프로그램, 그리고 제가 측정한 결과입니다.</p></div><span class="estado">지켜보는 중<br>HMJE</span></li>
 <li><time datetime="2026-12-16">2026-12-16</time><div><h3><a href="./motor-svg-em-hmje/">hmje-svg: 한국어로 쓴 SVG 엔진</a></h3><p>무엇을 그리는지, 어떻게 쓰는지, 맞게 그렸는지 어떻게 확인했는지, 무엇이 아직 부족한지 적었습니다.</p></div><span class="estado">직접 만든 것<br>HMJE, 그래픽</span></li>

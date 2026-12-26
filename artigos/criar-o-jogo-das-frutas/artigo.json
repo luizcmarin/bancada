@@ -1,0 +1,22 @@
+{
+  "tipo": "construcao",
+  "estado": "proprio",
+  "assuntos": ["hmje"],
+  "sim": "2026-12-26",
+  "data": "2026-12-26",
+  "testado": "2026-12-25",
+  "versoes": "HMJE 1.0.0-beta.3, LLVM 22.1.8",
+  "maquina": "Windows 11 x64, 125%",
+  "exemplo": "criar-o-jogo-das-frutas",
+  "codigo": "https://github.com/luizcmarin/hmje-frutas",
+  "documentacao": "https://hmje.semtle.net/docs",
+  "peca": "choque",
+  "fotos": {
+    "jogo.png": "duas fotos da janela do Frutas 0.2, o meu jogo em HMJE, 2026-12-25",
+    "etapa1.png": "duas fotos da janela da Etapa1, do exemplo criar-o-jogo-das-frutas, 2026-12-25",
+    "etapa2.png": "duas fotos da janela da Etapa2, do mesmo exemplo, 2026-12-25",
+    "etapa3.png": "duas fotos da janela da Etapa3, do mesmo exemplo, 2026-12-25",
+    "etapa4.png": "três fotos da janela da Etapa4, do mesmo exemplo, 2026-12-25"
+  },
+  "ordem": 10
+}

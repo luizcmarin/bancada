@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Criar o jogo das frutas em HMJE, passo a passo · Minha bancada</title>
+<meta name="description" content="A queda, o choque, a junção e um fim que avisa antes de acabar. Quatro programas em HMJE, do primeiro círculo a um jogo de verdade.">
+<meta property="og:title" content="Criar o jogo das frutas em HMJE, passo a passo · Minha bancada">
+<meta property="og:description" content="A queda, o choque, a junção e um fim que avisa antes de acabar. Quatro programas em HMJE, do primeiro círculo a um jogo de verdade.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://bancada.luizcmarin.com.br/criar-o-jogo-das-frutas/">
+<link rel="alternate" hreflang="pt-BR" href="https://bancada.luizcmarin.com.br/criar-o-jogo-das-frutas/">
+<link rel="alternate" hreflang="ko" href="https://bancada.luizcmarin.com.br/ko/criar-o-jogo-das-frutas/">
+<link rel="alternate" type="application/atom+xml" title="Minha bancada" href="../atom.xml">
+<link rel="icon" href="../marca.png" type="image/png">
+<link rel="apple-touch-icon" href="../icone-512.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../estilo.css">
+<script src="../tema.js"></script>
+<script type="module" src="../pagina.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">Ir para o texto</a>
+<header class="alto"><div class="caixa">
+<a class="nome" href="../"><img src="../marca.png" width="44" height="44" alt="">Minha bancada</a>
+<nav aria-label="Páginas"><a href="../">Início</a><a href="../aprenda/">Aprenda</a><a href="../sobre/">Sobre</a></nav>
+<nav aria-label="Idioma"><a href="../criar-o-jogo-das-frutas/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português</a><a href="../ko/criar-o-jogo-das-frutas/" lang="ko" hreflang="ko">한국어</a></nav>
+<div class="botoes"><button class="icone abre-acessibilidade" type="button" hidden aria-haspopup="dialog" aria-label="Acessibilidade" title="Acessibilidade"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 10l5 1.2 5-1.2M12 11.2v3l-2.2 4.3M12 14.2l2.2 4.3"/></g><circle cx="12" cy="7" r="1.6" fill="currentColor"/></svg></button>
+<button class="icone tema" type="button" hidden data-claro="Usar o tema claro" data-escuro="Usar o tema escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+</div></header>
+<main id="texto">
+<div class="caixa">
+<article class="artigo">
+<header><h1>Criar o jogo das frutas em HMJE, passo a passo</h1>
+<p class="resposta">Frutas caem numa caixa, e duas iguais que se tocam viram a fruta seguinte. Você constrói esse jogo em quatro programas pequenos. Cada um continua o anterior, e cada um já roda sozinho.</p></header>
+<aside class="ficha" aria-label="Ficha"><h2>Ficha</h2><dl>
+<div><dt>Estado</dt><dd>Próprio</dd></div>
+<div><dt>Tipo</dt><dd>Construção</dd></div>
+<div><dt>Publicado em</dt><dd><time datetime="2026-12-26">2026-12-26</time></dd></div>
+<div><dt>Testado em</dt><dd><time datetime="2026-12-25">2026-12-25</time></dd></div>
+<div><dt>Versões</dt><dd>HMJE 1.0.0-beta.3, LLVM 22.1.8</dd></div>
+<div><dt>Máquina</dt><dd>Windows 11 x64, 125%</dd></div>
+<div><dt>Exemplo</dt><dd><a href="https://github.com/luizcmarin/bancada/tree/main/exemplos/criar-o-jogo-das-frutas">exemplos/criar-o-jogo-das-frutas</a></dd></div>
+<div><dt>Código</dt><dd><a href="https://github.com/luizcmarin/hmje-frutas">hmje-frutas</a></dd></div>
+<div><dt>Documentação oficial</dt><dd><a href="https://hmje.semtle.net/docs">hmje.semtle.net</a>, em coreano e inglês</dd></div>
+</dl></aside>
+<div class="texto">
+<p>O Frutas é um jogo meu. Uma fruta cai de cada vez, e <strong>duas iguais que se tocam viram a seguinte</strong>: da jabuticaba à melancia, são dez. A partida acaba
+quando a pilha passa da linha e não desce mais.</p>
+<figure><img src="./jogo.png" width="1120" height="882" alt="Duas janelas do jogo: na primeira, a caixa com frutas empilhadas e a fruta da mão no alto; na segunda, a linha vermelha e um aviso com o número 3" loading="lazy"><figcaption>O jogo completo, em HMJE. À direita, a pilha passou da linha, e a contagem começou.</figcaption></figure>
+<p>Ele nasceu na web, no <a href="https://jogos.luizcmarin.com.br">Kobi Jogos</a>, e eu o levei para a HMJE, a linguagem de programação escrita em coreano. Aqui a
+gente refaz o caminho, em quatro etapas:</p>
+<ol>
+<li>A janela, e uma fruta que cai.</li>
+<li>Várias frutas, que se empurram.</li>
+<li>Duas iguais viram uma: a mão, os pontos e a próxima fruta.</li>
+<li>Um fim que avisa antes de acabar.</li>
+</ol>
+<p>Você precisa da HMJE <a href="../instalar-a-hmje/">instalada</a> e de alguma prática com ela. Quando aparecer uma ideia que o curso ensina, eu ponho o link da
+lição. As quatro etapas estão prontas na pasta do exemplo, na ficha deste artigo. O texto mostra só os trechos que importam.</p>
+<h2>Etapa 1: a janela e uma fruta que cai</h2>
+<p>A caixa tem 100 unidades de largura e 140 de altura. As contas do jogo usam essas unidades, e só na hora de desenhar cada uma vira 4 pontos da
+tela. Assim dá para mudar o tamanho da janela sem mexer nas regras.</p>
+<p>A fruta, por enquanto, é um círculo:</p>
+<div class="codigo"><div><span>a laranja, desenhada</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko">둥근사각형<span class="pt">의</span>
+    색상<span class="pt">은</span> 색상HEX(<span class="tx">"#F5821F"</span>)<span class="pc">이고</span>,
+    너비<span class="pt">는</span> 화소(반지름 * <span class="nu">2.0</span>)<span class="pc">이고</span>,
+    높이<span class="pt">는</span> 화소(반지름 * <span class="nu">2.0</span>)<span class="pc">이고</span>,
+    반경<span class="pt">은</span> 화소(반지름)<span class="pc">이고</span>,
+    오프셋<span class="pt">은</span> (화소(<span class="nu">50.0</span> - 반지름), 화소(y - 반지름))<span class="pc">이다</span>.</code></pre></div>
+<ul>
+<li><code>둥근사각형</code> é um retângulo de cantos redondos. Com o canto (<code>반경</code>) do tamanho da metade do lado, ele vira um círculo.</li>
+<li><code>너비</code> é a largura, e <code>높이</code>, a altura.</li>
+<li><code>오프셋</code> é o deslocamento: quanto andar a partir do canto de cima da caixa. Ele leva o canto do desenho, e não o centro. Por isso a conta tira o
+raio (<code>반지름</code>).</li>
+<li><code>화소</code> é uma função nossa, a que troca unidades por pontos.</li>
+</ul>
+<p>Quem muda de lugar é o <code>y</code>, a altura da fruta. Ele é declarado assim:</p>
+<div class="codigo"><div><span>o que a janela acompanha</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko"><span class="pc">추적</span> <span class="pc">대상</span> y<span class="pt">는</span> <span class="nu">11.0</span><span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+<span class="pc">추적</span> <span class="pc">대상</span> 속도<span class="pt">는</span> <span class="nu">0.0</span><span class="pc">이고</span>, 실수<span class="pc">이다</span>.</code></pre></div>
+<p><code>추적 대상</code> quer dizer &quot;valor acompanhado&quot;. Quando ele muda, a janela se redesenha sozinha. Não existe uma ordem de &quot;pinte de novo&quot;.</p>
+<p>Falta alguém que mude o <code>y</code>. É um trabalho que anda ao lado da janela, sem travá-la, como na lição <a href="../aprenda/esperar-sem-travar/">Esperar sem travar</a>:</p>
+<div class="codigo"><div><span>o relógio do jogo</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko">비동기 작업<span class="pt">은</span>
+    <span class="pc">변수</span> 모은시간<span class="pt">은</span> <span class="nu">0.0</span><span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+    <span class="pc">변수</span> 앞시각<span class="pt">은</span> 현재밀리초()<span class="pc">이고</span>, 정수<span class="pc">이다</span>.
+    참일 <span class="pc">동안</span>
+        <span class="nu">16</span>밀리초 기다린다.
+        <span class="pc">상수</span> 지금<span class="pt">은</span> 현재밀리초()<span class="pc">이고</span>, 정수<span class="pc">이다</span>.
+        모은시간<span class="pt">은</span> 모은시간 + <span class="pc">실수</span>(지금 - 앞시각)<span class="pc">이다</span>.
+        앞시각<span class="pt">은</span> 지금<span class="pc">이다</span>.
+        모은시간 &gt;= 걸음일 <span class="pc">동안</span>
+            모은시간<span class="pt">은</span> 모은시간 - 걸음<span class="pc">이다</span>.
+            속도<span class="pt">는</span> 속도 + (중력 * 걸음)<span class="pc">이다</span>.
+            y<span class="pt">는</span> y + (속도 * 걸음)<span class="pc">이다</span>.
+            <span class="pc">만약</span> y &gt; 상자높<span class="pt">이</span> - 반지름<span class="pc">이면</span>
+                y<span class="pt">는</span> 상자높<span class="pt">이</span> - 반지름<span class="pc">이다</span>.
+                속도<span class="pt">는</span> <span class="nu">0.0</span><span class="pc">이다</span>.</code></pre></div>
+<ul>
+<li><code>참일 동안</code> repete enquanto a janela estiver aberta.</li>
+<li><code>16밀리초 기다린다.</code> espera 16 milésimos de segundo. Dá umas 60 voltas por segundo.</li>
+<li><code>현재밀리초()</code> diz que horas são, em milésimos.</li>
+<li><code>중력</code> é a gravidade. A cada passo, ela aumenta um pouco a velocidade (<code>속도</code>), e a velocidade muda o lugar.</li>
+<li>O <code>만약</code> do fim é o chão: quem passou dele volta e para.</li>
+</ul>
+<p>O relógio não acorda sempre na hora. Às vezes passam 16 milésimos, às vezes 30. Se cada volta andasse o tempo que passou, a mesma queda sairia diferente
+em cada computador. Por isso o tempo vai para um cofrinho (<code>모은시간</code>), e o mundo só anda em <strong>passos de 5 milésimos</strong> (<code>걸음</code>). O que
+sobra no cofrinho fica para a volta seguinte.</p>
+<figure><img src="./etapa1.png" width="1024" height="737" alt="Duas janelas com uma laranja: no meio da queda e no chão" loading="lazy"><figcaption>A etapa 1, no meio da queda e no fim. O espaço solta a fruta de novo.</figcaption></figure>
+<h2>Etapa 2: as frutas se empurram</h2>
+<p>Agora cada clique solta uma fruta. Cada uma precisa lembrar o tamanho, o lugar e a velocidade, e isso é <a href="../aprenda/a-ficha/">uma ficha</a>:</p>
+<div class="codigo"><div><span>a ficha de uma fruta</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko"><span class="pc">구조체</span> 과일<span class="pt">의</span>
+    <span class="pc">변수</span> 종류<span class="pt">는</span> 정수<span class="pc">이고</span>,
+    <span class="cm"># 지금의 반지름과 자리.</span>
+    <span class="pc">변수</span> r<span class="pt">는</span> 실수<span class="pc">이고</span>,
+    <span class="pc">변수</span> x<span class="pt">는</span> 실수<span class="pc">이고</span>,
+    <span class="pc">변수</span> y<span class="pt">는</span> 실수<span class="pc">이고</span>,
+    <span class="cm"># 걸음을 떼기 전의 자리.</span>
+    <span class="pc">변수</span> 앞x<span class="pt">는</span> 실수<span class="pc">이고</span>,
+    <span class="pc">변수</span> 앞y<span class="pt">는</span> 실수<span class="pc">이고</span>,
+    <span class="cm"># 밀리초마다 움직이는 거리.</span>
+    <span class="pc">변수</span> vx<span class="pt">는</span> 실수<span class="pc">이고</span>,
+    <span class="pc">변수</span> vy<span class="pt">는</span> 실수<span class="pc">이다</span>.</code></pre></div>
+<ul>
+<li><code>종류</code> é o tipo da fruta, e <code>r</code>, o raio.</li>
+<li><code>x</code> e <code>y</code> são o lugar do centro.</li>
+<li><code>앞x</code> e <code>앞y</code> guardam onde a fruta estava antes do passo. Já vão fazer falta.</li>
+<li><code>vx</code> e <code>vy</code> são a velocidade para o lado e para baixo.</li>
+</ul>
+<p>Dois círculos estão um dentro do outro quando a distância entre os centros é menor que a soma dos raios. O que falta para a soma é o quanto eles entraram
+(<code>겹침</code>), e é isso que temos de desfazer:</p>
+<div class="codigo"><div><span>o choque</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko"><span class="pc">만약</span> 겹침 &gt; <span class="nu">0.0</span> <span class="pc">그리고</span> 거리 &gt; <span class="nu">0.0</span><span class="pc">이면</span>
+    <span class="pc">상수</span> 갑무게<span class="pt">는</span> 갑.r * 갑.r<span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+    <span class="pc">상수</span> 을무게<span class="pt">는</span> <span class="pt">을</span>.r * <span class="pt">을</span>.r<span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+    <span class="pc">상수</span> 갑몫<span class="pt">은</span> 겹침 * 을무게 / (갑무게 + 을무게)<span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+    <span class="pc">상수</span> 을몫<span class="pt">은</span> 겹침 - 갑몫<span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+    <span class="pc">상수</span> nx<span class="pt">는</span> (갑.x - <span class="pt">을</span>.x) / 거리<span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+    <span class="pc">상수</span> ny<span class="pt">는</span> (갑.y - <span class="pt">을</span>.y) / 거리<span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+    갑.x<span class="pt">는</span> 갑.x + (nx * 갑몫)<span class="pc">이다</span>.
+    갑.y<span class="pt">는</span> 갑.y + (ny * 갑몫)<span class="pc">이다</span>.
+    <span class="pt">을</span>.x<span class="pt">는</span> <span class="pt">을</span>.x - (nx * 을몫)<span class="pc">이다</span>.
+    <span class="pt">을</span>.y<span class="pt">는</span> <span class="pt">을</span>.y - (ny * 을몫)<span class="pc">이다</span>.</code></pre></div>
+<ul>
+<li><code>갑</code> e <code>을</code> são as duas frutas. É como o coreano chama as duas partes de um contrato: &quot;a primeira&quot; e &quot;a segunda&quot;.</li>
+<li>O peso (<code>무게</code>) é o raio vezes o raio.</li>
+<li>A parte de cada uma (<code>몫</code>) depende do peso <strong>da outra</strong>. A fruta leve recua muito, e a pesada quase não sai do lugar.</li>
+<li><code>nx</code> e <code>ny</code> são a direção de uma para a outra.</li>
+</ul>
+<p>Experimente aqui. A conta da figura é a mesma do programa:</p>
+<div class="base"><div class="peca" data-peca="choque"><div class="par">
+<div><div class="tela" role="img" aria-label="Duas frutas sobrepostas"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="27.17" cy="32.06" r="20" fill="#6b4326" fill-opacity="0.85"/><ellipse cx="19.57" cy="23.06" rx="4" ry="2.6" fill="#fff" fill-opacity="0.55"/><circle cx="44.16" cy="19.71" r="6" fill="#d3222a" fill-opacity="0.85"/><ellipse cx="41.88" cy="17.01" rx="1.2" ry="0.78" fill="#fff" fill-opacity="0.55"/></svg></div><p>Depois da queda: uma entrou na outra</p></div>
+<div><div class="tela" role="img" aria-label="As mesmas frutas só encostadas, com a seta do quanto cada uma andou"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="26.83" cy="32.3" r="20" fill="#6b4326" fill-opacity="0.85"/><ellipse cx="19.23" cy="23.3" rx="4" ry="2.6" fill="#fff" fill-opacity="0.55"/><circle cx="47.87" cy="17.02" r="6" fill="#d3222a" fill-opacity="0.85"/><ellipse cx="45.59" cy="14.32" rx="1.2" ry="0.78" fill="#fff" fill-opacity="0.55"/><circle cx="27.17" cy="32.06" r="20" fill="none" stroke="#5b6b65" stroke-width="0.4" stroke-dasharray="1.4 1.1"/><circle cx="44.16" cy="19.71" r="6" fill="none" stroke="#5b6b65" stroke-width="0.4" stroke-dasharray="1.4 1.1"/><g stroke="#17201d" stroke-width="0.6" fill="none" stroke-linecap="round"><path d="M44.16 19.71L47.87 17.02"/><path d="M-1.6 -1.1L0 0L-1.6 1.1" transform="translate(47.87 17.02) rotate(-36)"/></g></svg></div><p>Depois da conta: encostadas</p></div>
+</div>
+<fieldset><legend>A acerola bate em</legend><label><input type="radio" name="outra" value="acerola"><span>outra acerola</span></label><label><input type="radio" name="outra" value="laranja"><span>laranja</span></label><label><input type="radio" name="outra" value="coco" checked><span>coco</span></label></fieldset>
+<label class="deslizar">Quanto entrou <input type="range" min="0" max="9" step="0.5" value="5"> <output>5,0</output></label>
+<p class="nota" role="status">A acerola recua 4,6, e a outra, 0,4.</p>
+<p class="nota">O contorno tracejado é onde cada fruta estava. As medidas são em unidades da caixa, que tem 100 de largura.</p></div></div>
+<p>Separar duas frutas pode empurrar uma delas para dentro de uma terceira. Então repetimos a volta inteira seis vezes por passo, e no fim perguntamos quanto
+cada fruta andou <strong>de verdade</strong>:</p>
+<div class="codigo"><div><span>a velocidade nova</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko">열매.vx<span class="pt">는</span> (열매.x - 열매.앞x) / 걸음<span class="pc">이다</span>.
+열매.vy<span class="pt">는</span> (열매.y - 열매.앞y) / 걸음<span class="pc">이다</span>.</code></pre></div>
+<p>Essas duas linhas resolvem quase tudo. A fruta que bateu no chão não andou, e a velocidade dela vira zero sozinha. A que foi empurrada para o lado sai andando
+para o lado. Não precisei escrever uma regra para cada caso.</p>
+<figure><img src="./etapa2.png" width="1024" height="737" alt="Duas janelas com oito frutas coloridas: na primeira, uma ainda cai; na segunda, todas estão paradas" loading="lazy"><figcaption>A etapa 2. A fruta que caía se encaixou entre as outras.</figcaption></figure>
+<h2>Etapa 3: duas iguais viram uma</h2>
+<p>Agora vira jogo. A partida inteira cabe numa ficha só, chamada <code>판</code>: as frutas, a que está na mão, a próxima e os pontos. Cada
+<a href="../aprenda/uma-tarefa-com-nome/">tarefa com nome</a> recebe uma partida e devolve a partida mudada.</p>
+<p><strong>A junção.</strong> A cada passo, o programa procura duas frutas do mesmo tipo que se tocam:</p>
+<div class="codigo"><div><span>duas iguais</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko"><span class="pc">만약</span> 갑.<span class="pc">종류</span> == <span class="pt">을</span>.<span class="pc">종류</span> <span class="pc">그리고</span> 사이거리(갑, <span class="pt">을</span>) &lt;= 갑.r + <span class="pt">을</span>.r + <span class="nu">0.15</span><span class="pc">이면</span>
+    결<span class="pt">과</span>.점수<span class="pt">는</span> 결<span class="pt">과</span>.점수 + 짝점수(갑.<span class="pc">종류</span>)<span class="pc">이다</span>.
+    결<span class="pt">과</span>.과일들<span class="pt">은</span> 둘빼기(결<span class="pt">과</span>.과일들, i, k)<span class="pc">이다</span>.
+    <span class="cm"># 수박 둘은 사라진다.</span>
+    <span class="pc">만약</span> 갑.<span class="pc">종류</span> &lt; <span class="nu">9</span><span class="pc">이면</span>
+        결<span class="pt">과</span>.과일들<span class="pt">에</span> 새과일(갑.<span class="pc">종류</span> + <span class="nu">1</span>, 갑.r, (갑.x + <span class="pt">을</span>.x) / <span class="nu">2.0</span>, (갑.y + <span class="pt">을</span>.y) / <span class="nu">2.0</span>)<span class="pt">을</span> <span class="pc">추가한다</span>.
+    결과<span class="pt">를</span> 판으<span class="pt">로</span> <span class="pc">반환한다</span>.</code></pre></div>
+<ul>
+<li><code>종류</code> é o tipo, de 0 (jabuticaba) a 9 (melancia).</li>
+<li><code>0.15</code> é uma folga. Depois de separadas, as frutas ficam encostadas, e sem a folga a conta às vezes diria que não se tocam.</li>
+<li><code>둘빼기</code> tira as duas da caixa, e <code>새과일</code> põe a seguinte no meio do caminho. Duas melancias somem.</li>
+</ul>
+<p>A fruta nova nasce do tamanho das antigas (<code>갑.r</code>) e cresce um pouco a cada passo. Se nascesse já grande, jogaria as vizinhas longe. Há também um
+limite: por mais forte que seja o empurrão, nenhuma fruta passa da <code>최대속도</code>, a velocidade máxima.</p>
+<p>Os pontos sobem com o tamanho: 1, 3, 6, 10... Duas melancias valem 100.</p>
+<p><strong>A próxima fruta.</strong> O sorteio só dá as cinco menores. Quem quer uma maior tem de juntar:</p>
+<div class="codigo"><div><span>o sorteio</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko"><span class="pc">함수</span> 뽑기<span class="pt">는</span> (개수: <span class="pc">자연수</span>)<span class="pt">를</span> <span class="pc">받아</span>
+    <span class="pc">상수</span> 난수<span class="pt">는</span> 보안난수<span class="nu">64</span>()<span class="pc">이고</span>, <span class="pc">자연수</span>?<span class="pc">이다</span>.
+    <span class="pc">만약</span> 난수<span class="pt">가</span> <span class="pc">없으면</span>
+        <span class="nu">0</span><span class="pt">을</span> 정수<span class="pt">로</span> <span class="pc">반환한다</span>.
+    <span class="pc">정수</span>(난수! % 개수)<span class="pt">를</span> 정수<span class="pt">로</span> <span class="pc">반환한다</span>.</code></pre></div>
+<p><code>보안난수64()</code> devolve um número enorme, ao acaso. O <code>%</code> é o resto da divisão: dividindo por 5, sobra de 0 a 4. O <code>자연수?</code>, com a interrogação, avisa que o número
+pode não vir, e o <code>만약</code> cuida desse caso.</p>
+<p><strong>A mão.</strong> O teclado se escreve quase como se fala: &quot;apertando a tecla da esquerda...&quot;.</p>
+<div class="codigo"><div><span>as teclas</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko">왼쪽키<span class="pt">를</span> <span class="pc">누르면</span>
+    놀이판<span class="pt">은</span> 손옮기기(놀이판, 놀이판.손x - <span class="nu">4.0</span>)<span class="pc">이다</span>.
+오른쪽키<span class="pt">를</span> <span class="pc">누르면</span>
+    놀이판<span class="pt">은</span> 손옮기기(놀이판, 놀이판.손x + <span class="nu">4.0</span>)<span class="pc">이다</span>.
+공백키<span class="pt">를</span> <span class="pc">누르면</span>
+    놀이판<span class="pt">은</span> 놓기(놀이판)<span class="pc">이다</span>.</code></pre></div>
+<p><code>손옮기기</code> leva a mão, sem deixar que ela saia da caixa, e <code>놓기</code> solta a fruta. O mouse usa as mesmas duas tarefas:</p>
+<div class="codigo"><div><span>o mouse</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko">포인터 입력<span class="pt">은</span> 표본<span class="pt">을</span> <span class="pc">받아</span>
+    놀이판<span class="pt">은</span> 손옮기기(놀이판, <span class="pc">실수</span>(표본.x) / 배율)<span class="pc">이다</span>.
+    <span class="pc">만약</span> 표본.단계 == 포인터단계<span class="pt">의</span> 뗌<span class="pc">이면</span>
+        놀이판<span class="pt">은</span> 놓기(놀이판)<span class="pc">이다</span>.</code></pre></div>
+<p>O <code>표본</code> é cada notícia que o mouse manda. A mão segue o <code>x</code> dele, e quando o botão é solto (<code>뗌</code>) a fruta cai. Depois de cada fruta, a mão descansa meio segundo.</p>
+<figure><img src="./etapa3.png" width="1094" height="817" alt="Duas janelas: na primeira, uma laranja cai perto de outra, com 107 pontos; na segunda, no lugar delas há um coco, com 171 pontos" loading="lazy"><figcaption>A etapa 3, com um instante entre as duas fotos. A laranja encostou na outra e virou goiaba, que encostou na goiaba e virou pitaia, que virou coco: 15 + 21 + 28 pontos.</figcaption></figure>
+<h2>Etapa 4: um fim que avisa</h2>
+<p>Falta o fim. O jeito fácil é este: passou da linha por um tempo, acabou. O meu jogo era assim, com 1,6 segundo, e era injusto. A partida acabava com as frutas ainda
+rolando, sem tempo de se ajeitarem.</p>
+<p><span class="prova medido" title="Rodou na minha máquina, e você pode repetir">medido</span>Pus o computador para jogar 40 partidas ao acaso com a regra antiga, na versão da web. Em 33 delas, a partida acabou com alguma fruta em
+movimento.</p>
+<p>A regra nova é mais paciente:</p>
+<ol>
+<li>Passou da linha: a contagem de 3 segundos aparece na tela.</li>
+<li>Enquanto as frutas se mexem, o tempo corre pela metade.</li>
+<li>No zero, a caixa se sacode sozinha, uma vez. É a última chance.</li>
+<li>Se depois disso ainda houver fruta acima da linha, a partida acaba, mas só com tudo parado.</li>
+</ol>
+<div class="codigo"><div><span>a decisão</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko"><span class="pc">만약</span> 멈춤<span class="pc">이면</span>
+    결<span class="pt">과</span>.위시간<span class="pt">은</span> 결<span class="pt">과</span>.위시간 + 걸음<span class="pc">이다</span>.
+<span class="pc">아니면</span>
+    결<span class="pt">과</span>.위시간<span class="pt">은</span> 결<span class="pt">과</span>.위시간 + (걸음 / <span class="nu">2.0</span>)<span class="pc">이다</span>.
+<span class="cm"># 시간이 다 되어도 멈출 때까지 기다린다. 다만 세 배를 넘기지는 않는다.</span>
+<span class="pc">만약</span> 결<span class="pt">과</span>.위시간 &lt; 허용시간 <span class="pc">또는</span> (멈춤 == <span class="pc">거짓</span> <span class="pc">그리고</span> 결<span class="pt">과</span>.위시간 &lt; 허용시간 * <span class="nu">3.0</span>)<span class="pc">이면</span>
+    결과<span class="pt">를</span> 판으<span class="pt">로</span> <span class="pc">반환한다</span>.
+<span class="pc">만약</span> 결<span class="pt">과</span>.구했나<span class="pc">이면</span>
+    결<span class="pt">과</span>.끝났나<span class="pt">는</span> 참<span class="pc">이다</span>.
+<span class="pc">아니면</span>
+    <span class="cm"># 마지막 기회: 상자가 스스로 한 번 흔든다.</span>
+    결<span class="pt">과</span>.구했나<span class="pt">는</span> 참<span class="pc">이다</span>.
+    결<span class="pt">과</span>.위시간<span class="pt">은</span> <span class="nu">0.0</span><span class="pc">이다</span>.
+    결<span class="pt">과</span>.흔들림<span class="pt">은</span> 흔드는시간<span class="pc">이다</span>.</code></pre></div>
+<ul>
+<li><code>위시간</code> é o tempo acima da linha, e <code>허용시간</code>, o tempo permitido.</li>
+<li><code>멈춤</code> diz se está tudo parado.</li>
+<li><code>구했나</code> lembra se a caixa já deu a última chance.</li>
+<li><code>끝났나</code> é o fim.</li>
+<li>O <code>* 3.0</code> é uma garantia. Se alguma fruta nunca parar, o jogo acaba mesmo assim, com três vezes o tempo.</li>
+</ul>
+<p>Sacudir é empurrar todas as frutas para um lado e para o outro, com um seno, que é a conta que vai e volta:</p>
+<div class="codigo"><div><span>o vaivém</span><button type="button" hidden data-copiado="Copiado">Copiar</button></div><pre tabindex="0"><code lang="ko"><span class="pc">함수</span> 흔들방향<span class="pt">은</span> (흔들림: <span class="pc">실수</span>)<span class="pt">를</span> <span class="pc">받아</span>
+    <span class="pc">만약</span> 흔들림 == <span class="nu">0.0</span><span class="pc">이면</span>
+        <span class="nu">0.0</span><span class="pt">을</span> 실수<span class="pt">로</span> <span class="pc">반환한다</span>.
+    사<span class="pc">인</span>((<span class="nu">1.0</span> - (흔들림 / 흔드는시간)) * 원주율 * <span class="nu">8.0</span>)<span class="pt">을</span> 실수<span class="pt">로</span> <span class="pc">반환한다</span>.</code></pre></div>
+<p>O jogador também pode sacudir, com a tecla S. Depois, precisa soltar 12 frutas para poder de novo.</p>
+<figure><img src="./etapa4.png" width="1653" height="817" alt="Três janelas: a contagem com o número 1, o aviso da última chance e o aviso de caixa cheia" loading="lazy"><figcaption>A etapa 4: a contagem, a última chance (마지막 기회!) e o fim (상자가 가득 찼습니다, a caixa está cheia).</figcaption></figure>
+<p><span class="prova medido" title="Rodou na minha máquina, e você pode repetir">medido</span>Com a regra nova, a web jogou as mesmas 40 partidas, e nenhuma acabou com fruta em movimento. Depois fiz o teste no jogo em HMJE, com outras 40: todas
+acabaram com tudo parado. A caixa se sacudiu sozinha 56 vezes, e em 16 delas a partida continuou.</p>
+<h2>O que o jogo completo tem a mais</h2>
+<p>A etapa 4 já é um jogo, com umas 400 linhas. O completo passa do dobro disso, e o que ele ganha é acabamento:</p>
+<ul>
+<li><strong>As frutas desenhadas</strong>, em imagens PNG no lugar dos círculos.</li>
+<li><strong>O giro.</strong> O atrito faz a fruta rolar, em vez de escorregar. O desenho gira com ela, e para isso são precisos
+<a href="../deslocar-e-girar/">dois elementos</a>, um que leva ao lugar e outro que gira.</li>
+<li><strong>O descanso.</strong> Quando tudo para, o jogo deixa de fazer contas até a próxima fruta.</li>
+<li><strong>A partida guardada.</strong> Feche a janela no meio e continue depois.</li>
+<li><strong>O teste das regras</strong>, um programa sem janela que joga sozinho e confere o resultado.</li>
+</ul>
+<h2>Da web para a HMJE</h2>
+<p>As regras passaram quase linha por linha. O que mudou foi o que está em volta delas:</p>
+<ul>
+<li><strong>O desenho das frutas.</strong> Na web elas são SVG, desenhado na hora. Na beta 3, as imagens são PNG ou JPEG, e eu gerei os dez PNG a partir dos mesmos
+desenhos.</li>
+<li><strong>Os nomes.</strong> Uma função não pode se chamar <code>큰정수</code>: é o nome de um tipo de número da linguagem. A minha virou <code>더큰점수</code>.</li>
+<li><strong>O que ficou na web:</strong> o som, a festa das junções grandes e a inclinação da caixa quando ela se sacode.</li>
+</ul>
+<p>E as contas, dão o mesmo resultado? Joguei as mesmas 40 partidas nas duas versões, com 60 frutas em cada uma, e comparei a caixa depois de cada fruta.</p>
+<p><span class="prova medido" title="Rodou na minha máquina, e você pode repetir">medido</span>As duas começam iguais. A primeira diferença aparece entre a quarta e a sexta fruta, na última casa de um número. O empurrão seguinte aumenta a diferença, e a
+partir da 16ª fruta ela já pode aparecer na tela.</p>
+<p><span class="prova medido" title="Rodou na minha máquina, e você pode repetir">medido</span>A causa são a raiz quadrada e o seno, que o navegador e a HMJE calculam com fórmulas diferentes. Troquei as do navegador pelas da HMJE, e as 2.400 caixas
+ficaram idênticas, até o último dígito.</p>
+<p>Nenhuma das duas está errada. Só não dá para começar a partida numa versão e esperar o mesmo fim na outra.</p>
+<h2>O código inteiro</h2>
+<p>As quatro etapas estão na pasta do exemplo, livres para copiar. O jogo completo está no <a href="https://github.com/luizcmarin/hmje-frutas">hmje-frutas</a>, em MIT.</p>
+<p>Para continuar sozinho, mexa primeiro nos números do alto da etapa 4: a gravidade, a altura da linha, o tempo da contagem. É o jeito mais rápido de sentir o que cada um faz.</p>
+<div class="quem"><img src="../marca.png" width="64" height="64" alt=""><p>Escrito por Luiz Marin. <a href="../sobre/">Mais sobre mim</a></p></div></div>
+</article>
+</div></main>
+<footer class="pe"><div class="caixa">
+<p>Página pessoal de Luiz Marin, sem vínculo com a Semtle Inc., o KAIST ou a Microsoft. HMJE é marca de 오현우. Windows é marca do grupo Microsoft.</p>
+<p>Textos, fotos de tela e código do site em <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>; os exemplos, em <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>, sem obrigação de crédito. Os meus retratos e os desenhos do Gureum são meus. Texto e testes de Luiz Marin, com a ajuda de IA.</p>
+<p><a href="https://github.com/luizcmarin/bancada/issues">Achou um erro?</a> &nbsp; <a href="../atom.xml">Novidades (Atom)</a></p>
+<p><button class="abre-atalho" type="button" hidden>Criar atalho na tela inicial</button></p>
+</div></footer>
+<button class="icone topo" type="button" hidden aria-label="Voltar ao topo" title="Voltar ao topo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<dialog class="painel" id="acessibilidade" aria-labelledby="titulo-acessibilidade"><form method="dialog">
+<h2 id="titulo-acessibilidade">Acessibilidade</h2>
+<p>Muda na hora, vale para o site inteiro e fica só neste aparelho.</p>
+<fieldset><legend>Tamanho do texto</legend><label><input type="radio" name="texto" value="100" checked><span>100%</span></label><label><input type="radio" name="texto" value="115"><span>115%</span></label><label><input type="radio" name="texto" value="130"><span>130%</span></label><label><input type="radio" name="texto" value="150"><span>150%</span></label></fieldset>
+<label class="ajuste"><input type="checkbox" name="contraste" aria-describedby="explica-contraste"><span>Mais contraste</span><small id="explica-contraste">Cores mais fortes entre o texto e o fundo.</small></label>
+<label class="ajuste"><input type="checkbox" name="espaco" aria-describedby="explica-espaco"><span>Mais espaço no texto</span><small id="explica-espaco">Linhas, palavras e letras mais afastadas.</small></label>
+<label class="ajuste"><input type="checkbox" name="links" aria-describedby="explica-links"><span>Sublinhar todos os links</span><small id="explica-links">Também os do menu e os títulos.</small></label>
+<label class="ajuste"><input type="checkbox" name="parado" aria-describedby="explica-parado"><span>Parar as animações</span><small id="explica-parado">A abertura da página inicial fica parada.</small></label>
+<div class="acoes"><button type="button" class="padrao">Voltar ao padrão</button><button>Fechar</button></div>
+</form></dialog>
+<dialog class="painel" id="atalho" aria-labelledby="titulo-atalho"><form method="dialog">
+<h2 id="titulo-atalho">Criar atalho na tela inicial</h2>
+<ol data-aparelho="android" hidden><li>Abra o menu do navegador (os três pontinhos).</li><li>Toque em <strong>Adicionar à tela inicial</strong> e confirme.</li></ol>
+<ol data-aparelho="ios" hidden><li>Toque em <strong>Compartilhar</strong>, o quadrado com a seta para cima.</li><li>Role a lista e toque em <strong>Adicionar à Tela de Início</strong>.</li><li>Toque em <strong>Adicionar</strong>.</li></ol>
+<ul data-aparelho="computador" hidden><li>No Chrome ou no Edge, clique no ícone de instalar, no fim da barra de endereço, e confirme.</li><li>No Safari do Mac, abra o menu <strong>Arquivo</strong> e escolha <strong>Adicionar ao Dock</strong>.</li></ul>
+<div class="acoes"><button>Fechar</button></div>
+</form></dialog>
+</body>
+</html>

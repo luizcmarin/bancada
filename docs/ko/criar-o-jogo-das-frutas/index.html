@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>HMJE로 과일 놀이 만들기, 한 단계씩 · 나의 작업대</title>
+<meta name="description" content="떨어지기, 부딪히기, 합치기, 그리고 끝나기 전에 미리 알려 주는 끝. 동그라미 하나에서 제대로 된 놀이까지, HMJE 프로그램 네 개입니다.">
+<meta property="og:title" content="HMJE로 과일 놀이 만들기, 한 단계씩 · 나의 작업대">
+<meta property="og:description" content="떨어지기, 부딪히기, 합치기, 그리고 끝나기 전에 미리 알려 주는 끝. 동그라미 하나에서 제대로 된 놀이까지, HMJE 프로그램 네 개입니다.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://bancada.luizcmarin.com.br/ko/criar-o-jogo-das-frutas/">
+<link rel="alternate" hreflang="pt-BR" href="https://bancada.luizcmarin.com.br/criar-o-jogo-das-frutas/">
+<link rel="alternate" hreflang="ko" href="https://bancada.luizcmarin.com.br/ko/criar-o-jogo-das-frutas/">
+<link rel="alternate" type="application/atom+xml" title="나의 작업대" href="../../ko/atom.xml">
+<link rel="icon" href="../../marca.png" type="image/png">
+<link rel="apple-touch-icon" href="../../icone-512.png">
+<link rel="manifest" href="../../ko/site.webmanifest">
+<link rel="stylesheet" href="../../estilo.css">
+<script src="../../tema.js"></script>
+<script type="module" src="../../pagina.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">본문으로 가기</a>
+<div class="aviso"><div class="caixa">이 글은 번역입니다. <a href="../../criar-o-jogo-das-frutas/">원문은 포르투갈어입니다.</a></div></div>
+<header class="alto"><div class="caixa">
+<a class="nome" href="../../ko/"><img src="../../marca.png" width="44" height="44" alt="">나의 작업대</a>
+<nav aria-label="페이지"><a href="../../ko/">처음</a><a href="../../ko/aprenda/">배우기</a><a href="../../ko/sobre/">소개</a></nav>
+<nav aria-label="언어"><a href="../../criar-o-jogo-das-frutas/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../../ko/criar-o-jogo-das-frutas/" lang="ko" hreflang="ko" aria-current="true">한국어</a></nav>
+<div class="botoes"><button class="icone abre-acessibilidade" type="button" hidden aria-haspopup="dialog" aria-label="접근성" title="접근성"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 10l5 1.2 5-1.2M12 11.2v3l-2.2 4.3M12 14.2l2.2 4.3"/></g><circle cx="12" cy="7" r="1.6" fill="currentColor"/></svg></button>
+<button class="icone tema" type="button" hidden data-claro="밝은 테마로 바꾸기" data-escuro="어두운 테마로 바꾸기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+</div></header>
+<main id="texto">
+<div class="caixa">
+<article class="artigo">
+<header><h1>HMJE로 과일 놀이 만들기, 한 단계씩</h1>
+<p class="resposta">과일이 상자 안으로 떨어지고, 같은 과일 둘이 닿으면 다음 과일이 됩니다. 이 놀이를 작은 프로그램 네 개로 만들어 봅니다. 하나하나가 앞의 것에서 이어지고, 저마다 혼자서도 돌아갑니다.</p></header>
+<aside class="ficha" aria-label="시험 정보"><h2>시험 정보</h2><dl>
+<div><dt>상태</dt><dd>직접 만든 것</dd></div>
+<div><dt>종류</dt><dd>제작</dd></div>
+<div><dt>올린 날</dt><dd><time datetime="2026-12-26">2026-12-26</time></dd></div>
+<div><dt>시험한 날</dt><dd><time datetime="2026-12-25">2026-12-25</time></dd></div>
+<div><dt>버전</dt><dd>HMJE 1.0.0-beta.3, LLVM 22.1.8</dd></div>
+<div><dt>컴퓨터</dt><dd>Windows 11 x64, 125%</dd></div>
+<div><dt>예제</dt><dd><a href="https://github.com/luizcmarin/bancada/tree/main/exemplos/criar-o-jogo-das-frutas">exemplos/criar-o-jogo-das-frutas</a></dd></div>
+<div><dt>코드</dt><dd><a href="https://github.com/luizcmarin/hmje-frutas">hmje-frutas</a></dd></div>
+<div><dt>공식 문서</dt><dd><a href="https://hmje.semtle.net/docs">hmje.semtle.net</a>, 한국어와 영어</dd></div>
+</dl></aside>
+<div class="texto">
+<p>Frutas는 제가 만든 게임입니다. 과일이 한 번에 하나씩 떨어지고, <strong>같은 과일 둘이 닿으면 다음 과일이 됩니다.</strong> 자부치카바에서 수박까지 모두 열 가지입니다. 쌓인
+과일이 선을 넘고 다시 내려오지 않으면 판이 끝납니다.</p>
+<figure><img src="../../criar-o-jogo-das-frutas/jogo.png" width="1120" height="882" alt="게임 창 두 개: 첫째 창에는 상자에 쌓인 과일과 위쪽의 손에 든 과일이 있고, 둘째 창에는 빨간 선과 숫자 3이 적힌 알림이 있음" loading="lazy"><figcaption>HMJE로 만든 완성된 게임입니다. 오른쪽에서는 과일이 선을 넘어 초읽기가 시작되었습니다.</figcaption></figure>
+<p>이 게임은 웹의 <a href="https://jogos.luizcmarin.com.br">Kobi Jogos</a>에서 태어났고, 제가 HMJE로 옮겼습니다. 여기에서는 그 길을 네 단계로 다시 걸어 봅니다.</p>
+<ol>
+<li>창 하나와 떨어지는 과일 하나.</li>
+<li>서로 밀어내는 여러 과일.</li>
+<li>같은 둘이 하나로: 손, 점수, 다음 과일.</li>
+<li>끝나기 전에 미리 알려 주는 끝.</li>
+</ol>
+<p><a href="../../ko/instalar-a-hmje/">설치된</a> HMJE와 약간의 연습이 필요합니다. 강좌에서 가르치는 내용이 나오면 그 강의의 링크를 달아 두었습니다. 네 단계의 코드는 예제 폴더에 모두
+있고, 폴더의 링크는 이 글의 정보 칸에 있습니다. 본문에는 중요한 부분만 싣습니다.</p>
+<h2>1단계: 창 하나와 떨어지는 과일 하나</h2>
+<p>상자는 너비 100, 높이 140 단위입니다. 게임의 계산은 모두 이 단위로 하고, 그릴 때에만 한 단위를 화면의 4포인트로 바꿉니다. 그래서 규칙을 건드리지 않고도 창의
+크기를 바꿀 수 있습니다.</p>
+<p>지금은 과일이 동그라미입니다.</p>
+<div class="codigo"><div><span>오렌지 그리기</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko">둥근사각형<span class="pt">의</span>
+    색상<span class="pt">은</span> 색상HEX(<span class="tx">"#F5821F"</span>)<span class="pc">이고</span>,
+    너비<span class="pt">는</span> 화소(반지름 * <span class="nu">2.0</span>)<span class="pc">이고</span>,
+    높이<span class="pt">는</span> 화소(반지름 * <span class="nu">2.0</span>)<span class="pc">이고</span>,
+    반경<span class="pt">은</span> 화소(반지름)<span class="pc">이고</span>,
+    오프셋<span class="pt">은</span> (화소(<span class="nu">50.0</span> - 반지름), 화소(y - 반지름))<span class="pc">이다</span>.</code></pre></div>
+<ul>
+<li><code>둥근사각형</code>은 모서리가 둥근 사각형입니다. <code>반경</code>이 한 변의 절반이면 동그라미가 됩니다.</li>
+<li><code>오프셋</code>은 상자의 왼쪽 위에서 얼마나 옮길지를 정합니다. 그림의 가운데가 아니라 모서리를 옮기므로, 계산에서 <code>반지름</code>을 뺍니다.</li>
+<li><code>화소</code>는 단위를 포인트로 바꾸는, 우리가 만든 함수입니다.</li>
+</ul>
+<p>자리가 바뀌는 것은 과일의 높이인 <code>y</code>입니다. 이렇게 선언합니다.</p>
+<div class="codigo"><div><span>창이 지켜보는 값</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko"><span class="pc">추적</span> <span class="pc">대상</span> y<span class="pt">는</span> <span class="nu">11.0</span><span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+<span class="pc">추적</span> <span class="pc">대상</span> 속도<span class="pt">는</span> <span class="nu">0.0</span><span class="pc">이고</span>, 실수<span class="pc">이다</span>.</code></pre></div>
+<p><code>추적 대상</code>은 창이 지켜보는 값입니다. 값이 바뀌면 창이 스스로 다시 그립니다. &quot;다시 그려라&quot;라는 명령은 따로 없습니다.</p>
+<p>이제 <code>y</code>를 바꿀 일꾼이 필요합니다. 창을 멈추지 않고 그 옆에서 도는 작업이며, <a href="../../ko/aprenda/esperar-sem-travar/">멈추지 않고 기다리기</a> 강의에서 다룬 것입니다.</p>
+<div class="codigo"><div><span>게임의 시계</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko">비동기 작업<span class="pt">은</span>
+    <span class="pc">변수</span> 모은시간<span class="pt">은</span> <span class="nu">0.0</span><span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+    <span class="pc">변수</span> 앞시각<span class="pt">은</span> 현재밀리초()<span class="pc">이고</span>, 정수<span class="pc">이다</span>.
+    참일 <span class="pc">동안</span>
+        <span class="nu">16</span>밀리초 기다린다.
+        <span class="pc">상수</span> 지금<span class="pt">은</span> 현재밀리초()<span class="pc">이고</span>, 정수<span class="pc">이다</span>.
+        모은시간<span class="pt">은</span> 모은시간 + <span class="pc">실수</span>(지금 - 앞시각)<span class="pc">이다</span>.
+        앞시각<span class="pt">은</span> 지금<span class="pc">이다</span>.
+        모은시간 &gt;= 걸음일 <span class="pc">동안</span>
+            모은시간<span class="pt">은</span> 모은시간 - 걸음<span class="pc">이다</span>.
+            속도<span class="pt">는</span> 속도 + (중력 * 걸음)<span class="pc">이다</span>.
+            y<span class="pt">는</span> y + (속도 * 걸음)<span class="pc">이다</span>.
+            <span class="pc">만약</span> y &gt; 상자높<span class="pt">이</span> - 반지름<span class="pc">이면</span>
+                y<span class="pt">는</span> 상자높<span class="pt">이</span> - 반지름<span class="pc">이다</span>.
+                속도<span class="pt">는</span> <span class="nu">0.0</span><span class="pc">이다</span>.</code></pre></div>
+<ul>
+<li><code>참일 동안</code>은 창이 열려 있는 내내 되풀이합니다.</li>
+<li><code>16밀리초 기다린다.</code>는 1000분의 16초를 기다립니다. 1초에 예순 번쯤 돕니다.</li>
+<li><code>현재밀리초()</code>는 지금 시각을 밀리초로 알려 줍니다.</li>
+<li><code>중력</code>은 걸음마다 <code>속도</code>를 조금씩 키우고, 속도는 자리를 바꿉니다.</li>
+<li>마지막의 <code>만약</code>은 바닥입니다. 바닥을 지난 과일은 되돌아와 멈춥니다.</li>
+</ul>
+<p>시계가 언제나 제시간에 깨어나지는 않습니다. 16밀리초가 지날 때도 있고 30밀리초가 지날 때도 있습니다. 지난 시간만큼 그대로 움직이면, 같은 과일도 컴퓨터마다 다르게
+떨어집니다. 그래서 지난 시간을 저금통(<code>모은시간</code>)에 넣어 두고, 세상은 언제나 <strong>5밀리초 걸음</strong>으로만 움직입니다. 저금통에 남은 시간은 다음번에 씁니다.</p>
+<figure><img src="../../criar-o-jogo-das-frutas/etapa1.png" width="1024" height="737" alt="오렌지가 있는 창 두 개: 떨어지는 중과 바닥에 닿은 뒤" loading="lazy"><figcaption>1단계입니다. 떨어지는 중과 떨어진 뒤입니다. 스페이스를 누르면 과일이 다시 떨어집니다.</figcaption></figure>
+<h2>2단계: 과일들이 서로 밀어냅니다</h2>
+<p>이제 누를 때마다 과일이 하나씩 떨어집니다. 과일마다 크기와 자리와 속도를 기억해야 합니다. <a href="../../ko/aprenda/a-ficha/">카드</a> 강의에서 만든 구조체가 바로 그런 것입니다.</p>
+<div class="codigo"><div><span>과일 하나의 정보</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko"><span class="pc">구조체</span> 과일<span class="pt">의</span>
+    <span class="pc">변수</span> 종류<span class="pt">는</span> 정수<span class="pc">이고</span>,
+    <span class="cm"># 지금의 반지름과 자리.</span>
+    <span class="pc">변수</span> r<span class="pt">는</span> 실수<span class="pc">이고</span>,
+    <span class="pc">변수</span> x<span class="pt">는</span> 실수<span class="pc">이고</span>,
+    <span class="pc">변수</span> y<span class="pt">는</span> 실수<span class="pc">이고</span>,
+    <span class="cm"># 걸음을 떼기 전의 자리.</span>
+    <span class="pc">변수</span> 앞x<span class="pt">는</span> 실수<span class="pc">이고</span>,
+    <span class="pc">변수</span> 앞y<span class="pt">는</span> 실수<span class="pc">이고</span>,
+    <span class="cm"># 밀리초마다 움직이는 거리.</span>
+    <span class="pc">변수</span> vx<span class="pt">는</span> 실수<span class="pc">이고</span>,
+    <span class="pc">변수</span> vy<span class="pt">는</span> 실수<span class="pc">이다</span>.</code></pre></div>
+<ul>
+<li><code>r</code>는 반지름이고, <code>x</code>와 <code>y</code>는 가운데의 자리입니다.</li>
+<li><code>앞x</code>와 <code>앞y</code>는 걸음을 떼기 전의 자리입니다. 곧 쓰입니다.</li>
+<li><code>vx</code>는 옆으로, <code>vy</code>는 아래로 가는 속도입니다.</li>
+</ul>
+<p>두 중심 사이의 거리가 두 반지름의 합보다 짧으면 두 동그라미는 겹쳐 있습니다. 합에서 모자라는 만큼이 <code>겹침</code>이고, 우리가 없애야 할 것이 바로 이것입니다.</p>
+<div class="codigo"><div><span>부딪히기</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko"><span class="pc">만약</span> 겹침 &gt; <span class="nu">0.0</span> <span class="pc">그리고</span> 거리 &gt; <span class="nu">0.0</span><span class="pc">이면</span>
+    <span class="pc">상수</span> 갑무게<span class="pt">는</span> 갑.r * 갑.r<span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+    <span class="pc">상수</span> 을무게<span class="pt">는</span> <span class="pt">을</span>.r * <span class="pt">을</span>.r<span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+    <span class="pc">상수</span> 갑몫<span class="pt">은</span> 겹침 * 을무게 / (갑무게 + 을무게)<span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+    <span class="pc">상수</span> 을몫<span class="pt">은</span> 겹침 - 갑몫<span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+    <span class="pc">상수</span> nx<span class="pt">는</span> (갑.x - <span class="pt">을</span>.x) / 거리<span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+    <span class="pc">상수</span> ny<span class="pt">는</span> (갑.y - <span class="pt">을</span>.y) / 거리<span class="pc">이고</span>, 실수<span class="pc">이다</span>.
+    갑.x<span class="pt">는</span> 갑.x + (nx * 갑몫)<span class="pc">이다</span>.
+    갑.y<span class="pt">는</span> 갑.y + (ny * 갑몫)<span class="pc">이다</span>.
+    <span class="pt">을</span>.x<span class="pt">는</span> <span class="pt">을</span>.x - (nx * 을몫)<span class="pc">이다</span>.
+    <span class="pt">을</span>.y<span class="pt">는</span> <span class="pt">을</span>.y - (ny * 을몫)<span class="pc">이다</span>.</code></pre></div>
+<ul>
+<li><code>갑</code>과 <code>을</code>은 두 과일입니다. 계약서에서 쓰는 말을 빌렸습니다.</li>
+<li><code>무게</code>는 반지름 곱하기 반지름입니다.</li>
+<li><code>몫</code>은 <strong>상대의</strong> 무게로 정합니다. 가벼운 과일은 많이 물러나고, 무거운 과일은 거의 움직이지 않습니다.</li>
+<li><code>nx</code>와 <code>ny</code>는 한 과일에서 다른 과일로 가는 방향입니다.</li>
+</ul>
+<p>직접 움직여 보세요. 이 그림은 프로그램과 같은 계산을 합니다.</p>
+<div class="base"><div class="peca" data-peca="choque"><div class="par">
+<div><div class="tela" role="img" aria-label="겹쳐 있는 과일 둘"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="27.17" cy="32.06" r="20" fill="#6b4326" fill-opacity="0.85"/><ellipse cx="19.57" cy="23.06" rx="4" ry="2.6" fill="#fff" fill-opacity="0.55"/><circle cx="44.16" cy="19.71" r="6" fill="#d3222a" fill-opacity="0.85"/><ellipse cx="41.88" cy="17.01" rx="1.2" ry="0.78" fill="#fff" fill-opacity="0.55"/></svg></div><p>떨어진 뒤: 서로 겹쳐 있습니다</p></div>
+<div><div class="tela" role="img" aria-label="맞닿기만 한 같은 과일 둘과, 각각 움직인 거리를 나타내는 화살표"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="26.83" cy="32.3" r="20" fill="#6b4326" fill-opacity="0.85"/><ellipse cx="19.23" cy="23.3" rx="4" ry="2.6" fill="#fff" fill-opacity="0.55"/><circle cx="47.87" cy="17.02" r="6" fill="#d3222a" fill-opacity="0.85"/><ellipse cx="45.59" cy="14.32" rx="1.2" ry="0.78" fill="#fff" fill-opacity="0.55"/><circle cx="27.17" cy="32.06" r="20" fill="none" stroke="#5b6b65" stroke-width="0.4" stroke-dasharray="1.4 1.1"/><circle cx="44.16" cy="19.71" r="6" fill="none" stroke="#5b6b65" stroke-width="0.4" stroke-dasharray="1.4 1.1"/><g stroke="#17201d" stroke-width="0.6" fill="none" stroke-linecap="round"><path d="M44.16 19.71L47.87 17.02"/><path d="M-1.6 -1.1L0 0L-1.6 1.1" transform="translate(47.87 17.02) rotate(-36)"/></g></svg></div><p>계산한 뒤: 맞닿아 있습니다</p></div>
+</div>
+<fieldset><legend>아세롤라가 부딪히는 과일</legend><label><input type="radio" name="outra" value="acerola"><span>다른 아세롤라</span></label><label><input type="radio" name="outra" value="laranja"><span>오렌지</span></label><label><input type="radio" name="outra" value="coco" checked><span>코코넛</span></label></fieldset>
+<label class="deslizar">겹친 깊이 <input type="range" min="0" max="9" step="0.5" value="5"> <output>5.0</output></label>
+<p class="nota" role="status">아세롤라는 4.6, 상대 과일은 0.4만큼 물러납니다.</p>
+<p class="nota">점선은 과일이 있던 자리입니다. 단위는 상자의 단위이고, 상자의 너비는 100입니다.</p></div></div>
+<p>둘을 떼어 놓다가 하나를 셋째 과일 안으로 밀어 넣을 수도 있습니다. 그래서 걸음마다 전체를 여섯 번 되풀이합니다. 그리고 마지막에 과일마다 <strong>정말로</strong> 얼마나 움직였는지
+묻습니다.</p>
+<div class="codigo"><div><span>새 속도</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko">열매.vx<span class="pt">는</span> (열매.x - 열매.앞x) / 걸음<span class="pc">이다</span>.
+열매.vy<span class="pt">는</span> (열매.y - 열매.앞y) / 걸음<span class="pc">이다</span>.</code></pre></div>
+<p>이 두 줄이 거의 모든 것을 해결합니다. 바닥에 부딪힌 과일은 움직이지 못했으므로 속도가 저절로 0이 됩니다. 옆으로 밀린 과일은 옆으로 나아갑니다. 경우마다 규칙을 따로 쓸
+필요가 없었습니다.</p>
+<figure><img src="../../criar-o-jogo-das-frutas/etapa2.png" width="1024" height="737" alt="색이 다른 과일 여덟 개가 있는 창 두 개: 첫째 창에서는 하나가 아직 떨어지고, 둘째 창에서는 모두 멈춰 있음" loading="lazy"><figcaption>2단계입니다. 떨어지던 과일이 다른 과일들 사이에 자리를 잡았습니다.</figcaption></figure>
+<h2>3단계: 같은 둘이 하나로</h2>
+<p>이제 게임이 됩니다. 한 판의 모든 것을 <code>판</code>이라는 구조체 하나에 담습니다. 과일들, 손에 든 과일, 다음 과일, 점수입니다. 함수(<a href="../../ko/aprenda/uma-tarefa-com-nome/">이름 있는 일</a>)는
+저마다 판을 받아서 바뀐 판을 돌려줍니다.</p>
+<p><strong>합치기.</strong> 걸음마다 프로그램은 서로 닿은 같은 종류의 과일 둘을 찾습니다.</p>
+<div class="codigo"><div><span>같은 과일 둘</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko"><span class="pc">만약</span> 갑.<span class="pc">종류</span> == <span class="pt">을</span>.<span class="pc">종류</span> <span class="pc">그리고</span> 사이거리(갑, <span class="pt">을</span>) &lt;= 갑.r + <span class="pt">을</span>.r + <span class="nu">0.15</span><span class="pc">이면</span>
+    결<span class="pt">과</span>.점수<span class="pt">는</span> 결<span class="pt">과</span>.점수 + 짝점수(갑.<span class="pc">종류</span>)<span class="pc">이다</span>.
+    결<span class="pt">과</span>.과일들<span class="pt">은</span> 둘빼기(결<span class="pt">과</span>.과일들, i, k)<span class="pc">이다</span>.
+    <span class="cm"># 수박 둘은 사라진다.</span>
+    <span class="pc">만약</span> 갑.<span class="pc">종류</span> &lt; <span class="nu">9</span><span class="pc">이면</span>
+        결<span class="pt">과</span>.과일들<span class="pt">에</span> 새과일(갑.<span class="pc">종류</span> + <span class="nu">1</span>, 갑.r, (갑.x + <span class="pt">을</span>.x) / <span class="nu">2.0</span>, (갑.y + <span class="pt">을</span>.y) / <span class="nu">2.0</span>)<span class="pt">을</span> <span class="pc">추가한다</span>.
+    결과<span class="pt">를</span> 판으<span class="pt">로</span> <span class="pc">반환한다</span>.</code></pre></div>
+<ul>
+<li><code>종류</code>는 0(자부치카바)부터 9(수박)까지입니다.</li>
+<li><code>0.15</code>는 여유입니다. 떼어 놓은 과일들은 맞닿아 있는데, 여유가 없으면 닿지 않았다는 계산이 나올 때가 있습니다.</li>
+<li><code>둘빼기</code>는 둘을 상자에서 꺼내고, <code>새과일</code>은 그 가운데 자리에 다음 과일을 놓습니다. 수박 둘은 사라집니다.</li>
+</ul>
+<p>새 과일은 먼저 있던 과일의 크기(<code>갑.r</code>)로 태어나 걸음마다 조금씩 자랍니다. 처음부터 크게 나오면 이웃을 멀리 튕겨 냅니다. 한계도
+하나 두었습니다. 아무리 세게 밀려도 어떤 과일도 <code>최대속도</code>보다 빨라지지 않습니다.</p>
+<p>점수는 크기를 따라 1, 3, 6, 10…으로 커집니다. 수박 둘은 100점입니다.</p>
+<p><strong>다음 과일.</strong> 뽑기에서는 작은 다섯 가지만 나옵니다. 더 큰 과일은 합쳐서 만들어야 합니다.</p>
+<div class="codigo"><div><span>뽑기</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko"><span class="pc">함수</span> 뽑기<span class="pt">는</span> (개수: <span class="pc">자연수</span>)<span class="pt">를</span> <span class="pc">받아</span>
+    <span class="pc">상수</span> 난수<span class="pt">는</span> 보안난수<span class="nu">64</span>()<span class="pc">이고</span>, <span class="pc">자연수</span>?<span class="pc">이다</span>.
+    <span class="pc">만약</span> 난수<span class="pt">가</span> <span class="pc">없으면</span>
+        <span class="nu">0</span><span class="pt">을</span> 정수<span class="pt">로</span> <span class="pc">반환한다</span>.
+    <span class="pc">정수</span>(난수! % 개수)<span class="pt">를</span> 정수<span class="pt">로</span> <span class="pc">반환한다</span>.</code></pre></div>
+<p><code>보안난수64()</code>는 아주 큰 무작위 수를 돌려줍니다. <code>%</code>는 나눗셈의 나머지입니다. 5로 나누면 0부터 4까지가 남습니다. <code>자연수?</code>의 물음표는 수가 오지 않을 수도 있다는
+뜻이고, 그 경우는 <code>만약</code>이 맡습니다.</p>
+<p><strong>손.</strong> 키보드는 말하듯이 씁니다.</p>
+<div class="codigo"><div><span>키</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko">왼쪽키<span class="pt">를</span> <span class="pc">누르면</span>
+    놀이판<span class="pt">은</span> 손옮기기(놀이판, 놀이판.손x - <span class="nu">4.0</span>)<span class="pc">이다</span>.
+오른쪽키<span class="pt">를</span> <span class="pc">누르면</span>
+    놀이판<span class="pt">은</span> 손옮기기(놀이판, 놀이판.손x + <span class="nu">4.0</span>)<span class="pc">이다</span>.
+공백키<span class="pt">를</span> <span class="pc">누르면</span>
+    놀이판<span class="pt">은</span> 놓기(놀이판)<span class="pc">이다</span>.</code></pre></div>
+<p><code>손옮기기</code>는 손이 상자 밖으로 나가지 않게 옮기고, <code>놓기</code>는 과일을 놓습니다. 마우스도 같은 두 함수를 씁니다.</p>
+<div class="codigo"><div><span>마우스</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko">포인터 입력<span class="pt">은</span> 표본<span class="pt">을</span> <span class="pc">받아</span>
+    놀이판<span class="pt">은</span> 손옮기기(놀이판, <span class="pc">실수</span>(표본.x) / 배율)<span class="pc">이다</span>.
+    <span class="pc">만약</span> 표본.단계 == 포인터단계<span class="pt">의</span> 뗌<span class="pc">이면</span>
+        놀이판<span class="pt">은</span> 놓기(놀이판)<span class="pc">이다</span>.</code></pre></div>
+<p><code>표본</code>은 마우스가 보내는 소식 하나하나입니다. 손은 그 <code>x</code>를 따라가고, 단추에서 손을 떼면(<code>뗌</code>) 과일이 떨어집니다. 과일을 하나 놓은 뒤에는 0.5초를 쉽니다.</p>
+<figure><img src="../../criar-o-jogo-das-frutas/etapa3.png" width="1094" height="817" alt="창 두 개: 첫째 창에서는 107점이고 오렌지 하나가 다른 오렌지 가까이로 떨어지며, 둘째 창에서는 171점이고 그 자리에 코코넛이 있음" loading="lazy"><figcaption>3단계입니다. 두 사진은 잠깐 사이에 찍었습니다. 오렌지 둘이 구아바가 되고, 구아바 둘이 용과가 되고, 용과 둘이 코코넛이 되었습니다. 15 + 21 + 28점입니다.</figcaption></figure>
+<h2>4단계: 미리 알려 주는 끝</h2>
+<p>이제 끝이 남았습니다. 쉬운 방법은 이렇습니다. 얼마 동안 선을 넘어 있으면 끝. 제 게임도 1.6초로 그렇게 했는데, 공평하지 않았습니다. 과일들이 아직 구르는데 판이
+끝나서, 자리를 잡을 틈이 없었습니다.</p>
+<p><span class="prova medido" title="제 컴퓨터에서 실행한 결과이며, 직접 해 보실 수 있습니다">측정</span>웹판에서 예전 규칙으로 컴퓨터에게 무작위로 40판을 시켰습니다. 그 가운데 33판이 움직이는 과일이 있는 채로 끝났습니다.</p>
+<p>새 규칙은 더 오래 참습니다.</p>
+<ol>
+<li>선을 넘으면 3초 초읽기가 화면에 나옵니다.</li>
+<li>과일들이 움직이는 동안에는 시간이 절반만 흐릅니다.</li>
+<li>0이 되면 상자가 스스로 한 번 흔듭니다. 마지막 기회입니다.</li>
+<li>그 뒤에도 선 위에 과일이 있으면 판이 끝납니다. 다만 모두 멈춘 뒤에만 끝납니다.</li>
+</ol>
+<div class="codigo"><div><span>끝을 정하는 곳</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko"><span class="pc">만약</span> 멈춤<span class="pc">이면</span>
+    결<span class="pt">과</span>.위시간<span class="pt">은</span> 결<span class="pt">과</span>.위시간 + 걸음<span class="pc">이다</span>.
+<span class="pc">아니면</span>
+    결<span class="pt">과</span>.위시간<span class="pt">은</span> 결<span class="pt">과</span>.위시간 + (걸음 / <span class="nu">2.0</span>)<span class="pc">이다</span>.
+<span class="cm"># 시간이 다 되어도 멈출 때까지 기다린다. 다만 세 배를 넘기지는 않는다.</span>
+<span class="pc">만약</span> 결<span class="pt">과</span>.위시간 &lt; 허용시간 <span class="pc">또는</span> (멈춤 == <span class="pc">거짓</span> <span class="pc">그리고</span> 결<span class="pt">과</span>.위시간 &lt; 허용시간 * <span class="nu">3.0</span>)<span class="pc">이면</span>
+    결과<span class="pt">를</span> 판으<span class="pt">로</span> <span class="pc">반환한다</span>.
+<span class="pc">만약</span> 결<span class="pt">과</span>.구했나<span class="pc">이면</span>
+    결<span class="pt">과</span>.끝났나<span class="pt">는</span> 참<span class="pc">이다</span>.
+<span class="pc">아니면</span>
+    <span class="cm"># 마지막 기회: 상자가 스스로 한 번 흔든다.</span>
+    결<span class="pt">과</span>.구했나<span class="pt">는</span> 참<span class="pc">이다</span>.
+    결<span class="pt">과</span>.위시간<span class="pt">은</span> <span class="nu">0.0</span><span class="pc">이다</span>.
+    결<span class="pt">과</span>.흔들림<span class="pt">은</span> 흔드는시간<span class="pc">이다</span>.</code></pre></div>
+<ul>
+<li><code>위시간</code>은 선을 넘어 있던 시간이고, <code>허용시간</code>은 허용하는 시간입니다.</li>
+<li><code>멈춤</code>은 모두 멈췄는지를 말해 줍니다.</li>
+<li><code>구했나</code>는 상자가 마지막 기회를 이미 주었는지 기억합니다.</li>
+<li><code>끝났나</code>는 판의 끝입니다.</li>
+<li><code>* 3.0</code>은 안전장치입니다. 끝내 멈추지 않는 과일이 있어도 세 배의 시간이 지나면 판이 끝납니다.</li>
+</ul>
+<p>흔들기는 모든 과일을 이쪽저쪽으로 미는 일입니다. 갔다가 돌아오는 계산인 사인을 씁니다.</p>
+<div class="codigo"><div><span>이쪽저쪽</span><button type="button" hidden data-copiado="복사함">복사</button></div><pre tabindex="0"><code lang="ko"><span class="pc">함수</span> 흔들방향<span class="pt">은</span> (흔들림: <span class="pc">실수</span>)<span class="pt">를</span> <span class="pc">받아</span>
+    <span class="pc">만약</span> 흔들림 == <span class="nu">0.0</span><span class="pc">이면</span>
+        <span class="nu">0.0</span><span class="pt">을</span> 실수<span class="pt">로</span> <span class="pc">반환한다</span>.
+    사<span class="pc">인</span>((<span class="nu">1.0</span> - (흔들림 / 흔드는시간)) * 원주율 * <span class="nu">8.0</span>)<span class="pt">을</span> 실수<span class="pt">로</span> <span class="pc">반환한다</span>.</code></pre></div>
+<p>S 키를 누르면 놀이하는 사람도 흔들 수 있습니다. 한 번 흔들면 과일 열두 개를 놓아야 다시 흔들 수 있습니다.</p>
+<figure><img src="../../criar-o-jogo-das-frutas/etapa4.png" width="1653" height="817" alt="창 세 개: 숫자 1의 초읽기, 마지막 기회 알림, 상자가 가득 찼다는 알림" loading="lazy"><figcaption>4단계입니다. 초읽기, 마지막 기회, 끝의 순서입니다.</figcaption></figure>
+<p><span class="prova medido" title="제 컴퓨터에서 실행한 결과이며, 직접 해 보실 수 있습니다">측정</span>새 규칙으로 웹판이 같은 40판을 다시 했더니, 움직이는 과일이 있는 채로 끝난 판은 하나도 없었습니다. 그다음 HMJE 게임에서 다른 40판을 시험했습니다. 모두
+과일이 멈춘 뒤에 끝났습니다. 상자는 스스로 56번 흔들었고, 그 가운데 16번은 판이 이어졌습니다.</p>
+<h2>완성된 게임에 더 있는 것</h2>
+<p>4단계도 이미 게임이며 400줄쯤 됩니다. 완성된 게임은 그 두 배가 넘고, 늘어난 부분은 마무리입니다.</p>
+<ul>
+<li><strong>과일 그림.</strong> 동그라미 대신 PNG 이미지를 씁니다.</li>
+<li><strong>회전.</strong> 마찰 때문에 과일이 미끄러지지 않고 구릅니다. 그림도 함께 돌고, 그러려면 자리를 정하는 요소와 돌리는 요소,
+<a href="../../ko/deslocar-e-girar/">요소 두 개</a>가 필요합니다.</li>
+<li><strong>쉬기.</strong> 모두 멈추면 다음 과일이 올 때까지 계산을 쉽니다.</li>
+<li><strong>저장된 판.</strong> 하다가 창을 닫아도 나중에 이어서 할 수 있습니다.</li>
+<li><strong>규칙의 시험.</strong> 창 없이 스스로 놀이하고 결과를 확인하는 프로그램입니다.</li>
+</ul>
+<h2>웹에서 HMJE로</h2>
+<p>규칙은 거의 한 줄씩 그대로 옮겼습니다. 달라진 것은 규칙의 둘레입니다.</p>
+<ul>
+<li><strong>과일 그림.</strong> 웹에서는 그때그때 그리는 SVG입니다. beta 3에서 쓰는 이미지는 PNG와 JPEG이므로, 같은 그림에서 PNG 열 장을 만들었습니다.</li>
+<li><strong>이름.</strong> 함수 이름으로 <code>큰정수</code>를 쓸 수 없습니다. 언어에 이미 있는 숫자 타입의 이름입니다. 제 함수는 <code>더큰점수</code>가 되었습니다.</li>
+<li><strong>웹에 남긴 것.</strong> 소리, 큰 과일을 합쳤을 때의 축하, 흔들 때 상자가 기우는 모습입니다.</li>
+</ul>
+<p>그러면 계산 결과도 같을까요? 두 판본에서 똑같은 40판을 한 판에 과일 60개씩 놓고, 과일을 놓을 때마다 상자를 견주었습니다.</p>
+<p><span class="prova medido" title="제 컴퓨터에서 실행한 결과이며, 직접 해 보실 수 있습니다">측정</span>시작은 똑같습니다. 첫 차이는 네 번째에서 여섯 번째 과일 사이에, 숫자의 마지막 자리에서 나타납니다. 그다음 부딪힘이 차이를 키우고, 열여섯 번째 과일부터는
+화면에서도 보일 수 있습니다.</p>
+<p><span class="prova medido" title="제 컴퓨터에서 실행한 결과이며, 직접 해 보실 수 있습니다">측정</span>까닭은 제곱근과 사인입니다. 브라우저와 HMJE가 서로 다른 식으로 계산합니다. 브라우저 쪽의 식을 HMJE의 것으로 바꾸었더니, 상자 2,400개가 마지막 자리까지
+똑같았습니다.</p>
+<p>어느 쪽도 틀리지 않았습니다. 다만 한쪽에서 시작한 판이 다른 쪽에서 똑같이 끝나리라고 기대할 수는 없습니다.</p>
+<h2>전체 코드</h2>
+<p>네 단계는 예제 폴더에 있고 마음대로 가져다 쓸 수 있습니다. 완성된 게임은 <a href="https://github.com/luizcmarin/hmje-frutas">hmje-frutas</a>에 MIT 라이선스로 있습니다.</p>
+<p>혼자서 이어 가려면 4단계 위쪽의 숫자부터 바꾸어 보세요. 중력, 선의 높이, 초읽기 시간입니다. 숫자 하나하나가 무슨 일을 하는지 가장 빨리 느낄 수 있습니다.</p>
+<div class="quem"><img src="../../marca.png" width="64" height="64" alt=""><p>글쓴이는 루이스 마린입니다. <a href="../../ko/sobre/">글쓴이 소개</a></p></div></div>
+</article>
+</div></main>
+<footer class="pe"><div class="caixa">
+<p>Luiz Marin의 개인 페이지이며 Semtle Inc., KAIST, Microsoft와 관계가 없습니다. HMJE는 오현우의 상표이고, Windows는 Microsoft 그룹의 상표입니다.</p>
+<p>글, 화면 사진, 사이트 코드는 <a href="https://github.com/luizcmarin/bancada/blob/main/LICENSE">MIT</a>, 예제는 출처 표시 의무가 없는 <a href="https://github.com/luizcmarin/bancada/blob/main/exemplos/LICENSE">MIT-0</a>입니다. 제 초상과 구름이 그림의 권리는 저에게 있습니다. 글과 시험은 Luiz Marin이 AI의 도움을 받아 했습니다.</p>
+<p><a href="https://github.com/luizcmarin/bancada/issues">틀린 곳을 찾으셨나요?</a> &nbsp; <a href="../../ko/atom.xml">새 글 (Atom)</a></p>
+<p><button class="abre-atalho" type="button" hidden>홈 화면에 바로가기 만들기</button></p>
+</div></footer>
+<button class="icone topo" type="button" hidden aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<dialog class="painel" id="acessibilidade" aria-labelledby="titulo-acessibilidade"><form method="dialog">
+<h2 id="titulo-acessibilidade">접근성</h2>
+<p>바로 바뀌고 사이트 전체에 적용되며, 이 기기에만 저장됩니다.</p>
+<fieldset><legend>글자 크기</legend><label><input type="radio" name="texto" value="100" checked><span>100%</span></label><label><input type="radio" name="texto" value="115"><span>115%</span></label><label><input type="radio" name="texto" value="130"><span>130%</span></label><label><input type="radio" name="texto" value="150"><span>150%</span></label></fieldset>
+<label class="ajuste"><input type="checkbox" name="contraste" aria-describedby="explica-contraste"><span>대비 높이기</span><small id="explica-contraste">글자와 배경의 색 차이를 더 크게 합니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="espaco" aria-describedby="explica-espaco"><span>글 간격 넓히기</span><small id="explica-espaco">줄, 낱말, 글자 사이를 넓힙니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="links" aria-describedby="explica-links"><span>모든 링크에 밑줄 긋기</span><small id="explica-links">메뉴와 제목의 링크에도 긋습니다.</small></label>
+<label class="ajuste"><input type="checkbox" name="parado" aria-describedby="explica-parado"><span>움직임 멈추기</span><small id="explica-parado">첫 페이지의 애니메이션을 멈춥니다.</small></label>
+<div class="acoes"><button type="button" class="padrao">기본값으로 되돌리기</button><button>닫기</button></div>
+</form></dialog>
+<dialog class="painel" id="atalho" aria-labelledby="titulo-atalho"><form method="dialog">
+<h2 id="titulo-atalho">홈 화면에 바로가기 만들기</h2>
+<ol data-aparelho="android" hidden><li>브라우저 메뉴(점 세 개)를 엽니다.</li><li><strong>홈 화면에 추가</strong>를 누르고 확인합니다.</li></ol>
+<ol data-aparelho="ios" hidden><li><strong>공유</strong>(위쪽 화살표가 있는 네모)를 누릅니다.</li><li>목록을 내려 <strong>홈 화면에 추가</strong>를 누릅니다.</li><li><strong>추가</strong>를 누릅니다.</li></ol>
+<ul data-aparelho="computador" hidden><li>Chrome이나 Edge에서는 주소 표시줄 끝의 설치 아이콘을 누르고 확인합니다.</li><li>Mac의 Safari에서는 <strong>파일</strong> 메뉴에서 <strong>Dock에 추가</strong>를 고릅니다.</li></ul>
+<div class="acoes"><button>닫기</button></div>
+</form></dialog>
+</body>
+</html>

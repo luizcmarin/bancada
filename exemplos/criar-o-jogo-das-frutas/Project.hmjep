@@ -1,0 +1,46 @@
+프로젝트 과일놀이만들기의
+    버전은 "1.0.0"이다.
+
+# 1단계: 떨어지는 과일 하나 / uma fruta que cai
+모듈 Etapa1의
+    원본 경로는 "Sources/Etapa1"이고,
+    의존 라이브러리는
+        HmjeUI와,
+        기반이다.
+
+앱 Etapa1의
+    시작 모듈은 Etapa1이고,
+    지원 플랫폼은 Windows 11 이상이다.
+
+# 2단계: 서로 밀어내는 과일들 / as frutas se empurram
+모듈 Etapa2의
+    원본 경로는 "Sources/Etapa2"이고,
+    의존 라이브러리는
+        HmjeUI와,
+        기반이다.
+
+앱 Etapa2의
+    시작 모듈은 Etapa2이고,
+    지원 플랫폼은 Windows 11 이상이다.
+
+# 3단계: 같은 둘은 하나로 / duas iguais viram uma
+모듈 Etapa3의
+    원본 경로는 "Sources/Etapa3"이고,
+    의존 라이브러리는
+        HmjeUI와,
+        기반이다.
+
+앱 Etapa3의
+    시작 모듈은 Etapa3이고,
+    지원 플랫폼은 Windows 11 이상이다.
+
+# 4단계: 놀이 전체 / o jogo inteiro
+모듈 Etapa4의
+    원본 경로는 "Sources/Etapa4"이고,
+    의존 라이브러리는
+        HmjeUI와,
+        기반이다.
+
+앱 Etapa4의
+    시작 모듈은 Etapa4이고,
+    지원 플랫폼은 Windows 11 이상이다.
